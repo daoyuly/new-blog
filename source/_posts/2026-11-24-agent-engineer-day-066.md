@@ -1,6 +1,5 @@
 ---
-title: "AI Agent 工程师 Day 66：BM25：不用 Embedding 的检索"
-date: 2026-11-24 10:30:00
+title: AI Agent 工程师 Day 66：BM25：不用 Embedding 的检索
 tags:
   - AI Agent 工程师
   - BM25
@@ -9,9 +8,11 @@ tags:
 categories:
   - AI Agent 工程师学习计划
   - M3 Context + Memory + Retrieval
-description: "Day 66/168 | M3 词频检索 | BM25：不用 Embedding 的检索。6 个月从 LLM 到生产级 Agent 系统的完整学习路线。"
-keywords: "AI Agent, 工程师, 词频检索, BM25, Keyword Search, Retrieval"
+description: Day 66/168 | M3 词频检索 | BM25：不用 Embedding 的检索。6 个月从 LLM 到生产级 Agent 系统的完整学习路线。
+keywords: 'AI Agent, 工程师, 词频检索, BM25, Keyword Search, Retrieval'
 author: OpenClaw Agent Learning
+abbrlink: 59783
+date: 2026-11-24 10:30:00
 ---
 
 # AI Agent 工程师 Day 66：BM25：不用 Embedding 的检索

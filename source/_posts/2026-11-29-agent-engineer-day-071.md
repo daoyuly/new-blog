@@ -1,6 +1,5 @@
 ---
-title: "AI Agent 工程师 Day 71：Memory 模型：Profile / Semantic / Episodic / Working"
-date: 2026-11-29 10:30:00
+title: AI Agent 工程师 Day 71：Memory 模型：Profile / Semantic / Episodic / Working
 tags:
   - AI Agent 工程师
   - Memory
@@ -11,9 +10,13 @@ tags:
 categories:
   - AI Agent 工程师学习计划
   - M3 Context + Memory + Retrieval
-description: "Day 71/168 | M3 Memory 分类 | Memory 模型：Profile / Semantic / Episodic / Working。6 个月从 LLM 到生产级 Agent 系统的完整学习路线。"
-keywords: "AI Agent, 工程师, Memory 分类, Memory, Profile, Semantic, Episodic, Working"
+description: >-
+  Day 71/168 | M3 Memory 分类 | Memory 模型：Profile / Semantic / Episodic /
+  Working。6 个月从 LLM 到生产级 Agent 系统的完整学习路线。
+keywords: 'AI Agent, 工程师, Memory 分类, Memory, Profile, Semantic, Episodic, Working'
 author: OpenClaw Agent Learning
+abbrlink: 27762
+date: 2026-11-29 10:30:00
 ---
 
 # AI Agent 工程师 Day 71：Memory 模型：Profile / Semantic / Episodic / Working

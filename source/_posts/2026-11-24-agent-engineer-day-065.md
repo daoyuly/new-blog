@@ -1,6 +1,5 @@
 ---
-title: "AI Agent 工程师 Day 65：Vector Search：Embedding 与相似度检索"
-date: 2026-11-24 10:30:00
+title: AI Agent 工程师 Day 65：Vector Search：Embedding 与相似度检索
 tags:
   - AI Agent 工程师
   - Vector Search
@@ -10,9 +9,13 @@ tags:
 categories:
   - AI Agent 工程师学习计划
   - M3 Context + Memory + Retrieval
-description: "Day 65/168 | M3 向量检索 | Vector Search：Embedding 与相似度检索。6 个月从 LLM 到生产级 Agent 系统的完整学习路线。"
-keywords: "AI Agent, 工程师, 向量检索, Vector Search, Embedding, FAISS, Chroma"
+description: >-
+  Day 65/168 | M3 向量检索 | Vector Search：Embedding 与相似度检索。6 个月从 LLM 到生产级 Agent
+  系统的完整学习路线。
+keywords: 'AI Agent, 工程师, 向量检索, Vector Search, Embedding, FAISS, Chroma'
 author: OpenClaw Agent Learning
+abbrlink: 17565
+date: 2026-11-24 10:30:00
 ---
 
 # AI Agent 工程师 Day 65：Vector Search：Embedding 与相似度检索

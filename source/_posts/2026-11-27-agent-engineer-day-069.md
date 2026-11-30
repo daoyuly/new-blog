@@ -1,6 +1,5 @@
 ---
-title: "AI Agent 工程师 Day 69：Metadata + Filter：结构化检索的精度"
-date: 2026-11-27 10:30:00
+title: AI Agent 工程师 Day 69：Metadata + Filter：结构化检索的精度
 tags:
   - AI Agent 工程师
   - Metadata
@@ -9,9 +8,13 @@ tags:
 categories:
   - AI Agent 工程师学习计划
   - M3 Context + Memory + Retrieval
-description: "Day 69/168 | M3 元数据过滤 | Metadata + Filter：结构化检索的精度。6 个月从 LLM 到生产级 Agent 系统的完整学习路线。"
-keywords: "AI Agent, 工程师, 元数据过滤, Metadata, Filter, Retrieval"
+description: >-
+  Day 69/168 | M3 元数据过滤 | Metadata + Filter：结构化检索的精度。6 个月从 LLM 到生产级 Agent
+  系统的完整学习路线。
+keywords: 'AI Agent, 工程师, 元数据过滤, Metadata, Filter, Retrieval'
 author: OpenClaw Agent Learning
+abbrlink: 25791
+date: 2026-11-27 10:30:00
 ---
 
 # AI Agent 工程师 Day 69：Metadata + Filter：结构化检索的精度

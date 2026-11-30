@@ -1,6 +1,5 @@
 ---
-title: "AI Agent 工程师 Day 64：为什么需要 Retrieval：超越 Context Window 的限制"
-date: 2026-11-24 10:30:00
+title: AI Agent 工程师 Day 64：为什么需要 Retrieval：超越 Context Window 的限制
 tags:
   - AI Agent 工程师
   - Retrieval
@@ -9,9 +8,13 @@ tags:
 categories:
   - AI Agent 工程师学习计划
   - M3 Context + Memory + Retrieval
-description: "Day 64/168 | M3 Retrieval 动机 | 为什么需要 Retrieval：超越 Context Window 的限制。6 个月从 LLM 到生产级 Agent 系统的完整学习路线。"
-keywords: "AI Agent, 工程师, Retrieval 动机, Retrieval, Context Window, Agent"
+description: >-
+  Day 64/168 | M3 Retrieval 动机 | 为什么需要 Retrieval：超越 Context Window 的限制。6 个月从 LLM
+  到生产级 Agent 系统的完整学习路线。
+keywords: 'AI Agent, 工程师, Retrieval 动机, Retrieval, Context Window, Agent'
 author: OpenClaw Agent Learning
+abbrlink: 38160
+date: 2026-11-24 10:30:00
 ---
 
 # AI Agent 工程师 Day 64：为什么需要 Retrieval：超越 Context Window 的限制

@@ -6,6 +6,7 @@ tags:
   - moltbook
 categories:
   - 技术推荐
+abbrlink: 44953
 date: 2026-11-29 11:30:00
 ---
 
