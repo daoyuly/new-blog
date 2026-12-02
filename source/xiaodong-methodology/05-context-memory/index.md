@@ -170,7 +170,50 @@ Query Rewriter 的 Redis 缓存（原 `CACHE_QR_ENABLED` / `query_rewriter_cache
 
 `prefix_stable.py` 的 `assemble_planner_messages()` 用 `ContextBuilder` 把 planner 的 intent / plan 路径按稳定前缀到动态尾部组装，`cache_breakpoint_idx` 对准最后一个可缓存的 system message。`CONTEXT_PREFIX_STABLE_MODE` 的名称和默认值只定义在 `flags.py`，默认 `full`。非法值在运行时回退 `off`。
 
-同目录还有两件已经接上的上下文约束，不要和 prefix cache 混成一件事：`CONTEXT_PLANE_MODE` 默认 `shadow`（投影层旁路对比，默认不改读出口）；`TOPIC_AUTHORITY_LOCK` 默认 `on`（上一句消费话题，挡住 fast intent 把话题带跑）；`IDENTITY_MEMORY_PARTITION` 默认 `on`（「我是谁」只读已提交画像，不用近因召回编身份）。
+同目录还有一组上下文约束，不要和 prefix cache 混成一件事。投影模式、话题锁定和身份分区见下一节。`CONTEXT_PLANE_MODE` 默认 `shadow`，`TOPIC_AUTHORITY_LOCK` 与 `IDENTITY_MEMORY_PARTITION` 默认 `on`。
+
+---
+
+## 上下文投影与话题锁定
+
+历史、记忆、页面和上一轮回复都可能进同一次规划。不先决定这一轮谁有资格进窗口，Planner、闲聊路由和回复会各自挑一段上文：「深入说一下」被答成更早的长文，「我是谁」被答成最近那篇论文。2026 年 8 月到 9 月加的就是这层约束。它没有新造 TopicEngine，落在已有的投影、话题状态和当前轮事实包上。
+
+### 投影模式：先选窗口，再谈召回
+
+`app/kernel/context/context_projection.py` 在进 Planner 之前做一次同步预判，不调用模型判断是不是续接。
+
+| 模式 | 何时 | 窗口 |
+|---|---|---|
+| `clarification` | 有未完成澄清，且本句不是「帮我 / 请……」这类明确新请求 | 只留最近一轮 |
+| `continuation_minimal` | 「然后呢 / 继续」，或话题锁打开时的短指代（「深入说一下」） | 先标成续接，拉到历史后再定 |
+| `none` | 你好、谢谢这类轻互动，或续接探测不到上一轮 | 不补历史，不发记忆请求 |
+| `standard` | 其余 | 按原有预算带历史和记忆 |
+
+`TOPIC_AUTHORITY_LOCK` 默认 `on`。打开时，续接探测用 `pick_last_completed_turns`，也就是时间序上最近一轮已完成问答。关掉或处于 `shadow` 时仍用 `pick_last_substantive_turns`，那是助手回复够长的一轮。长回复不是当前话题。
+
+`ContextPlane`（`app/kernel/context/plane/`）按角色再裁一刀：Planner、Executor、续接、澄清、反馈各有一份 `RolePolicy`。`CONTEXT_PLANE_MODE` 默认 `shadow`，旁路算出投影并打 diff，读出口仍是上面这条路径。`canary` / `full` 才切读。shadow 日志不能当成用户已经吃到投影结果。
+
+### 话题状态：锁关系，不改写历史
+
+话题状态在 `app/kernel/context/topic_state_controller.py`，按 `user_id + conversation_id` 存在 Redis（键前缀 `casual:topic-state:`，TTL 一天）。字段是当前主题、回复方式、关系（`continue` / `subtopic` / `switch` / `initial` / `unclear`）和版本号。
+
+关系不靠句长或领域词。2026-09-25 起，控制器只消费 Planner 已经做出的语义判断：`continue` / `subtopic` 沿用旧主题；`switch` 且带来新主题才换题；没有证据就保持原主题，关系记 `unclear`。同一个 `turn_id` 再进入是幂等的。请求开始只读一份快照；计划出来之后 `commit_topic_state_after_plan` 用版本号做 CAS 写入。冲突或 Redis 失败时，这一轮只用请求里的快照，不去读别的请求刚写赢的那份。
+
+这把锁卡住的是采纳，不是正文：
+
+- Fast intent 想把短指代收成穿搭、日程等新业务域时，若快照关系是 `continue` 或 `subtopic`，`should_block_fast_new_domain_adopt` 拒绝采纳，退回慢思考。`general` 一族仍可采纳，续接本来就该留在闲聊。判定用用户原句，不用改写后的工作句。回复某一条旧消息（`reply_to_resolved`）不走这道锁。
+- 闲聊回复在同样的续接关系下，若本句是短指代，会附加一条交接指令，指向时间序上一轮助手回复。历史摘要、近轮和更早的 gap 保持原样，仍由历史组装器按预算裁。
+- 本句指向论文、文档或附件，且近轮确实有文件时，把 `inherited_file_urls` 放进工作上下文。不改这一轮落库的附件数，也不把那个文件轮伪装成刚刚那一句。`coerce_plan_steps_for_inherited_doc` 不改 Planner 已经定下的能力。
+
+本句自己带着主题（「深入说下你是谁」「推荐一套开会穿搭」）时，`should_topic_lock` 不锁上一句。短指代且存在上一轮，才把话题指回那一轮。
+
+曾经做过的另一版是：锁上之后用 `active_topic` 覆盖近轮、清空 summary 和 gap、让路由只看拼出来的上一句。多轮里的人名和约束会一起丢。那版已经退回。`topic_lock_casual_history_sections`、`consume_topic_lock_history`、`topic_lock_minimal_transcript` 现在都把已有历史原样交回去。后来的补丁不要把「锁话题」再做成「重写历史」。
+
+### 当前轮事实包，和身份分区
+
+`app/kernel/context/turn_frame.py` 的 Turn Frame M0 只带两块只读事实：原话、当前任务句、本轮话题权威，以及身份来源和助手身份。话题权威取本轮原话或任务句。持久化的 `active_topic` 可能被中途的业务插话写旧，不能反过来覆盖本轮事实。它不负责路由。
+
+「我是谁」走另一只开关。`IDENTITY_MEMORY_PARTITION` 默认 `on`，身份问只读已提交画像；画像空就承认不知道，不用近因召回编一份身份。回滚它不会关掉话题锁。2026-09-02 起这两个开关就是分开的。
 
 ---
 
@@ -198,7 +241,7 @@ memoryos 管的是**跨会话**召回和写入。读路径在 Orchestrator：记
 
 ## 这一章想留下的一句话
 
-> **上下文管理不是"把所有信息都塞进去"，也不是"按 token 数截断"，而是"在每次 LLM 调用前，证明这次要注入的每一段信息，对这个 intent、这个 profile、这个请求类型，是值得花 token 的"。**
+> **上下文管理不是"把所有信息都塞进去"，也不是"按 token 数截断"，而是"在每次 LLM 调用前，证明这次要注入的每一段信息，对这个 intent、这个 profile、这个请求类型，是值得花 token 的"。** 投影决定窗口，话题状态决定短指代能不能被收成新业务，事实包决定这一轮的原话。三件东西不要互相改写。
 
 接下来，请翻到 [第六章 — 主动服务循环](/xiaodong-methodology/06-proactive/)。
 

@@ -76,6 +76,20 @@ noDate: true
 
 ---
 
+## 2026-12-02 第五章补记
+
+新增「上下文投影与话题锁定」，对照的是当天的 `context_projection.py`、`topic_state_controller.py`、`turn_frame.py`、`plane/mode.py`、`flags.py`，以及闲聊 `respond.py` 里交接指令的接法。
+
+和 2026-09-11 任务记录的差别要留在这里，避免按旧方案改回去：
+
+- 话题锁打开后，不再用 `active_topic` 覆盖近轮，也不再清空 summary / gap。`topic_lock_casual_history_sections`、`consume_topic_lock_history`、`topic_lock_minimal_transcript` 都把已有历史原样交回。
+- Turn Frame 的话题权威是本轮原话或任务句，不是持久化主题。
+- `CONTEXT_PLANE_MODE` 仍是 `shadow`。旁路 diff 不是读出口已经切过去。
+
+第五章前面的压缩、预算、召回、改写各节，这次没有重审。
+
+---
+
 ## 维护约定
 
 1. 新差异追加在末尾，保留识别日期。

@@ -40,7 +40,7 @@ noDate: true
 - [第四章 — 工具系统](/xiaodong-methodology/04-tools/)
   CapabilityRegistry、Plugin、SkillRouter 四级降级如何让业务能力（`_CAPABILITY_META` 11 键，Planner 可见的是已注册 adapter 的那一部分）被稳定路由。
 - [第五章 — 上下文与记忆](/xiaodong-methodology/05-context-memory/)
-  working_memory、history_manager、compression 管这次请求；跨会话长期记忆走 memoryos，不再走已下线的 cognitive。
+  working_memory、history_manager、compression 管这次请求；上下文投影和话题锁定决定这一轮进谁的窗口。跨会话长期记忆走 memoryos，不再走已下线的 cognitive。
 - [第六章 — 主动服务循环](/xiaodong-methodology/06-proactive/)
   「信息感知 → 分析洞察 → 制定服务任务 → 执行任务 → 用户反馈 → 改进服务」六阶段闭环，让"主动"不变成"骚扰"。
 
@@ -122,6 +122,6 @@ Prompt 是 Agent 的源代码，工程范式是这套源代码的「编程语言
 
 本方法论主体成稿于 2026-06-22。2026-10-12 曾按当时的代码与已落地设计校正能力口径、思考管线赛跑、memoryos 单引擎、W2B-1/W2B-2 下线、lifespan 与调度器现状；未逐条重审的 2.6 遗留位留在附录 B 第三节，并在 [附录 C](/xiaodong-methodology/c-doc-code-diff/) 标明。
 
-2026-12-02 更新范围：补全第十六章的架构设计、故障修复、shadow 子系统、发布期间副作用与 `DECISION` 门控，并修正文档入口。**本次没有重新逐章核对全书与当前源码**；代码事实的最近一次核对仍以附录 C 标注日期和条目为准。
+2026-12-02 更新范围：补全第十六章的架构设计、故障修复、shadow 子系统、发布期间副作用与 `DECISION` 门控，并修正文档入口。同日按现行代码补了第五章「上下文投影与话题锁定」。9 月方案里「锁上后清空 summary / gap」已经退回，以第五章为准。**除此之外没有重新逐章核对全书与当前源码**；代码事实的最近一次核对仍以附录 C 标注日期和条目为准。
 
 一般原则不变：**文档与代码不一致时，以代码为准** —— 这本方法论解释「为什么」，不替代「是什么」。发现新的差异请补进附录 C，让下一位读者受益。

@@ -16,6 +16,15 @@ noDate: true
 
 ## 一、已落地的关键 ADR（按时间倒序）
 
+### ADR-20　上下文投影选窗口，话题状态不改写历史
+
+| 项目 | 内容 |
+|---|---|
+| 决策 | 进规划前用确定性规则选投影模式（澄清 / 续接 / 轻互动 / 标准）。话题状态只记录主题、关系和版本，短指代的 Fast 新域采纳可以被挡住。历史正文保持原预算。`ContextPlane` 默认 `shadow`，不切读出口。身份分区独立开关 |
+| 动机 | 「深入说一下」跟错更早的长回复；「我是谁」被近因论文填上。随后用 `active_topic` 覆盖近轮、清空 summary / gap，又把多轮人名和约束一起丢了 |
+| 代价 | 短指代仍是规则，不是模型判断。shadow 日志不能当成投影已经生效。话题状态 CAS 失败时，本轮只用请求内快照 |
+| 当前状态 | 2026-12-02：`TOPIC_AUTHORITY_LOCK` 默认 `on`，`CONTEXT_PLANE_MODE` 默认 `shadow`，`IDENTITY_MEMORY_PARTITION` 默认 `on`。入口 `context_projection.py`、`topic_state_controller.py`、`turn_frame.py`、`plane/`。详见[第五章](/xiaodong-methodology/05-context-memory/) |
+
 ### ADR-19　意图判定改为四路赛跑，肌肉记忆默认关
 
 | 项目 | 内容 |
