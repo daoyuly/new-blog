@@ -4405,16 +4405,6 @@ a.pswp__share--download:hover {
 }
 
 /* ===== 置顶文章样式 ===== */
-.sticky-post {
-  background: #fff8e6;
-  border-left: 3px solid #ffb800;
-  padding-left: 12px !important;
-  border-radius: 0 4px 4px 0;
-  transition: background .2s ease;
-}
-.sticky-post:hover {
-  background: #fff3d9;
-}
 .sticky-badge {
   display: inline-block;
   background: #ffb800;

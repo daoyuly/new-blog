@@ -19,7 +19,7 @@ noDate: true
 
 ## 从一个真实的顾虑开始
 
-toB 助手要面对的安全问题，和 ChatGPT 不一样。
+Personal Agent 要面对的安全问题，和 ChatGPT 不一样。
 
 用户在健康咨询里提到「血糖 12.3」，这句话应该进 LLM 做判断，但不应该被摘要固化进长期记忆；用户在记事本里写了「工商银行 6222 开头的卡」，这个信息应该被助手理解，但不应该出现在对话历史的 summary 里；会议纪要里有员工手机号，这串数字应该可以被引用，但不应该出现在落库的轨迹记录里。
 
@@ -121,11 +121,11 @@ PII 清洗覆盖的是数据流动过程中的各个节点，`SafetyInterceptor`
 
 位置：`app/kernel/security/truthfulness_rule.py`
 
-在 toB 场景里，Agent 有一种特有的错误模式：工具调用实际上没有成功（`executed_truly=False`），但 LLM 生成的回复里用了「已帮你创建了...」「已完成...」这样的完成语气。用户读到这段话会以为事情办好了，实际上什么都没发生。
+在 Personal 场景里，Agent 有一种特有的错误模式：工具调用实际上没有成功（`executed_truly=False`），但 LLM 生成的回复里用了「已帮你创建了...」「已完成...」这样的完成语气。用户读到这段话会以为事情办好了，实际上什么都没发生。
 
 `TruthfulnessRule` 专门处理这类「幻觉执行」。它接收本轮的 `executed_actions`（`list[ExecutedAction]`），检测 `executed_truly=False` 且回复包含完成短语的场景，按 `EXECUTION_TRUTHFULNESS_MODE` 开关决定是否改写输出。改写策略是保守的：不擦除原文，而是在前面插入澄清话术。澄清话术优先级是 `user_action_required > unavailable_reason > 兜底文案`。
 
-这条规则默认 `off`，需要 `executed_actions` 从上游透传才能激活，是专门为需要执行真实性保证的 toB 业务场景设计的。
+这条规则默认 `off`，需要 `executed_actions` 从上游透传才能激活，是专门为需要执行真实性保证的 Personal 业务场景设计的。
 
 ---
 

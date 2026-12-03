@@ -69,7 +69,7 @@ DegradationMixin  → 三级能力降级
 
 ## per-user 隔离：每个用户一套 Agent 实例
 
-小懂是 toB 多用户场景，最重要的隔离单元是 user_id。`BusinessAgentSubagent` 的 per-user 缓存机制是这一隔离的核心实现。
+小懂是 Personal 多用户场景，最重要的隔离单元是 user_id。`BusinessAgentSubagent` 的 per-user 缓存机制是这一隔离的核心实现。
 
 每个 `BusinessAgentSubagent` 维护三张字典：
 

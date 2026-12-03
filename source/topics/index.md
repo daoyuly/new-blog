@@ -53,4 +53,14 @@ noHeader: true
     <p>线下工作坊实录与延伸材料：淘宝店主、短视频创作者如何用 OpenClaw 串起可落地的智能化链条。线下实录也收在工作坊。</p>
     <span>2 场工作坊</span>
   </a>
+  <a class="hub-card" href="/weekly/">
+    <h2>工作周报</h2>
+    <p>按周记下的工作思考：线上问题、工程质量，以及产品和工程上的取舍。按年份查阅。</p>
+    <span>191 篇</span>
+  </a>
+  <a class="hub-card" href="/xiaodong-methodology/">
+    <h2>小懂工程方法论</h2>
+    <p>一个全能助手 Agent 背后的设计哲学与工程范式：架构、Agent Loop、记忆、安全与可观测性，以及小懂自己的工程取舍。</p>
+    <span>23 章 · 专题 1 篇 · 附录 3 篇</span>
+  </a>
 </div>
