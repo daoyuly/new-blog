@@ -17,6 +17,8 @@ toc: true
 
 全书在这里：[小懂工程方法论](https://www.daoyuly.cn/xiaodong-methodology/)。
 
+学习视频：[小懂工程方法论讲解](https://mxppxm.github.io/videos/xiaodong-methodology/)。
+
 ## 怎么读
 
 - 想做一个新 Agent：从[序章](https://www.daoyuly.cn/xiaodong-methodology/00-preface/)按顺序读到[工程范式](https://www.daoyuly.cn/xiaodong-methodology/16-engineering-paradigms/)，跳过小懂特有的章节。
