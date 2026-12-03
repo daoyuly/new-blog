@@ -1,16 +1,19 @@
 'use strict';
 
-// 工作周报发布器: 读取 source/weekly/*.md (不移动文件), 渲染为独立文章页 + 列表页。
+// 工作周报发布器: 读取 source/weekly 与 source/weekly-2026 的 *.md (不移动文件),
+// 渲染为独立文章页 + 列表页。
 // URL 形式: /weekly/:abbrlink.html
 // 不进入首页文章流, 通过专属列表页 /weekly/ 入口访问。
+// weekly-2026 文件名即区间, 没有 front-matter 时按 source/weekly 的标题和日期规则补齐。
 // 依赖: hexo-front-matter (已随 hexo 安装), moment (hexo 内置依赖)。
 
 const fs = require('fs');
 const path = require('path');
 const fm = require('hexo-front-matter');
 const moment = require('moment');
+const crc16 = require('hexo-abbrlink/lib/crc16');
 
-const WEEKLY_DIR = path.join(hexo.base_dir, 'source/weekly');
+const WEEKLY_DIRS = ['source/weekly', 'source/weekly-2026'];
 
 function escapeHtml(str) {
   return String(str)
@@ -28,19 +31,49 @@ function toTagObjects(val) {
   return arr.map(name => ({ name }));
 }
 
-function loadWeeklyFiles() {
-  if (!fs.existsSync(WEEKLY_DIR)) return [];
-  return fs.readdirSync(WEEKLY_DIR)
+// 与既有周报标题一致: 工作周报2026年1 月12 日 - 2026年1 月18日
+function cnDay(year, month, day) {
+  return `${Number(year)}年${Number(month)} 月${Number(day)} 日`;
+}
+
+function inferFromFilename(filename) {
+  const base = filename.replace(/\.md$/, '');
+  const match = base.match(/^(\d{4})\.(\d{2})\.(\d{2})\s*~\s*(\d{4})\.(\d{2})\.(\d{2})$/);
+  if (!match) return null;
+  const [, y1, m1, d1, y2, m2, d2] = match;
+  return {
+    title: `工作周报${cnDay(y1, m1, d1)} - ${cnDay(y2, m2, d2)}`,
+    date: `${y2}-${m2}-${d2} 00:00:00`,
+  };
+}
+
+function claimAbbrlink(preferred, used) {
+  let abbrlink = String(preferred);
+  while (used.has(abbrlink)) {
+    abbrlink = String((Number(abbrlink) + 1) % 100000);
+  }
+  used.add(abbrlink);
+  return abbrlink;
+}
+
+function loadWeeklyDir(relDir, usedAbbr) {
+  const dir = path.join(hexo.base_dir, relDir);
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
     .filter(f => f.endsWith('.md'))
     .map(f => {
-      const full = path.join(WEEKLY_DIR, f);
+      const full = path.join(dir, f);
       const raw = fs.readFileSync(full, 'utf8');
       const parsed = fm.parse(raw);
-      const abbrlink = String(parsed.abbrlink || f.replace(/\.md$/, ''));
-      const date = parsed.date ? moment(parsed.date) : moment(fs.statSync(full).mtime);
+      const inferred = inferFromFilename(f);
+      const title = parsed.title || (inferred && inferred.title) || f.replace(/\.md$/, '');
+      const date = parsed.date
+        ? moment(parsed.date)
+        : moment((inferred && inferred.date) || fs.statSync(full).mtime);
+      const abbrlink = claimAbbrlink(parsed.abbrlink || (crc16(title) >>> 0), usedAbbr);
       return {
-        source: `source/weekly/${f}`,
-        title: parsed.title || f.replace(/\.md$/, ''),
+        source: `${relDir}/${f}`,
+        title,
         abbrlink,
         slug: abbrlink,
         date,
@@ -48,8 +81,13 @@ function loadWeeklyFiles() {
         categories: toTagObjects(parsed.categories),
         body: parsed._content || '',
       };
-    })
-    .sort((a, b) => b.date.valueOf() - a.date.valueOf());
+    });
+}
+
+function loadWeeklyFiles() {
+  const usedAbbr = new Set();
+  const posts = WEEKLY_DIRS.flatMap(dir => loadWeeklyDir(dir, usedAbbr));
+  return posts.sort((a, b) => b.date.valueOf() - a.date.valueOf());
 }
 
 hexo.extend.generator.register('weekly', function (locals) {

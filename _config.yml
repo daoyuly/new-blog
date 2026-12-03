@@ -104,6 +104,7 @@ include:
 exclude:
 ignore:
   - '**/weekly/**'
+  - '**/weekly-2026/**'
 
 # Extensions
 ## Plugins: https://hexo.io/plugins/

@@ -56,7 +56,7 @@ noHeader: true
   <a class="hub-card" href="/weekly/">
     <h2>工作周报</h2>
     <p>按周记下的工作思考：线上问题、工程质量，以及产品和工程上的取舍。按年份查阅。</p>
-    <span>191 篇</span>
+    <span>239 篇</span>
   </a>
   <a class="hub-card" href="/xiaodong-methodology/">
     <h2>小懂工程方法论</h2>
