@@ -21,7 +21,9 @@ noDate: true
 | `start_scheduled_tasks_worker` | Redis 队列 | 尝试启动，失败降级 |
 | 用户画像日刷新 | dev/fat/prod，Dev 每小时 :15/:45，FAT/Prod 每日 19:45 | 这些环境才启 |
 | 每日晚间回顾 | 关怀 Host 起来之后 | 配置不全则跳过 |
-| 主动服务三条 Worker | 队列 / RocketMQ | `PROACTIVE_SERVICE_ENABLED` 默认 `false` 则整段跳过 |
+| `start_proactive_service_im_event_worker` | RocketMQ | `PROACTIVE_SERVICE_ENABLED` 默认 `false` 则不启 |
+| `start_rocketmq_usage_habit_worker` | RocketMQ | 同上 |
+| `start_proactive_exec_worker` | Redis List（`BLPOP`，`proactive:exec:queue`） | 同上。不是 RocketMQ |
 | 媒体异步生成 Worker | 队列 | `MEDIA_GEN_ASYNC_WORKER_ENABLED` 默认 `true` |
 | 小懂口袋加工 Worker | 队列 | Worker 默认可关，Host 仍尝试启动 |
 | `SUMMARY_SCHEDULER_ENABLED` | flag 仍在 | 默认 `false`，lifespan 未挂对应调度类 |
@@ -49,7 +51,7 @@ noDate: true
 
 **调度器（Scheduler）** 按时间驱动。它持有一个内部时钟，在 cron 表达式或固定间隔到来时主动唤醒，执行一次任务，然后再次休眠。触发信号来自时间本身，外部没有任何生产者。`ConversationSummaryScheduler`、`NewsCrawlerScheduler`、`TagWeightScheduler` 都属于这一类。
 
-**Worker** 按事件驱动。它持续阻塞在一个队列上，等待消息到来再消费。触发信号来自队列的生产侧。`start_scheduled_tasks_worker` 订阅 Redis 队列，RocketMQ 消费链路订阅 Broker Topic，两者都是这一范式的实例。
+**Worker** 按事件驱动。它堵在队列上，有消息才消费。`start_scheduled_tasks_worker` 和 `start_proactive_exec_worker` 用的是 Redis List。IM Event 和 Usage Habit 订的是 RocketMQ Topic。主动执行这三条要开关打开才启动，见文首表格。后文若把三条都写成 RocketMQ，那是 2026-06 前后的说法。
 
 这一区分的工程意义在于：调度器的执行节奏由自身决定，需要考虑漂移与多副本抢占；Worker 的执行节奏由上游决定，需要考虑背压与重试。两者在 `main.py` 的 `lifespan` 里并列注册，但生命周期管理方式各有侧重。
 
@@ -156,9 +158,9 @@ start_scheduled_tasks_worker()               # 第 98 行：启动队列 Worker
 
 **调度器（时间触发）**：`ConversationSummaryScheduler`、`NewsCrawlerScheduler`、`TagWeightScheduler`，以及 `start_scheduled_tasks_worker`（严格来说是队列触发，但概念上归入这一类管理）——这些组件的运行时钟在进程内部。
 
-**RocketMQ Worker（消息触发）**：`start_proactive_service_im_event_worker`、`start_rocketmq_usage_habit_worker`、`start_proactive_exec_worker`——这些 Worker 订阅外部 Broker 的 Topic，由上游系统的消息到达决定何时执行。
+**三条消费 Worker（2026-12-03 现行）**：`start_proactive_service_im_event_worker` 和 `start_rocketmq_usage_habit_worker` 订阅 RocketMQ。`start_proactive_exec_worker` 堵在 Redis List 上，不订 Topic。三条都还要 `PROACTIVE_SERVICE_ENABLED=true` 才启动，代码默认 `false`。把第三条也写成 RocketMQ 的段落，是更早的写法，以这张表为准。
 
-两类组件在 `lifespan` 里顺序靠前的是调度器（第 88–98 行），靠后的是 RocketMQ Worker（第 100+ 行），因为 RocketMQ Worker 中的 `proactive_exec_worker` 依赖 Runtime 已创建完成。调度器不依赖 Runtime，因此可以更早启动。
+上面「调度器」这一段里的 `ConversationSummaryScheduler`、`NewsCrawlerScheduler` 是 2026-06 的设计，类已经不在代码里。现行启动看文首表格。三条消费 Worker 排在 Runtime 和 MCP bootstrap 之后，因为主动执行要调用已经就绪的 `handle_message`。行号以当时的 `main.py` 为准，文件变过之后不要用行号对。
 
 但进入 Runtime 之后，两类触发源的执行路径是完全一致的：`Runtime.handle_message` → Agent Loop → Plugin。触发源的差异只存在于 Runtime 入口之前，内核对此一无所知，这正是「内核与业务分离」的边界所在。
 

@@ -13,10 +13,10 @@ noDate: true
 ## 目录
 
 1. [鸿沟的起点：异步 Agent 与同步 HTTP](#1-鸿沟的起点：异步-Agent-与同步-HTTP)
-2. [Redis 队列：生产者与消费者的唯一接触面](#2-Redis-队列：生产者与消费者的唯一接触面)
+2. [进程内 Forum，不是 Redis 队列](#2-进程内-Forum，不是-Redis-队列)
 3. [事件类型与协议格式](#3-事件类型与协议格式)
 4. [多端订阅：共享同一个队列契约](#4-多端订阅：共享同一个队列契约)
-5. [断线重连：序列号与回放](#5-断线重连：序列号与回放)
+5. [断线重连：帧序号不是帖子游标](#5-断线重连：帧序号不是帖子游标)
 6. [轨迹持久化：队列之外的第二条通路](#6-轨迹持久化：队列之外的第二条通路)
 7. [真实张力](#7-真实张力)
 
@@ -36,11 +36,11 @@ SSE（Server-Sent Events）是 HTTP/1.1 层面的长连接流协议：一次请�
 
 ---
 
-## 2. Redis 队列：生产者与消费者的唯一接触面
+## 2. 进程内 Forum，不是 Redis 队列
 
-Forum 架构（`app/kernel/forum/`）定义了两类 channel：`PersistentChannel` 用于持久历史，`EphemeralChannel` 用于当前 run 的实时事件流。
+Forum 架构（`app/kernel/forum/`）定义了两类 channel：`PersistentChannel` 用于这次 run 的生命周期帖，`EphemeralChannel` 用于实时流。两边的现行实现都是 `InMemoryForum`。
 
-Agent 节点通过 `forum.ephemeral.post(ForumPost)` 发布事件。`forum.ephemeral` 的实现在 `app/kernel/forum/redis_forum.py`，当前版本委托给 `InMemoryForum`，保留了切换到真实 Redis Streams 的接口——接口不变，底层替换不影响调用方。
+Agent 节点通过 `forum.ephemeral.post(ForumPost)` 发布事件。`bootstrap.py` 只返回 `InMemoryForum()`。`redis_forum.py` 自己是 Redis Streams 加 Pub/Sub，不是「委托给 InMemoryForum」的壳，也没有被启动。旧标题里的「Redis 队列」不是这条链路。
 
 SSE handler（`app/modules/conversation_message/handler.py`）在收到 HTTP 请求时，立刻创建一个 `asyncio.Queue`，然后向 Forum 注册两个订阅：
 
@@ -48,9 +48,9 @@ SSE handler（`app/modules/conversation_message/handler.py`）在收到 HTTP 请
 queue: asyncio.Queue = asyncio.Queue()
 
 def _on_post(post):
-    if hasattr(post, "run_id") and post.run_id != current_run_id:
+    if post.run_id != current_run_id:
         return
-    asyncio.ensure_future(queue.put(post))
+    queue.put_nowait(post)
 
 sub_ids.append(
     runtime.forum.ephemeral.subscribe_run(...)
@@ -117,7 +117,7 @@ SSE_TOOL_STATUS    = "tool_status"
 id:{run_id}:{seq}\nevent:{event_name}\ndata:{json_payload}\n\n
 ```
 
-`id` 字段遵循 WHATWG SSE 标准，格式为 `{run_id}:{seq}`，其中 `seq` 是每个请求内独立的自增整数计数器。这个格式让断线重连时的客户端可以通过 `Last-Event-ID` 请求头携带最后收到的事件 ID，Handler 解析出 `run_id` 和 `seq` 后确定回放起点。
+`id` 的格式是 `{run_id}:{本连接自增序号}`。序号来自 handler 的 `_seq_counter`，不是 Forum 的 `post.seq`。ephemeral 帖不分配 seq。心跳和一帖拆出的多帧都会把这个数字往后加。handler 不解析 `Last-Event-ID`，不能用这个数字去 `persistent.read`。
 
 在 `message_start` 之前，handler 会先 `yield` 一个 `message_id` 事件，携带 `message_id`、`conversation_id`、`run_id` 和 `message_type`，供前端立刻绑定这次 run 的标识，无需等待 Agent 执行完才知道 ID。
 
@@ -137,13 +137,23 @@ id:{run_id}:{seq}\nevent:{event_name}\ndata:{json_payload}\n\n
 
 ---
 
-## 5. 断线重连：序列号与回放
+## 5. 断线重连：帧序号不是帖子游标
 
-SSE 长连接在移动端或弱网环境下容易中断。WHATWG SSE 规范定义了 `Last-Event-ID` 机制：客户端断线后重连时，在请求头中携带上次收到的 `id` 字段值，服务端据此从中断点续传。
+handler 不读 `Last-Event-ID`，也不调用 `forum.persistent.read(since_seq)`。重连是一次新的 HTTP 请求。`sse_generator` 再分配一个新的 `run_id`，帧序号从 1 另计。
 
-小懂的 `id` 字段格式 `{run_id}:{seq}` 为此提供了必要信息。Handler 在收到带 `Last-Event-ID` 的重连请求时，可以从 `id` 中解析出 `run_id` 和 `seq`，然后从 `forum.persistent.read(run_id, since_seq=seq)` 读取持久化的历史 PostType，经由 `BlockSerializer` 重播成 SSE 帧序列，追上当前进度。
+```text
+帧 1   id:8f3c...:1   event:message_id      连接刚建立，还没有 Forum 帖
+帧 2   id:8f3c...:2   event:block_delta     ephemeral 的 STREAM_DELTA，这帖没有 seq
+帧 3   id:8f3c...:3   event:block_delta     同一帖的下一帧，或下一帖
+帧 4   id:8f3c...:4   event:heartbeat       心跳也占序号
+连接断开。
+新请求无论落在同一进程还是另一个进程，都是新的 run_id，帧号重新从 1 开始。
+旧连接的 :2 不能当作 persistent.read 的 since_seq。
+```
 
-现实中，回放能力受两个因素限制。一是 persistent channel 只存储被显式写入持久通道的 PostType（`FEEDBACK_TO_USER`、`RUN_COMPLETED` 等），`STREAM_DELTA` 等 ephemeral 事件不持久化，重连后无法逐字重放流式 token，只能回放最终结果。二是 `agent_run` 和 `agent_run_step` 表（轨迹持久化方案）按 `run_id` 和 `message_id` 建了索引，轨迹 API 可以提供结构化的历史数据，但粒度是步骤级，不是 token 级。
+ephemeral 的 token 没有游标可续。persistent 的 `seq` 只在当时那个进程的内存列表里，handler 当前也不拿它做回放。另一进程上的 `InMemoryForum` 看不到这些帖子，`asyncio.Queue` 也只属于原来那条连接。
+
+最终结果不能靠同实例把 SSE 续上来补 token。可以另查的是轨迹表和 `message_v2`：步骤级记录，不是逐帧回放。要让重连落到任意进程还能补流，得先把 Forum 换成已挂载的跨进程日志，并让 handler 真的按游标去读。这两件事现在都没有。
 
 心跳机制是对抗代理断连的防线。`handler.py` 的 `_SSE_HEARTBEAT_INTERVAL_S` 默认 15 秒（通过环境变量 `SSE_HEARTBEAT_INTERVAL_S` 控制）：每次 `asyncio.wait_for(queue.get(), timeout=15)` 超时时，如果业务事件还未到达但整体超时阈值未到，handler 发一帧 `heartbeat: {}` 事件，让 Nginx（默认 60 秒无数据断连）保持连接存活。
 
@@ -177,9 +187,9 @@ asyncio.ensure_future(
 
 这套设计解决了核心问题，但带来了三个真实的工程张力，值得如实记录。
 
-**生产侧不知道消费者数量。** Executor 节点向 Forum ephemeral channel 发布 `STREAM_DELTA`，它不知道这条消息有几个消费者在订阅。在单 worker 部署下这不是问题，但在多实例部署时，每个 worker 进程有自己的 InMemoryForum，消息不跨进程共享。`app/kernel/forum/redis_forum.py` 已经预留了接口，注释明确标注「TODO: Replace delegate with Redis Streams/Pub/Sub implementation」，这是迁移到真实 Redis Pub/Sub 或 Streams 的扩展点，但当前版本尚未实现。这意味着横向扩容时，必须通过 sticky session 或 consistent hashing 将同一个 `run_id` 的 SSE 请求路由到同一个 worker 实例，否则队列为空，SSE 挂起直到超时。
+**发帖和这条 SSE 必须在同一实例。** Executor 把 `STREAM_DELTA` 发进本进程的 `InMemoryForum`。另一个 Pod 的订阅表是空的，也没有这条连接的 `asyncio.Queue`。`redis_forum.py` 是一份完整的 Redis Streams / Pub/Sub 实现，文件头没有「TODO: Replace delegate」这句；它只是没被 `bootstrap.py` 选用。D-23 撤回之后，不能把它当成已经接上的扩容开关。多副本时，这次 HTTP 连接必须钉在发帖的那个进程上。钉不住的时候，流式帧不会跟过去，轨迹表也补不回 token。
 
-**回放粒度与存储成本的矛盾。** 如果把所有 `STREAM_DELTA` 持久化，存储成本高，但断线重连时可以逐 token 回放。如果只持久化最终结果，存储成本低，但重连后用户会看到内容突然出现而非流式打字。当前方案选择后者：ephemeral 事件不持久，persistent 事件持久，重连只能回放结构化结果。这对大多数场景可以接受，但对流式打字的体验有降级。
+**没有逐帧回放。** ephemeral 不分配 seq，handler 也不按 `Last-Event-ID` 重放 persistent。断线之后用户看到的是一次新 run，或者事后去轨迹表查步骤结果。这不是「只回放最终结果、不回放 token」的已接通策略，而是回放代码没有接上。
 
 **SSE 长连接的负载均衡。** 传统 HTTP 负载均衡按请求分发，SSE 是一条长连接，连接期间占用一个 worker 的 asyncio 协程槽。在并发用户高峰时，不均匀的连接分布会导致部分 worker 协程堆积而其他 worker 空闲。现有实现没有连接数感知的调度，依赖 Nginx upstream 的轮询策略，这在极端场景下会出现热点 worker。根本解法是引入连接计数感知的路由，但这超出了当前单 worker 部署的范围。
 

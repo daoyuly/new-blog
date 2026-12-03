@@ -90,6 +90,24 @@ noDate: true
 
 ---
 
+## 2026-12-03 读者七问的校正
+
+对照当天代码改了正文。旧段落不再当作现行事实。
+
+| 问 | 代码事实 |
+|---|---|
+| Forum 与 SSE | `bootstrap.py` 固定 `InMemoryForum()`。SSE 是同进程 `subscribe_run` → `asyncio.Queue`。`redis_forum.py` 未挂载。独立扩缩容的前提（跨进程日志已挂上，且 handler 按游标读）不成立 |
+| 三条 Worker | IM Event、Usage Habit 是 RocketMQ。主动执行是 Redis List `BLPOP`。三者都要 `PROACTIVE_SERVICE_ENABLED=true`，默认 `false` |
+| Planner | 默认 `THINKING_PIPELINE_RACE_MODE=on` 的四路赛跑。`off` 才退回 fast→slow 串行 |
+| SkillRouter | 无 tag 层。缺 `general` 时保留原 capability，不取首个已注册能力。置信度 0.3 会被 Orchestrator 以 `< 0.5` 跳过派发。媒体改写还要求 `media_creation` 已注册 |
+| SSE 重连 | 帧序号是连接内计数，不是 `post.seq`。不读 `Last-Event-ID`。另一进程不能续上。轨迹表是步骤记录 |
+| 主动执行崩溃 | `BLPOP` 之后、`mark_running` 之前崩溃：payload 已出队，行仍是 `PENDING`。没有扫描重入队。`ReliableTaskQueue` 没接到这条链路。口袋加工会构造它，但那个 Worker 默认不启 |
+| 主动反馈 | 只开主动服务开关不会让拒绝立刻减少同类提醒。`CORRECTION_MEMORY_MODE` 默认 `off`。`bandit_mode()` 固定 `off`。机会层疲劳在独立的 proactive-service，不由这个开关打开 |
+
+第 18 章、第 20 章此前写在「没有逐行重审」里。上面这几条已经按代码改过。其余没点名的段落仍以 grep 为准。
+
+---
+
 ## 维护约定
 
 1. 新差异追加在末尾，保留识别日期。

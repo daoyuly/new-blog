@@ -8,7 +8,7 @@ noDate: true
 ---
 # 小懂工程方法论
 
-> 这是 2026-12-02 发布到博客的副本。章节之间的链接已改成站内地址；指向小懂仓库内部文档和源码的链接改为说明，不再跳转。
+> 这是 2026-12-03 更新后的公开副本。章节之间的链接已改成站内地址；指向小懂仓库内部文档和源码的链接改为说明，不再跳转。
 
 > 一个 toB 全能助手 Agent 背后的设计哲学与工程范式
 >
@@ -88,11 +88,11 @@ Prompt 是 Agent 的源代码，工程范式是这套源代码的「编程语言
 - [第十七章 — 业务模块插件化](/xiaodong-methodology/17-plugins/)
   `_CAPABILITY_META` + Plugin + composition.py，新增一个业务能力只需要三步。
 - [第十八章 — SSE 流式协议](/xiaodong-methodology/18-sse/)
-  Redis 队列 → SSE handler，Agent 与 Web 前端之间的事件契约。
+  进程内 Forum → asyncio.Queue → SSE handler。Redis 不在这条流上。
 - [第十九章 — Nacos 动态服务发现](/xiaodong-methodology/19-nacos/)
   配置、服务、MCP 工具统一从 Nacos 发现与热更新。
 - [第二十章 — RocketMQ 事件驱动](/xiaodong-methodology/20-rocketmq/)
-  IM Event、Usage Habit、Proactive Exec 三条独立消费链路并列运行。
+  IM Event 和 Usage Habit 走 RocketMQ；主动执行走 Redis List。三条都受 `PROACTIVE_SERVICE_ENABLED` 门控，默认不启。
 - [第二十一章 — 长期记忆（memoryos）](/xiaodong-methodology/21-memoryos/)
   单引擎 memoryos：ingest / recall、预算超时、召回选取。文件名保留旧路径；cognitive 已下线，只留史料。
 - [第二十二章 — 调度器矩阵](/xiaodong-methodology/22-schedulers/)
@@ -122,6 +122,8 @@ Prompt 是 Agent 的源代码，工程范式是这套源代码的「编程语言
 
 本方法论主体成稿于 2026-06-22。2026-10-12 曾按当时的代码与已落地设计校正能力口径、思考管线赛跑、memoryos 单引擎、W2B-1/W2B-2 下线、lifespan 与调度器现状；未逐条重审的 2.6 遗留位留在附录 B 第三节，并在 [附录 C](/xiaodong-methodology/c-doc-code-diff/) 标明。
 
-2026-12-02 更新范围：补全第十六章的架构设计、故障修复、shadow 子系统、发布期间副作用与 `DECISION` 门控，并修正文档入口。同日按现行代码补了第五章「上下文投影与话题锁定」。9 月方案里「锁上后清空 summary / gap」已经退回，以第五章为准。**除此之外没有重新逐章核对全书与当前源码**；代码事实的最近一次核对仍以附录 C 标注日期和条目为准。
+2026-12-02 更新范围：补全第十六章的架构设计、故障修复、shadow 子系统、发布期间副作用与 `DECISION` 门控，并修正文档入口。同日按现行代码补了第五章「上下文投影与话题锁定」。9 月方案里「锁上后清空 summary / gap」已经退回，以第五章为准。
+
+2026-12-03 按读者七问改了第 2、3、4、6、7、18、20、22 章和序章、词典：SSE 走进程内 Forum；主动执行是 Redis List；Planner 默认四路赛跑；SkillRouter 不取首个能力；拒绝提醒在默认开关下不会立刻降权。条目在附录 C。其余章节没有逐行重审。
 
 一般原则不变：**文档与代码不一致时，以代码为准** —— 这本方法论解释「为什么」，不替代「是什么」。发现新的差异请补进附录 C，让下一位读者受益。

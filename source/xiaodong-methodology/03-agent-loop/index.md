@@ -23,9 +23,9 @@ noDate: true
 | 节点 | 类 / 模块 | 核心职责 |
 |------|----------|----------|
 | Orchestrator | `OrchestratorAgent`（`orchestrator_agent/orchestrator.py`）| 生命周期管理、记忆召回、调度 Planner、DAG 派发 |
-| Planner | `PlannerAgent`（`planner_agent/planner.py`）| 意图识别（三级管线）、生成 DAG 执行计划 |
+| Planner | `PlannerAgent`（`planner_agent/planner.py`）| 默认四路赛跑出意图；`THINKING_PIPELINE_RACE_MODE=off` 才退回 fast→slow 串行。然后生成 DAG |
 | Executor | `ExecutorAgent`（`executor.py`）| 受 execution_contract 约束执行单个步骤 |
-| SkillRouter | `SkillRouter`（`skill_router.py`）| 四级降级把 capability 字符串解析为注册能力 |
+| SkillRouter | `SkillRouter`（`skill_router.py`）| 精确匹配、intent 解析、fallback 三级。Tag 路由已删。缺 `general` 时保留原 capability，不取首个已注册能力 |
 | OutputProtocol | `output_protocol/`（`mapping.py` + `serializer.py`）| 把异构 Forum 事件归一化为前端 SSE Block 协议 |
 
 这五个节点不共享进程内调用栈，它们通过 `forum.persistent` / `forum.ephemeral` 两条消息通道异步协作。这一设计让每个节点可以独立迭代、独立超时、独立观测。
@@ -109,21 +109,21 @@ Orchestrator 的一个关键约束是：**它不生成计划，也不执行步�
 
 ---
 
-## SkillRouter：四级降级让路由稳定
+## SkillRouter：三级解析，再加一道有前提的媒体守卫
 
-`SkillRouter`（`skill_router.py`）是 Planner 输出与实际注册能力之间的缓冲层。它的存在原因很简单：LLM 的输出不保证精确匹配 Registry 里的 capability 名称。
+`SkillRouter`（`skill_router.py`）是 Planner 输出与实际注册能力之间的缓冲层。LLM 的输出不保证精确匹配 Registry 里的 capability 名称。
 
-`resolve_capability()` 按顺序尝试四级：
+`resolve_capability()` 现在只有三级。Tag 倒排那一层已删，不要再按「四级降级」读。
 
-**Level 1 — 精确匹配**：capability 字符串直接在 `CapabilityRegistry` 中命中，且 source 不是 `mcp`（MCP 工具级能力名不参与此层，因为 PolicyEngine 只注册 subagent 级名称）。置信度 1.0。
+**Level 1 — 精确匹配**：capability 在 `CapabilityRegistry` 里命中，且 `source` 不是 `mcp`。置信度 1.0。
 
-**Level 2 — intent 解析**：从 intent 字符串中提取 capability 和 action。`"schedule_create"` → `("schedule", "create")`；`"scheduleAgent_createSchedule"` → `("schedule", "create")`。覆盖 Planner 输出 intent 而非 capability 的场景。置信度 0.9。
+**Level 2 — intent 解析**：从 intent 或 MCP 工具名抽出 capability 和 action。`"schedule_create"` → `("schedule", "create")`。能力要已注册，action 要在该能力声明的 `actions` 里。Planner 的 action 和工具名推导出的 action 冲突时，返回 `source="action_conflict"`、置信度 0.0，不改去 `general`。其余命中置信度 0.9。
 
-**Level 3 — tag 路由**：把 capability / intent 拆成关键词，通过 `CapabilityRegistry.match_by_tags()` 做倒排索引匹配，优先返回非 MCP 工具级能力。置信度 0.7。
+**Level 3 — Fallback**：上面都没有命中。Registry 里有 `general` 就改成 `general`，没有就把**原来的 capability 字符串留着**。不会去拿「第一个已注册能力」。置信度 0.3，`source="fallback"`。
 
-**Level 4 — Fallback**：三级均未命中，降级为 `"general"`（兜底闲聊能力），前提是 `general` 在 Registry 中已注册。置信度 0.3。
+Orchestrator 在派发前看 `_resolve_confidence`。低于 0.5 的步骤不执行，发 `STEP_FAILED`。所以 fallback 的 0.3 也不会真的跑进闲聊。
 
-代码里还留着 **媒体守卫**（`_apply_media_guard()`）：解析结果落入 `general` 且输入命中媒体生成强信号时，试图改写成 `media_creation`。守卫先查 Registry，`media_creation` 未注册则不覆盖。2026-10-12 的 `_CAPABILITY_META` 没有这个键，文生图 / 音乐 / 视频写在 `general` 的 actions 里，这条守卫在现网注册表上不会生效。
+**媒体守卫**（`_apply_media_guard()`）挂在 `resolve_step()` 末尾，三件事同时成立才改写：解析结果是 `general` 或 `general_chat`；`input_payload.query` 命中媒体生成强信号；Registry 里已经有 `media_creation`。改写后置信度写成 0.85。`media_creation` 没注册就保持原样。2026-10-12 的 `_CAPABILITY_META` 没有这个键，文生图、音乐、视频写在 `general` 的 actions 里，这条守卫在那张注册表上不会生效。和第 4 章同一条。
 
 整套降级机制的工程价值在于：**路由失败是一个可以被自动恢复的场景，而不是一个必须抛错给用户的错误**。每一级降级都会记录 `_resolve_source` 和 `_resolve_confidence`，供 Orchestrator 判断是否需要 replan，也供 perf-analyze 工作流定位路由质量问题。
 
@@ -147,11 +147,31 @@ OutputProtocol 做的事情只有一件：**格式转换**。它不做业务判�
 
 ---
 
-## 流式输出：Redis 队列 → SSE Handler
+## 流式输出：进程内 Forum → asyncio.Queue → SSE Handler
 
-Executor 发布 `STREAM_DELTA` 到 `forum.ephemeral` 后，事件并不直接写入 HTTP 响应。Forum ephemeral channel 背后是 Redis 队列：每个 `run_id` 对应一条独立队列，SSE handler（`modules/conversation_message/handler.py`）持续消费这条队列，经 OutputProtocol 转化后写入 HTTP SSE 响应。
+Executor 把 `STREAM_DELTA` 发到 `forum.ephemeral`，不直接写 HTTP 响应。现行运行时在 `bootstrap.py` 里固定 `InMemoryForum()`。ephemeral 是进程内订阅表，不写 Redis，也不分配 Forum `seq`。SSE handler（`modules/conversation_message/handler.py`）在**同一个进程**里 `subscribe_run`，回调把帖子放进这条连接自己的 `asyncio.Queue`，再编成 SSE 帧。
 
-这条链路的细节（队列键规则、heartbeat 机制、断线重连策略、`message_end` 后的队列清理）在 [第十八章 — SSE 流式协议](/xiaodong-methodology/18-sse/) 里展开。这里只需记住一条：**Executor 和 SSE handler 之间没有直接调用，Redis 队列是唯一的耦合点**。这让 Executor 和 HTTP 层可以完全独立地扩缩容，也让 Agent Loop 的任何一段异常不会直接砸到 HTTP 连接上。
+```text
+Executor.forum.ephemeral.post(STREAM_DELTA)     进程内，无 seq
+Executor / Orchestrator.forum.persistent.post   进程内列表，有 seq
+        │  同步回调（subscribe_run / persistent.subscribe）
+        ▼
+这条 HTTP 连接的 asyncio.Queue               同一进程、同一事件循环
+        │
+        ▼
+_run_sse()：id 是 {run_id}:{本连接自增序号}    心跳和一帖多帧都占序号
+        │
+        ▼
+StreamingResponse
+```
+
+`redis_forum.py` 里有 Redis Streams 和 Pub/Sub 的实现，没有挂进 bootstrap。D-23 撤回之后它不是这条链路的队列。
+
+必须留在同一进程的，是 ephemeral 的发布和订阅、persistent 的内存列表，以及这条 `asyncio.Queue`。换一个 Pod，订阅表是空的，`STREAM_DELTA` 不会跟过去。
+
+可以跨进程的是别的存储：幂等键、轨迹表、主动执行用的 Redis List。它们不搬运这一轮的流式帧。
+
+「Executor 和 HTTP 可以完全独立扩缩容」要等 Forum 真的换成已挂载的跨进程实现。现行前提是：同一次 run 的发帖进程和握着 SSE 连接的进程是同一个。细节和断线之后发生什么，见 [第十八章](/xiaodong-methodology/18-sse/)。
 
 ---
 
@@ -183,7 +203,7 @@ Executor 发布 `STREAM_DELTA` 到 `forum.ephemeral` 后，事件并不直接写
 
 ## 这一章想留下的一句话
 
-> **Agent Loop 的稳定性不来自每个节点的健壮，而来自节点之间的解耦**：Forum 是它们唯一的通信方式，Redis 是唯一的状态容器，OutputProtocol 是唯一的输出出口。任何一个节点挂掉，不会把错误传播到它不该传播的地方。
+> **Agent Loop 的稳定性不来自每个节点的健壮，而来自节点之间的契约**：Forum 是它们的通信方式，现行实现在进程内存里；OutputProtocol 是输出出口。跨进程的状态在 Redis 和数据库里，不在这条 SSE 上。
 
 接下来请翻到 [第四章 — 工具系统](/xiaodong-methodology/04-tools/)，看 CapabilityRegistry 和 Plugin 如何让已登记的能力对 Planner 稳定可见。
 

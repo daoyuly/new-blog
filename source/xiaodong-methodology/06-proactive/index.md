@@ -116,34 +116,21 @@ Worker 的生命周期由 `main.py` 的 lifespan 管理，**必须在 MCP bootst
 
 ---
 
-## 阶段 5：用户反馈 —— 三种信号、一个收口
+## 阶段 5 和 6：只开主动服务开关时，拒绝不会立刻减同类提醒
 
-主动服务推送之后，需要观察用户的反应。小懂把反应归成三类：
+`PROACTIVE_SERVICE_ENABLED=true` 只决定三条 Worker 启不启。它不打开纠错记忆，也不打开动态路由。用户拒绝一条提醒之后，下一轮不会因为这个开关就少推同类内容。
 
-- **显式接纳**：用户点击操作按钮、回复「好的 / 谢谢 / 收到」、按提议执行后续动作
-- **显式拒绝**：用户说「不需要 / 不用了 / 别再提醒了」、关闭 / 屏蔽通知
-- **静默忽略**（silent FAILED）：用户没回复、超出回复窗口、没有交互 —— 这一类最难判，但信号量最大
+各条反馈路径的生效条件：
 
-三类信号统一通过：
+| 路径 | 代码 | 默认 | 只开主动服务开关时 |
+|---|---|---|---|
+| 执行 Worker | `main.py` lifespan | `PROACTIVE_SERVICE_ENABLED=false` | 打开后才会消费指令并执行 |
+| 纠错记忆 | `correction_memory_mode()`，默认读 `CORRECTION_MEMORY_MODE` | `off` | 仍是 off。`user_feedback` 插件只在 mode 不是 off 时写纠错，而且写的是用户反馈意图，不是主动提醒的拒绝 |
+| Bandit 路由 | `bandit_routing.bandit_mode()` | 固定返回 `off`，注释写明未挂进路由主路径 | 拒绝次数不会改下一轮选臂 |
+| `feedback_strategy` / `reply_classifier` | Agent Loop 里的反馈与回复分类 | 跟主动开关无关 | 不负责给主动提醒降权 |
+| 机会层疲劳、冷却 | 独立的 proactive-service | 不由本服务这个开关控制 | 本仓库的拒绝处理不会回写那边的 `last_acted_at` / `care_cooldown` |
 
-- `app/kernel/agent/feedback_strategy.py`：把显隐式反馈翻译成可消费的事件
-- `app/kernel/agent/reply_classifier.py`：评估回答的恰当性
-- `proactive.silent_fail` 专用埋点：silent FAILED 单独走一个监控通道，方便做接纳率分析
-
-收口到同一组事件流后，下游既可以做实时 dashboard（主动服务接纳率、误触率），也可以做离线训练（feed 给 bandit_routing / correction_memory）。
-
----
-
-## 阶段 6：改进服务 —— 闭环回到下一轮
-
-反馈不能只用来打 dashboard，它必须**真实改变下一轮的判定**。改进有两条路径：
-
-- **`correction_memory`**：把"这一类主动服务被拒绝"沉淀成纠错记忆。下一次同一信号触发同类候选时，降权或抑制
-- **`bandit_routing`**：把主动服务的接纳率视作能力的"效果反馈"，调整下一轮筛选阶段对该能力的探索 / 利用权重
-
-注意：改进**不直接修改用户画像**。主动服务的失败不是"用户偏好的改变"，而是"系统判断的失误" —— 把它写进画像会让模型把锅扣给用户。这条边界由第十三章的 `memory_pii_guard` 与本章阶段 3 的「跳过写记忆」共同保证。
-
-第十二章「自进化架构」讨论了 correction_memory 与 bandit_routing 的通用机制；本章只关心它们在主动服务回路里的特定接入点。
+所以「改进服务」这两段是设计意图，不是默认配置下已经接通的闭环。要让拒绝影响下一轮，至少还得单独打开 `CORRECTION_MEMORY_MODE`，并且那条写入得真的接上主动提醒的拒绝事件。Bandit 即使改环境变量，当前函数也直接返回 `off`。机会层的降频在另一个服务里，用自己的疲劳和冷却，不随本服务的主动开关一起打开。
 
 ---
 

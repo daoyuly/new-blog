@@ -328,7 +328,7 @@ PII 清洗分布在数据生命周期的四个位置，各有独立模块和环�
 
 ### SSE（Server-Sent Events）
 
-小懂的流式输出协议。Agent Loop 产生的 ForumPost 经 OutputProtocol 序列化为 SSE 2.0 Block 模型，通过 Redis 队列推送给 SSE handler（`StreamingResponse`），最终以长连接持续推送给前端。SSE 协议本质上是「Forum PostType 契约在 HTTP 长连接上的一次投影」——Forum 内部事件模型是所有端共享的，SSE 只是其中一个消费端。WebSocket、钉钉推送等其他消费端无需改变 Agent 节点的发布逻辑。
+小懂的流式输出协议。Agent Loop 产生的 ForumPost 经 OutputProtocol 序列化为 SSE 2.0 Block 模型。现行路径是进程内 `InMemoryForum` 的订阅回调，写进这条连接自己的 `asyncio.Queue`，再由 `StreamingResponse` 推给前端。Redis 不在这段路上。帧上的 `id` 是连接内序号，不是 Forum 帖子的 `seq`。SSE 是 Forum 事件在 HTTP 长连接上的一个消费端。钉钉推送不走这条 SSE。
 
 对应章节：[第三章](/xiaodong-methodology/03-agent-loop/)、[第十八章](/xiaodong-methodology/18-sse/)
 
@@ -336,7 +336,7 @@ PII 清洗分布在数据生命周期的四个位置，各有独立模块和环�
 
 ### Redis 队列 / Agent 轨迹
 
-SSE 链路中，Forum 的 `EphemeralChannel` 把流式事件推入 Redis List，SSE handler 用 `BLPOP` 消费后推送给前端。序列号机制支持断线重连时的事件回放。轨迹持久化是 Redis 队列之外的第二条通路：Agent 执行轨迹（`AgentRunStep`）经 PII 脱敏后写入数据库，供后续复盘与合规审计使用，这两条通路在写入时间点和存储介质上均独立，互不干扰。
+流式帧不进 Redis List。ephemeral 帖留在本进程，handler 用 `asyncio.Queue` 取走，不使用 `BLPOP`，也不按 `Last-Event-ID` 回放。主动执行才使用 Redis List（`proactive:exec:queue`），那是另一条队列。轨迹表是步骤级记录，和这条 SSE 分开写，补不回已经断开的 token。
 
 对应章节：[第十八章](/xiaodong-methodology/18-sse/)
 

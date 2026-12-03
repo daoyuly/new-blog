@@ -104,7 +104,9 @@ per-user 锁的粒度是 user_id，而不是全局锁 —— 这意味着两个�
 
 **Forum 后端当前状态（2026-07-16）**：`InMemoryForum`（`app/kernel/forum/memory_forum.py`）是**全局唯一在跑**的实现。历史上曾按架构决策 D-23 在生产环境启用 `RedisForum`（`app/kernel/forum/redis_forum.py`）作为多 pod 跨进程通信底层，但被诊断为线上"重复推送"事故的根因后已下线，**D-23 决策已撤回**（详见 [附录 B — 已撤回决策](/xiaodong-methodology/b-decisions/#已撤回决策)）。
 
-`redis_forum.py` 1218 行代码仍在仓库里，但仅作为契约参考，未挂入运行链路；`SharedForum` 的接口契约完整、语义正确 —— **但当前是单进程语义**：多 pod 部署时，同一 `run_id` 的帖子不会跨进程可见，`wait_for` / `subscribe_run` 在跨 pod 场景 100% miss，这是**已知 tradeoff 而非计划中的过渡状态**。任何"未来直接把底层替换成 RedisForum 就能多 worker 化"的推论都是错的：重复推送根因未修，替换等于复现事故。多 worker 化的正确路径需要重新设计（候选：Redis Streams + consumer group、或事件总线做外置）。
+`redis_forum.py` 仍在仓库里，没有挂进运行链路。当前是单进程语义：另一个 Pod 看不到同一 `run_id` 的帖子，`wait_for` / `subscribe_run` 会 miss。这是已知取舍，不是「先用内存、马上换成 Redis」的过渡。直接把底层换回 RedisForum 会把已经撤回的重复推送带回来。
+
+SSE 就落在这个边界上。Executor 发帖、handler 的 `subscribe_run`、那条 `asyncio.Queue` 必须是同一个进程。Redis 不在这段路上。第三章画了整条链路。第三章里「Executor 和 HTTP 可以独立扩缩容」要等跨进程 Forum 重新设计并挂上之后才成立，现在不成立。
 
 ### scoped_forum 的用户隔离
 

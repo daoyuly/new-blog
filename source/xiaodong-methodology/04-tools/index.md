@@ -92,11 +92,11 @@ Plugin 类本身只管执行，不管「描述自己是什么」。描述的职�
 
 ---
 
-## SkillRouter 的四级降级机制
+## SkillRouter 的解析顺序
 
-Planner 输出的 plan 里，每一个 step 都携带一个 `capability` 字段。Planner 是一个 LLM，它不总能精确地输出 Registry 里已注册的能力名称——这是工具数量增长之后必然面对的问题。`app/kernel/agent/skill_router.py` 的 `SkillRouter` 在 Executor 拿到 step 之前介入，把 Planner 输出的能力名称映射到实际注册的能力。
+Planner 输出的 plan 里，每一个 step 都携带一个 `capability` 字段。Planner 是一个 LLM，它不总能精确地输出 Registry 里已注册的能力名称。`app/kernel/agent/skill_router.py` 的 `SkillRouter` 在派发之前介入。Tag 路由已经删除，不要再按四级降级读。和第 3 章同一条。
 
-`SkillRouter.resolve_capability(capability, action, intent)` 按以下四级顺序依次尝试：
+`SkillRouter.resolve_capability(capability, action, intent)` 按下面三级尝试：
 
 **Level 1：精确匹配（exact）**
 
@@ -106,15 +106,13 @@ Planner 输出的 plan 里，每一个 step 都携带一个 `capability` 字段�
 
 Planner 有时会把 capability 和 action 连写成一个字符串，比如 `schedule_create`。`_parse_intent` 方法通过下划线切分提取出 capability 部分（`schedule`）和 action 部分（`create`），分别在 Registry 里验证合法性——能力存在、且 action 在该能力的 `actions` 声明列表中。命中时 `confidence=0.9`，`source="intent_parse"`。
 
-**Level 3：Tag 路由（tag_match）**
+**Level 3：Fallback**
 
-若前两级都未命中，`_extract_search_tags` 从 capability 字段和 intent 字段中提取关键词列表，交给 Registry 的 `match_by_tags(tags)` 做倒排索引查找。`match_by_tags` 返回所有至少命中一个 tag 的 Capability，按命中数降序、同命中数再按 `priority` 降序排列，取置信度最高的候选。命中时 `source="tag_match"`。
+上面都没有命中时，Registry 里有 `general` 就改成 `general`，没有就把原来的 capability 字符串留下。不取第一个已注册能力。`source="fallback"`，置信度 0.3。
 
-**Level 4：Fallback**
+Orchestrator 看到 `_resolve_confidence < 0.5` 就不派发，这条步骤记 `STEP_FAILED`。fallback 因此不会真的执行闲聊或某个随便挑出来的能力。
 
-若三级全部失败，检查 Registry 里是否注册了 `general` 能力，有则路由到 `general`（闲聊兜底），没有则取第一个已注册能力做最后兜底，`source="fallback"`。
-
-除了四级路由，架构 2.6 还在 Level 3 之后引入了一个媒体意图守卫：当 SkillRouter 把请求路由到 `general` 或 `general_chat`，但用户原始请求包含明确的图片/视频/音乐生成或检索关键词时，守卫会强制将 capability 改写为 `media_creation`，置信度 `0.85`。这不改变四级降级的主路径，只是在 Planner 误判媒体意图时的一个后置纠偏。
+媒体守卫在 `resolve_step()` 的末尾，不在这三级里面。三件事同时成立才把 capability 改成 `media_creation`，并把置信度写成 0.85：当前解析结果是 `general` 或 `general_chat`；用户原句命中媒体生成强信号；Registry 里已经注册了 `media_creation`。没注册就不动。这和第三章的写法一致。检索类请求不走这条改写。
 
 整条降级链的最终结果是 `ResolvedCapability` 对象，携带 `capability`、`action`、`confidence`、`source` 四个字段，向上暴露给 Orchestrator 的 `_dispatch_ready_layer`，同时也作为可观测数据点写入 step 的 `_resolve_confidence` 和 `_resolve_source` 字段，为后续的路由质量分析提供依据。
 
@@ -157,15 +155,14 @@ SkillHub 是另一个维度的工具扩展机制，详见第十章。此处仅�
 
 ## 一次工具调用失败的降级路径
 
-假设 Planner 输出了一个不存在的 capability `health_consult_query`：
+假设 Planner 输出了一个 Registry 里没有的 capability：
 
-1. SkillRouter Level 1 精确匹配：Registry 里没有 `health_consult_query`，miss
-2. SkillRouter Level 2 Intent 解析：切分得到 `health_consult`，Registry 里没有，miss；再切 `health`，也没有，miss
-3. SkillRouter Level 3 Tag 路由：从 `health_consult_query` 和 intent 里提取关键词，`health` 命中了 `health_consulting` 能力的 tag 索引，返回 `health_consulting`，`confidence=0.6~0.8`
-4. Executor 拿到 `ResolvedCapability(capability="health_consulting", source="tag_match")`，继续执行
-5. `HealthConsultingPlugin.execute(step, run_context)` 被调用，完成业务逻辑，返回 `SubagentResult`
+1. 精确匹配 miss。
+2. intent 解析也对不上已注册能力和它的 action 列表。
+3. Fallback：有 `general` 就写成 `general`，没有就保留原字符串。置信度都是 0.3。
+4. Orchestrator 因置信度低于 0.5 跳过派发，这一步变成 `STEP_FAILED`，而不是执行「第一个已注册能力」，也不是静默改去闲聊。
 
-若 Level 3 也没有命中任何 tag，SkillRouter 进入 Level 4 Fallback，路由到 `general`（闲聊兜底），用户得到一个通用回复，而不是一个 500 错误。整条链路里，没有任何一级在失败时直接抛错——降级是第一反应，抛错是最后手段。
+动作冲突是另一条出口：`source="action_conflict"`、置信度 0.0，同样不会派发。媒体改写只有在 `media_creation` 已注册、且前面的解析落在 `general` 上时，才会把置信度抬到 0.85 并放行。
 
 ---
 

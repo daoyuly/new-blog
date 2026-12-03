@@ -185,14 +185,13 @@ runtime = await get_or_create_runtime(injector)
   │               │  SkillRouter.resolve_capability(intent)
   │               │  ├─ exact match
   │               │  ├─ intent_parse
-  │               │  ├─ tag_match
-  │               │  └─ fallback
+  │               │  └─ fallback（无 tag_match；缺 general 不取首个能力）
   │               ▼
   │             Plugin.invoke(...) → 业务 service / MCP 工具 / LLM
   │
   ├──► OutputProtocol      （组装最终输出结构）
   │
-  └──► SSE Sink (Redis 队列 → SSE handler) → 前端流式接收
+  └──► SSE Sink（进程内 Forum → asyncio.Queue → SSE handler）→ 前端流式接收
 ```
 
 异步触发链路（RocketMQ / 定时任务 / 主动服务）的入口不同，但**进 Runtime 之后的路径完全一样** —— 这是「内核与业务分离 + 状态外置」共同实现的：内核不关心调用方是谁，只关心传进来的 message 和 user_context。

@@ -50,7 +50,9 @@ noDate: true
 
 前两条链路的触发源在 RocketMQ，消息由外部系统投递。主动服务执行的触发源是小懂自身的 HTTP 接口（`app/modules/proactive_service_exec/handler.py`）：业务侧调用接口，handler 把 payload 通过 `ProactiveExecQueue.put()` 推入 Redis List `proactive:exec:queue`，Worker 用 `BLPOP` 取出后调用 `runtime.handle_message`。
 
-`app/modules/proactive_service_exec/queue.py` 实现了这个队列。它的 key 由 `PROACTIVE_EXEC_QUEUE_KEY` 配置，默认是 `proactive:exec:queue`。入队用 `RPUSH`，消费用 `BLPOP`，是标准的 at-most-once 语义。代码注释里明确标注了这是「已知风险 1」，待 `ReliableTaskQueue` 通用组件补全后替换。
+`app/modules/proactive_service_exec/queue.py` 实现了这个队列。key 由 `PROACTIVE_EXEC_QUEUE_KEY` 配置，默认 `proactive:exec:queue`。入队 `RPUSH`，消费 `BLPOP`，语义是 at-most-once。注释写明这是已知风险，等 `ReliableTaskQueue` 补上。那次替换还没接到这条链路上。
+
+Worker 在 `BLPOP` 拿到 payload 之后才调用 `mark_running`（CAS：`PENDING → RUNNING`）。进程如果在取出之后、改状态之前崩溃，payload 已经离开 Redis List，库里的行仍是 `PENDING`。现行代码没有扫描待执行记录、没有重新入队，也没有把这条记成丢失。进程还活着、并且异常被 `except` 接住时，才会 `mark_failed`。停机排空只处理当时还在跑的任务，不补这次窗口。
 
 ### Worker 的核心逻辑
 
@@ -124,7 +126,7 @@ stop_rocketmq_usage_habit_worker()          # 最后
 
 proactive_exec_worker 的停机逻辑最为复杂。`stop_proactive_exec_worker()` 设置 `_stop_event`，`_worker_loop` 在下一次 BLPOP 超时后（最多 `_BLPOP_TIMEOUT_S = 1s`）感知到停止信号，退出主循环并进入 `_drain_in_flight`。
 
-`_drain_in_flight` 会等待所有 in-flight 的 asyncio.Task 自然结束，最长等 `_inflight_drain_timeout_s`（默认 60 秒）。60 秒内结束的任务正常收尾；超时未结束的任务，会被强制 `mark_failed("worker shutdown timeout")` 并 cancel，防止 `ProactiveExecRecord` 永久停在 `RUNNING` 状态，让对账协程后续能识别并处理。
+`_drain_in_flight` 会等待所有 in-flight 的 asyncio.Task 自然结束，最长等 `_inflight_drain_timeout_s`（默认 60 秒）。60 秒内结束的任务正常收尾；超时未结束的任务，会被强制 `mark_failed("worker shutdown timeout")` 并 cancel，避免这条记录停在 `RUNNING`。这只覆盖进程还活着、并且走进停机排空的任务。取出之后、改状态之前的崩溃不在这里。主动执行这条链路上没有对账协程把 `PENDING` 重新入队。
 
 外层 `stop_proactive_exec_worker` 还有额外 10 秒的外层 `wait_for` 兜底，防止 `_drain_in_flight` 本身卡住导致 lifespan 永不退出。
 
@@ -141,7 +143,9 @@ RocketMQ 两条链路的停机相对简单：`RocketMQConsumerRunner.stop()` 设
 - **入队侧**：`SETNX dedup_key` → `INSERT PENDING` → `LPUSH pending`，任一步骤失败都有补偿删除，避免 dedup key 长期锁住同一个 `biz_id`。
 - **消费侧**：`BRPOPLPUSH pending → processing`，消息原子地从待消费 List 移到处理中 List，崩溃时对账协程可以从 processing List 里捞回超时任务重新投递。消费完成或失败后用 `LREM` 从 processing 删除。
 
-`ReliableTaskQueue` 同时提供同步 worker（`run_worker`，在线程里跑）和异步 consumer（`run_consumer`，在 asyncio 里跑），两者共享状态机操作，业务侧按自身运行时选择接入方式。`ProactiveExecQueue` 计划在独立期迁移到 `ReliableTaskQueue`，届时 at-most-once 的 BLPOP 会被 at-least-once 的 BRPOPLPUSH + 对账机制替代。
+`ReliableTaskQueue` 提供同步 `run_worker` 和异步 `run_consumer`。对主动执行这条链路，它仍是计划中的迁移，不是已经接上的队列。`ProactiveExecQueue` 继续用 BLPOP。
+
+口袋加工 Worker 会构造 `ReliableTaskQueue`，但 `FILE_POCKET_WORKER_ENABLED` 默认不是 `on`，那个 Worker 默认不跑。不能从「组件文件已经存在」推出「主动执行崩溃后会重新入队」。
 
 ---
 
