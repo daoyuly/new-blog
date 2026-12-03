@@ -151,6 +151,19 @@ handler 不读 `Last-Event-ID`，也不调用 `forum.persistent.read(since_seq)`
 旧连接的 :2 不能当作 persistent.read 的 since_seq。
 ```
 
+```mermaid
+sequenceDiagram
+    participant Browser as 浏览器
+    participant A as 进程 A
+    participant B as 进程 B
+    Browser->>A: 连接 1，帧序号计到 4 后断开
+    Note over A: ephemeral 帖没有 seq，队列随连接结束
+    Browser->>B: 重连，新的 HTTP 请求
+    B->>B: 新 run_id，帧序号从 1 另计
+    Note over B: 不读 Last-Event-ID，也不 read since_seq
+    B-->>Browser: 旧连接的 token 补不回来
+```
+
 ephemeral 的 token 没有游标可续。persistent 的 `seq` 只在当时那个进程的内存列表里，handler 当前也不拿它做回放。另一进程上的 `InMemoryForum` 看不到这些帖子，`asyncio.Queue` 也只属于原来那条连接。
 
 最终结果不能靠同实例把 SSE 续上来补 token。可以另查的是轨迹表和 `message_v2`：步骤级记录，不是逐帧回放。要让重连落到任意进程还能补流，得先把 Forum 换成已挂载的跨进程日志，并让 handler 真的按游标去读。这两件事现在都没有。

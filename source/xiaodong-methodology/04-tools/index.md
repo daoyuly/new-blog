@@ -114,6 +114,27 @@ Orchestrator 看到 `_resolve_confidence < 0.5` 就不派发，这条步骤记 `
 
 媒体守卫在 `resolve_step()` 的末尾，不在这三级里面。三件事同时成立才把 capability 改成 `media_creation`，并把置信度写成 0.85：当前解析结果是 `general` 或 `general_chat`；用户原句命中媒体生成强信号；Registry 里已经注册了 `media_creation`。没注册就不动。这和第三章的写法一致。检索类请求不走这条改写。
 
+```mermaid
+flowchart TD
+    A["resolve_capability"] --> B{"精确匹配，且 source 不是 mcp"}
+    B -->|"命中"| C["置信度 1.0"]
+    B -->|"未命中"| D{"intent 解析"}
+    D -->|"action 冲突"| E["置信度 0.0"]
+    D -->|"能力已注册且 action 合法"| F["置信度 0.9"]
+    D -->|"未命中"| G{"general 已注册?"}
+    G -->|"是"| H["改成 general，置信度 0.3"]
+    G -->|"否"| I["保留原 capability，置信度 0.3"]
+    C --> J{"低于 0.5?"}
+    E --> J
+    F --> J
+    H --> J
+    I --> J
+    J -->|"是"| K["STEP_FAILED，不派发"]
+    J -->|"否"| L{"结果是 general，且媒体强信号，且 media_creation 已注册?"}
+    L -->|"是"| M["改写为 media_creation，置信度 0.85，允许派发"]
+    L -->|"否"| N["按当前解析结果派发"]
+```
+
 整条降级链的最终结果是 `ResolvedCapability` 对象，携带 `capability`、`action`、`confidence`、`source` 四个字段，向上暴露给 Orchestrator 的 `_dispatch_ready_layer`，同时也作为可观测数据点写入 step 的 `_resolve_confidence` 和 `_resolve_source` 字段，为后续的路由质量分析提供依据。
 
 ---

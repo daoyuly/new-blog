@@ -54,6 +54,24 @@ noDate: true
 
 Worker 在 `BLPOP` 拿到 payload 之后才调用 `mark_running`（CAS：`PENDING → RUNNING`）。进程如果在取出之后、改状态之前崩溃，payload 已经离开 Redis List，库里的行仍是 `PENDING`。现行代码没有扫描待执行记录、没有重新入队，也没有把这条记成丢失。进程还活着、并且异常被 `except` 接住时，才会 `mark_failed`。停机排空只处理当时还在跑的任务，不补这次窗口。
 
+```mermaid
+sequenceDiagram
+    participant API as 入队接口
+    participant Redis as Redis List
+    participant Worker as 主动执行 Worker
+    participant DB as 执行记录
+    API->>DB: 写入 PENDING
+    API->>Redis: RPUSH payload
+    Worker->>Redis: BLPOP，payload 离开队列
+    alt 取出后、改状态前进程崩溃
+        Note over Worker,DB: 行仍是 PENDING，没有扫描，也不会重新入队
+    else 进程还在
+        Worker->>DB: mark_running，CAS 要求前态是 PENDING
+        Worker->>Worker: handle_message
+        Worker->>DB: SUCCESS 或 FAILED
+    end
+```
+
 ### Worker 的核心逻辑
 
 `app/modules/proactive_service_exec/worker.py` 的 `_worker_loop` 是一个 asyncio 协程。它把同步阻塞的 `queue.blpop()` 放进 `loop.run_in_executor` 执行，取到 payload 后用 `asyncio.create_task` 派发到受 `asyncio.Semaphore` 限流的 `_run_one` 协程，最大并发数由 `PROACTIVE_EXEC_MAX_CONCURRENCY` 控制，默认为 4。
@@ -80,6 +98,17 @@ result_text, run_id = await asyncio.wait_for(
 ### 状态机与结果落库
 
 `ProactiveExecResultService`（`app/modules/proactive_service_exec/service.py`）承载状态机操作与结果推送。状态流转是：`PENDING → RUNNING → SUCCESS / FAILED`，每一步用 CAS（UPDATE WHERE status = 前态）保证幂等。
+
+```mermaid
+stateDiagram-v2
+    [*] --> PENDING: 落库并 RPUSH
+    PENDING --> RUNNING: mark_running 成功
+    RUNNING --> SUCCESS: 结果可推送
+    RUNNING --> FAILED: 异常被接住，或停机排空超时
+    PENDING --> PENDING: BLPOP 之后进程崩溃，payload 已丢
+```
+
+最后一条不是一次成功的状态迁移。它标出崩溃之后记录停在哪里：仍然是 `PENDING`，队列里已经没有这份 payload。
 
 `mark_running` 的 CAS miss 表示同一个 `instruction_id` 已被另一个 Worker 实例取走（或被对账标记为 EXPIRED），当前协程直接返回，不重复执行。`complete_and_push` 里的 `_is_pushable_result` 守门函数会过滤掉 `"Planning timed out"`、`"success"` 等 orchestrator 内部哨兵字符串，防止把运行时错误文案直接推给用户。不可推送的结果会走 `mark_failed(notify=False)` 静默落库，不向用户发 IM。
 

@@ -30,6 +30,18 @@ noDate: true
 
 调度器按时间自己醒；Worker 堵在队列上。这个区分还在。变的是谁还被挂进 `main.py`。
 
+```mermaid
+flowchart TD
+    A["lifespan"] --> B["定时任务 Worker，Redis 队列，尝试启动"]
+    A --> C{"PROACTIVE_SERVICE_ENABLED"}
+    C -->|"false，默认"| D["IM Event 不启"]
+    C -->|"false，默认"| E["Usage Habit 不启"]
+    C -->|"false，默认"| F["主动执行不启"]
+    C -->|"true"| G["IM Event，RocketMQ"]
+    C -->|"true"| H["Usage Habit，RocketMQ"]
+    C -->|"true"| I["主动执行，Redis List BLPOP"]
+```
+
 ## 目录
 
 1. [调度器与 Worker：两种时间观](#调度器与-Worker：两种时间观)

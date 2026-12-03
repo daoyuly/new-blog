@@ -108,6 +108,18 @@ per-user 锁的粒度是 user_id，而不是全局锁 —— 这意味着两个�
 
 SSE 就落在这个边界上。Executor 发帖、handler 的 `subscribe_run`、那条 `asyncio.Queue` 必须是同一个进程。Redis 不在这段路上。第三章画了整条链路。第三章里「Executor 和 HTTP 可以独立扩缩容」要等跨进程 Forum 重新设计并挂上之后才成立，现在不成立。
 
+```mermaid
+sequenceDiagram
+    participant Exec as 进程 A 的 Executor
+    participant ForumA as 进程 A 的 InMemoryForum
+    participant ForumB as 进程 B 的 InMemoryForum
+    participant Handler as 进程 B 的 SSE Handler
+    Exec->>ForumA: post STREAM_DELTA
+    Handler->>ForumB: subscribe_run
+    Note over ForumA,ForumB: 两份内存互不可见
+    ForumB-->>Handler: 没有这张帖
+```
+
 ### scoped_forum 的用户隔离
 
 `UserScopedForum`（`app/kernel/forum/user_scoped_forum.py`）是一个 `SharedForum` 的装饰器。它把原始 Forum 的 persistent 和 ephemeral 两条通道分别包装成 `_UserScopedPersistent` 和 `_UserScopedEphemeral`，在每次 `post()` 时检查 `post.user_id` 是否为空，为空则自动注入当前用户的 `user_id`。

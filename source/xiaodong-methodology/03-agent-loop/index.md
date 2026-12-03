@@ -34,22 +34,24 @@ noDate: true
 
 ## 一次完整执行流程
 
+现状。Forum 在本进程内存里，图上的 SSE 出口不能画到另一个 Pod。
+
 ```mermaid
 flowchart TD
-    A([用户消息 / POST /v2/conversation]) --> B[Runtime.handle_message]
-    B --> C[OrchestratorAgent]
-    C -->|RUN_STARTED| C
-    C -->|记忆召回 + 上下文构建| D[PlannerAgent]
-    D -->|PLAN_CREATED| C
-    C -->|execution_contract 校验| C
-    C -->|STEP_DISPATCHED| E[ExecutorAgent]
-    E -->|SkillRouter.resolve_step| F[SkillRouter]
-    F -->|ResolvedCapability| E
-    E -->|adapter.execute → STREAM_DELTA| G[OutputProtocol]
-    G -->|SSE block_start / block_delta / block_end| H([前端 SSE])
-    E -->|STEP_COMPLETED / STEP_FAILED| C
-    C -->|所有步骤完成 → FEEDBACK_TO_USER| G
-    G -->|message_end| H
+    A["POST 对话"] --> B["Runtime.handle_message"]
+    B --> C["Orchestrator"]
+    C --> D["Planner 出 Plan"]
+    D --> C
+    C --> E["Executor"]
+    E --> F["SkillRouter"]
+    F -->|"置信度低于 0.5"| X["STEP_FAILED，不执行"]
+    F -->|"通过"| E
+    E -->|"STREAM_DELTA，无 seq"| G["本进程 InMemoryForum ephemeral"]
+    C -->|"FEEDBACK / RUN_COMPLETED，有 seq"| P["本进程 persistent"]
+    G --> Q["本连接 asyncio.Queue"]
+    P --> Q
+    Q --> H["SSE Handler 编帧"]
+    H --> S["浏览器"]
 ```
 
 ---
@@ -66,7 +68,7 @@ flowchart TD
 
 收到 Planner 的 `PLAN_CREATED` 回帖后，Orchestrator 通过 `DagDispatchMixin`（`orchestrator_agent/dag_dispatch.py`）做拓扑排序，把 DAG 中无依赖的步骤识别出来，批量发布 `STEP_DISPATCHED`，并在每个步骤完成后检查下一批可解锁的步骤。并发步骤各自在独立的 `asyncio.Task` 里运行，互不阻塞。
 
-在派发之前，Orchestrator 会对每个 step 调用 `SkillRouter.resolve_step()`，把 Planner 输出的 capability 字符串修正为 Registry 中确实存在的能力，同时记录解析置信度（`_resolve_confidence` / `_resolve_source`）。低置信度的步骤会触发 replan 而不是直接派发。
+在派发之前，Orchestrator 会对每个 step 调用 `SkillRouter.resolve_step()`，把 Planner 输出的 capability 字符串修正为 Registry 中确实存在的能力，同时记录解析置信度（`_resolve_confidence` / `_resolve_source`）。低于 0.5 的步骤不派发，记 `STEP_FAILED`。
 
 **3. 汇总与反馈阶段**
 
@@ -85,6 +87,21 @@ Orchestrator 的一个关键约束是：**它不生成计划，也不执行步�
 1. **肌肉记忆默认关**。`MUSCLE_MEMORY_ENABLED` 默认 `false`，向量 L1 不跑。规则反射 `muscle_reflex.py` 里的 hint 由模块在组合根注册；日程和穿搭 hint 默认不注册。
 2. **四路赛跑**。`thinking_pipeline/service.py` 的 `run_race_on`：规则门闩同步喂入，闲聊判定、thinking route、fast intent 真并行，每轮 `asyncio.wait` 后交给 Jury。`winner` 为闲聊则短路 `general_chat`；为 fast intent 且未被话题锁或跨能力守卫挡住则采纳；门闩、超时、L3 信号进入 `slow_thinking`。`SLOW_TASK_SPECULATIVE_MODE` 默认 `on`，慢思考可以与赛跑重叠。
 3. **快思考 / 慢思考仍是 Planner 内部两档**。`fast_thinking.py` 覆盖单一、清晰的意图；`slow_thinking.py` 出 DAG。赛跑关掉时，主流程退回 fast → slow 串行。
+
+```mermaid
+flowchart TD
+    A["_recognize_intent"] --> B{"THINKING_PIPELINE_RACE_MODE"}
+    B -->|"on，默认"| C["规则门闩同步进入"]
+    C --> D["闲聊判定、thinking route、fast intent 并行"]
+    D --> E["Jury"]
+    E -->|"闲聊"| F["general_chat"]
+    E -->|"fast，且话题锁未挡住"| G["采纳 fast"]
+    E -->|"门闩、超时或 L3"| H["slow_thinking 出 DAG"]
+    B -->|"off"| I["先 fast_thinking"]
+    I -->|"未覆盖"| H
+```
+
+`SLOW_TASK_SPECULATIVE_MODE` 默认 `on` 时，慢思考可以和赛跑重叠。话题锁挡住的是 fast 采纳新领域，不改这张图的入口。
 
 计划的输出是一个 `PlanOutput`，包含若干 `PlanStep`，每个 step 携带 `capability`、`action`、`input_payload`，以及步骤间依赖。Planner 的输出**不包含具体工具调用**：只出「做什么」，Executor 决定「怎么做」。
 
@@ -125,7 +142,7 @@ Orchestrator 在派发前看 `_resolve_confidence`。低于 0.5 的步骤不执�
 
 **媒体守卫**（`_apply_media_guard()`）挂在 `resolve_step()` 末尾，三件事同时成立才改写：解析结果是 `general` 或 `general_chat`；`input_payload.query` 命中媒体生成强信号；Registry 里已经有 `media_creation`。改写后置信度写成 0.85。`media_creation` 没注册就保持原样。2026-10-12 的 `_CAPABILITY_META` 没有这个键，文生图、音乐、视频写在 `general` 的 actions 里，这条守卫在那张注册表上不会生效。和第 4 章同一条。
 
-整套降级机制的工程价值在于：**路由失败是一个可以被自动恢复的场景，而不是一个必须抛错给用户的错误**。每一级降级都会记录 `_resolve_source` 和 `_resolve_confidence`，供 Orchestrator 判断是否需要 replan，也供 perf-analyze 工作流定位路由质量问题。
+整套降级机制的工程价值在于：**路由失败是一个可以被自动恢复的场景，而不是一个必须抛错给用户的错误**。每一级降级都会记录 `_resolve_source` 和 `_resolve_confidence`，供 Orchestrator 判断是否派发，也供 perf-analyze 工作流定位路由质量问题。
 
 ---
 
@@ -151,19 +168,24 @@ OutputProtocol 做的事情只有一件：**格式转换**。它不做业务判�
 
 Executor 把 `STREAM_DELTA` 发到 `forum.ephemeral`，不直接写 HTTP 响应。现行运行时在 `bootstrap.py` 里固定 `InMemoryForum()`。ephemeral 是进程内订阅表，不写 Redis，也不分配 Forum `seq`。SSE handler（`modules/conversation_message/handler.py`）在**同一个进程**里 `subscribe_run`，回调把帖子放进这条连接自己的 `asyncio.Queue`，再编成 SSE 帧。
 
-```text
-Executor.forum.ephemeral.post(STREAM_DELTA)     进程内，无 seq
-Executor / Orchestrator.forum.persistent.post   进程内列表，有 seq
-        │  同步回调（subscribe_run / persistent.subscribe）
-        ▼
-这条 HTTP 连接的 asyncio.Queue               同一进程、同一事件循环
-        │
-        ▼
-_run_sse()：id 是 {run_id}:{本连接自增序号}    心跳和一帖多帧都占序号
-        │
-        ▼
-StreamingResponse
+```mermaid
+sequenceDiagram
+    participant Browser as 浏览器
+    participant Handler as SSE Handler
+    participant Forum as 本进程 InMemoryForum
+    participant Exec as Executor
+    Browser->>Handler: POST，建立这条连接
+    Handler->>Handler: 新建 asyncio.Queue，分配 run_id
+    Handler->>Forum: ephemeral.subscribe_run
+    Handler->>Forum: persistent.subscribe
+    Handler->>Browser: 帧 1，message_id，此时还没有帖
+    Exec->>Forum: ephemeral.post STREAM_DELTA，不分配 seq
+    Forum->>Handler: 同步回调
+    Handler->>Handler: put_nowait 进本连接队列
+    Handler->>Browser: 帧 2 起，id 用本连接自增序号
 ```
+
+另一进程上的订阅表是空的，这条回调不会发生。`redis_forum.py` 没有出现在这张图里，因为它没有被启动。
 
 `redis_forum.py` 里有 Redis Streams 和 Pub/Sub 的实现，没有挂进 bootstrap。D-23 撤回之后它不是这条链路的队列。
 
