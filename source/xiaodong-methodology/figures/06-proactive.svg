@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="230" viewBox="0 0 980 230" role="img">
+<rect width="980" height="230" fill="#f4f1eb"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1c1917"/></marker></defs>
+<text x="490.0" y="36" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="650" fill="#1c1917">主动循环：默认只画到执行之前</text>
+<rect x="59.0" y="86" width="150" height="64" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="134.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">感知</text>
+<line x1="209.0" y1="118.0" x2="235.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="237.0" y="86" width="150" height="64" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="312.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">洞察</text>
+<line x1="387.0" y1="118.0" x2="413.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="415.0" y="86" width="150" height="64" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="490.0" y="107.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">产指令</text>
+<text x="490.0" y="129.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">另一个服务</text>
+<line x1="565.0" y1="118.0" x2="591.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="593.0" y="86" width="150" height="64" rx="10" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>
+<text x="668.0" y="107.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#9a3412">执行</text>
+<text x="668.0" y="129.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#9a3412">开关默认关</text>
+<line x1="743.0" y1="118.0" x2="769.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="771.0" y="86" width="150" height="64" rx="10" fill="#fee2e2" stroke="#7f1d1d" stroke-width="1.5"/>
+<text x="846.0" y="107.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#7f1d1d">拒绝</text>
+<text x="846.0" y="129.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#7f1d1d">不立刻降权</text>
+<text x="490.0" y="194" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="400" fill="#57534e">只开 PROACTIVE_SERVICE_ENABLED，不会打开纠错记忆或 Bandit。</text>
+</svg>

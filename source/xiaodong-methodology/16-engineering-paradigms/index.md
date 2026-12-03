@@ -12,6 +12,9 @@ noDate: true
 
 > 六条可以从小懂搬到任何 Agent 项目的工程范式。它们不是「最佳实践」，是「在我们的约束下被反复验证过的取舍」。
 
+![六条工程范式](/xiaodong-methodology/figures/16-paradigms.svg)
+
+
 ---
 
 ## 写在前面

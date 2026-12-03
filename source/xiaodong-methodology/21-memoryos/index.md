@@ -12,6 +12,9 @@ noDate: true
 
 > 文件名仍是 `21-认知记忆引擎.md`，避免把全书链接打断。正文讲的是 2026-10-12 还在跑的长期记忆。cognitive / EverMemOS 适配已于 2026-07-17 下线，源码不在 `app/plugins/memory/cognitive/`（目录若还在，也是空壳）。归档说明见 `wiki/architecture/memoryos-v2-cognitive-完全下线方案.md`。
 
+![memoryos 失败时变成空召回](/xiaodong-methodology/figures/21-memory.svg)
+
+
 跨会话的「越用越懂你」现在只有一个引擎：外部 memoryos 服务，本仓库只保留客户端和门面。
 
 ---

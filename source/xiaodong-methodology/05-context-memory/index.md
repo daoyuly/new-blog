@@ -12,6 +12,9 @@ noDate: true
 
 > Agent 的记忆分两层。这次请求和当前会话放在 `app/kernel/context/`。跨会话的偏好和事实放在 memoryos（`app/plugins/memory/`），2026-07-17 起这是唯一长期记忆引擎。本章讲上下文层怎么拼 prompt；memoryos 的契约见 [第二十一章](/xiaodong-methodology/21-memoryos/)。
 
+![投影、话题状态和事实包互不改写](/xiaodong-methodology/figures/05-context.svg)
+
+
 开关的现行默认值（2026-10-12，以 `os.environ.get` / `flags.py` 为准，文件头注释若写 off 以代码默认值为准）：
 
 | 开关 | 代码默认 |

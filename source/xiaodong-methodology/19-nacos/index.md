@@ -12,6 +12,9 @@ noDate: true
 
 > 本章讨论的是小懂如何把"配置从哪来、服务在哪里、工具有哪些"这三个问题，统一交给 Nacos 来回答。
 
+![配置、服务和工具都从 Nacos 来](/xiaodong-methodology/figures/19-nacos.svg)
+
+
 ---
 
 ## Nacos 在小懂里承担几件事

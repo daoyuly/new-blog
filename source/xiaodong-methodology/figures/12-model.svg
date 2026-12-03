@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="202" viewBox="0 0 980 202" role="img">
+<rect width="980" height="202" fill="#f4f1eb"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1c1917"/></marker></defs>
+<text x="490.0" y="36" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="650" fill="#1c1917">业务只看见模型别名</text>
+<rect x="64.0" y="86" width="148" height="64" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="138.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">业务模块</text>
+<line x1="212.0" y1="118.0" x2="238.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="240.0" y="86" width="148" height="64" rx="10" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>
+<text x="314.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#9a3412">kernel/llm</text>
+<line x1="388.0" y1="118.0" x2="414.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="416.0" y="86" width="148" height="64" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="490.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">协议差异</text>
+<line x1="564.0" y1="118.0" x2="590.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="592.0" y="86" width="148" height="64" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="666.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">成本与降级</text>
+<line x1="740.0" y1="118.0" x2="766.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="768.0" y="86" width="148" height="64" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="842.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">供应商</text>
+</svg>

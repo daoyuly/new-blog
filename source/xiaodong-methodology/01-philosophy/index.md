@@ -12,6 +12,9 @@ noDate: true
 
 > 做 Agent 之前必须想清楚的六件事。每一件背后都对应一次「如果当初没想清楚，今天就完蛋」的真实代价。
 
+![六条设计哲学](/xiaodong-methodology/figures/01-philosophy.svg)
+
+
 ---
 
 ## 哲学一：内核与业务分离 —— 内核不感知业务

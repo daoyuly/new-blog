@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="230" viewBox="0 0 980 230" role="img">
+<rect width="980" height="230" fill="#f4f1eb"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1c1917"/></marker></defs>
+<text x="490.0" y="36" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="650" fill="#1c1917">检查点贴着副作用</text>
+<rect x="60.0" y="86" width="120" height="64" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="120.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">输入消毒</text>
+<line x1="180.0" y1="118.0" x2="206.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="208.0" y="86" width="120" height="64" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="268.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">策略</text>
+<line x1="328.0" y1="118.0" x2="354.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="356.0" y="86" width="120" height="64" rx="10" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>
+<text x="416.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#9a3412">契约</text>
+<line x1="476.0" y1="118.0" x2="502.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="504.0" y="86" width="120" height="64" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="564.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">敏感操作</text>
+<line x1="624.0" y1="118.0" x2="650.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="652.0" y="86" width="120" height="64" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="712.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">幂等</text>
+<line x1="772.0" y1="118.0" x2="798.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="800.0" y="86" width="120" height="64" rx="10" fill="#ecfdf3" stroke="#14532d" stroke-width="1.5"/>
+<text x="860.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#14532d">审计</text>
+<text x="490.0" y="194" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="400" fill="#57534e">不确定处默认关闭。</text>
+</svg>

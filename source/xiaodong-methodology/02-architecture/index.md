@@ -12,6 +12,9 @@ noDate: true
 
 > 把第一章的六条哲学落到代码里之后，小懂的目录长什么样？请求是怎么进来的？进程是怎么起来的？
 
+![组合根、Runtime 与业务模块](/xiaodong-methodology/figures/02-architecture.svg)
+
+
 ---
 
 ## 目录布局：四层 + 插件 + 组合根

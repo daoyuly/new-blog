@@ -12,6 +12,9 @@ noDate: true
 
 ---
 
+![新增业务能力的登记顺序](/xiaodong-methodology/figures/17-plugins.svg)
+
+
 `app/modules/` 现在有 40 个目录。每加一个新能力，最朴素的冲动是：把它的名字和描述追加到 Planner 的 prompt 里，再新写几个函数，让路由逻辑认识它。这条路在能力变多之后会封死：每加一个，都要回归它对其余能力的吸附。
 
 现在系统走的是另一条路：**每个业务模块都是一个独立的 Plugin，它的认知元数据集中声明在 `app/composition.py` 的 `_CAPABILITY_META` 字典里，内核在运行时动态读取，Planner 从不手持一张写死的能力清单。**

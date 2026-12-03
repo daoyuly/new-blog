@@ -12,6 +12,9 @@ noDate: true
 
 > 安全不是一层护盾，而是多条独立的防线。每条防线只做一件事，只管一个阶段，可以独立开关，也可以独立复盘。
 
+![安全防线分段负责](/xiaodong-methodology/figures/13-security.svg)
+
+
 ---
 
 ## 从一个真实的顾虑开始

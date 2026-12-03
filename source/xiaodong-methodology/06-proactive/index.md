@@ -14,6 +14,8 @@ noDate: true
 
 > **2026-10-12**：三条执行 Worker（IM Event、Usage Habit、proactive exec）受 `PROACTIVE_SERVICE_ENABLED` 门控，代码默认 `false`。下面的循环是开关打开时的设计；默认档位下 lifespan 会跳过它们。洞察用的长期记忆是 memoryos 和用户画像，不是已下线的认知记忆引擎。产指令的机会层在独立的 proactive-service，本服务消费指令并执行。
 
+![主动循环在默认开关下停在执行之前](/xiaodong-methodology/figures/06-proactive.svg)
+
 ---
 
 ## 为什么主动需要一条独立的循环

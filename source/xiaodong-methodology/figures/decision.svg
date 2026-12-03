@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="174" viewBox="0 0 980 174" role="img">
+<rect width="980" height="174" fill="#f4f1eb"/>
+<text x="490.0" y="36" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="650" fill="#1c1917">教学示意，不是生产日志</text>
+<rect x="24.0" y="64" width="300.0" height="72" rx="10" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>
+<text x="174.0" y="89.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#9a3412">输出合同</text>
+<text x="174.0" y="111.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#9a3412">先规定交什么</text>
+<rect x="340.0" y="64" width="300.0" height="72" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="490.0" y="89.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">生成</text>
+<text x="490.0" y="111.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">在合同里写</text>
+<rect x="656.0" y="64" width="300.0" height="72" rx="10" fill="#fee2e2" stroke="#7f1d1d" stroke-width="1.5"/>
+<text x="806.0" y="89.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#7f1d1d">文中的数字</text>
+<text x="806.0" y="111.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#7f1d1d">是例子，不是实测</text>
+</svg>

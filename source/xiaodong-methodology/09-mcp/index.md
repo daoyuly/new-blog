@@ -12,6 +12,9 @@ noDate: true
 
 > MCP 不是小懂的实现细节，是小懂的扩展哲学的具体化：让每一项能力都可以在不修改内核的前提下被插入、替换、撤销。
 
+![MCP 扩展能力且不改内核](/xiaodong-methodology/figures/09-mcp.svg)
+
+
 ---
 
 ## 为什么需要 MCP

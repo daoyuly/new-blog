@@ -212,6 +212,9 @@ asyncio.ensure_future(
 
 > **SSE 协议不是 Agent 输出的终点，而是 Forum 事件契约在 HTTP 长连接上的一次投影**：Agent 节点只管向 Forum 发布 PostType，队列负责解耦，OutputProtocol 负责翻译，SSE handler 负责送达——每一层只做一件事，任何一层的替换都不影响其他层。
 
+![SSE 帧序号与重连](/xiaodong-methodology/figures/18-sse.svg)
+
+
 接下来请翻到 [第十九章 — Nacos 动态服务发现](/xiaodong-methodology/19-nacos/)，看配置、服务、MCP 工具如何在不重启进程的前提下完成热更新。
 
 ---

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="288" viewBox="0 0 980 288" role="img">
+<rect width="980" height="288" fill="#f4f1eb"/>
+<text x="490.0" y="36" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="650" fill="#1c1917">六条设计哲学</text>
+<rect x="24.0" y="64" width="300.0" height="72" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="174.0" y="100.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">一  内核与业务分离</text>
+<rect x="340.0" y="64" width="300.0" height="72" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="490.0" y="100.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">二  契约先行</text>
+<rect x="656.0" y="64" width="300.0" height="72" rx="10" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>
+<text x="806.0" y="100.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#9a3412">三  能力清单不入 prompt</text>
+<rect x="24.0" y="150" width="300.0" height="72" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="174.0" y="186.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">四  时间走统一服务</text>
+<rect x="340.0" y="150" width="300.0" height="72" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="490.0" y="186.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">五  状态外置</text>
+<rect x="656.0" y="150" width="300.0" height="72" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="806.0" y="186.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">六  快慢思考</text>
+<text x="490.0" y="254" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="400" fill="#57534e">哲学一的反向依赖还在，图不把它画成已经闭环。</text>
+</svg>

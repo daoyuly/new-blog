@@ -12,6 +12,9 @@ noDate: true
 
 > 三条消费链路并列运行，同一个 Runtime 入口，截然不同的触发源。
 
+![三条消费链路和崩溃窗口](/xiaodong-methodology/figures/20-rocketmq.svg)
+
+
 ---
 
 ## 背景：为什么需要三条独立链路

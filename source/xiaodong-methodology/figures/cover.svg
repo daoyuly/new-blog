@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="202" viewBox="0 0 980 202" role="img">
+<rect width="980" height="202" fill="#f4f1eb"/>
+<text x="490.0" y="36" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="650" fill="#1c1917">小懂工程方法论</text>
+<rect x="24.0" y="64" width="221.0" height="72" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="134.5" y="89.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">哲学与架构</text>
+<text x="134.5" y="111.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">边界先于功能</text>
+<rect x="261.0" y="64" width="221.0" height="72" rx="10" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>
+<text x="371.5" y="89.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#9a3412">核心机制</text>
+<text x="371.5" y="111.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#9a3412">Loop、工具、记忆、主动</text>
+<rect x="498.0" y="64" width="221.0" height="72" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="608.5" y="89.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">协作与扩展</text>
+<text x="608.5" y="111.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">多 Agent、安全、MCP、Skill</text>
+<rect x="735.0" y="64" width="221.0" height="72" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="845.5" y="89.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">小懂特有</text>
+<text x="845.5" y="111.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">SSE、队列、调度、记忆</text>
+<text x="490.0" y="168" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="400" fill="#57534e">图只标现行结构。正文句子是依据，图不另加结论。</text>
+</svg>

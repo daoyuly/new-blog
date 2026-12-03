@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="230" viewBox="0 0 980 230" role="img">
+<rect width="980" height="230" fill="#f4f1eb"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1c1917"/></marker></defs>
+<text x="490.0" y="36" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="650" fill="#1c1917">SkillRouter 现行三级</text>
+<rect x="128.0" y="86" width="160" height="64" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="208.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">精确匹配</text>
+<line x1="288.0" y1="118.0" x2="314.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="316.0" y="86" width="160" height="64" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="396.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">intent 解析</text>
+<line x1="476.0" y1="118.0" x2="502.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="504.0" y="86" width="160" height="64" rx="10" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>
+<text x="584.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#9a3412">fallback</text>
+<line x1="664.0" y1="118.0" x2="690.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="692.0" y="86" width="160" height="64" rx="10" fill="#fee2e2" stroke="#7f1d1d" stroke-width="1.5"/>
+<text x="772.0" y="107.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#7f1d1d">低于 0.5</text>
+<text x="772.0" y="129.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#7f1d1d">不派发</text>
+<text x="490.0" y="194" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="400" fill="#57534e">缺 general 时保留原能力名，不取第一个已注册能力。media_creation 未注册则不改写。</text>
+</svg>

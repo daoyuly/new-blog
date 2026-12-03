@@ -12,6 +12,9 @@ noDate: true
 
 > **2026-10-12 现状**：`ConversationSummaryScheduler`、`NewsCrawlerScheduler` 的类已不在代码里，lifespan 也不再创建它们。`TagWeightScheduler` 仍会实例化，但不 `start()`。下面正文里对前两者的描述是当时的设计，不是现行启动表。现行启动以本节表格为准。
 
+![现行启动与已不在的调度类](/xiaodong-methodology/figures/22-schedulers.svg)
+
+
 ## 现行启动（lifespan）
 
 | 组件 | 触发 | 默认 |

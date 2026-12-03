@@ -12,6 +12,9 @@ noDate: true
 
 > Capability 是「做什么」的答案，Skill 是「怎么做」的答案。这两个问题必须分开，因为它们的变化速度和变化来源完全不同。
 
+![Capability 与 Skill 分开](/xiaodong-methodology/figures/10-skill.svg)
+
+
 ---
 
 ## 一个没想清楚之前的状态

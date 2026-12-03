@@ -136,6 +136,9 @@ session-log 的价值不在于格式，而在于"写给未来的自己"这个动
 
 > **可观测性不是「加几行日志」，而是从 trace_id 到 Langfuse generation 到 run_id 级耗时表，让任意一次请求在生产中的全部行为都可以被事后重建。**
 
+![一次请求的观测链路](/xiaodong-methodology/figures/14-observability.svg)
+
+
 接下来进入 [第十五章 — Prompt 工程](/xiaodong-methodology/15-prompt/)，看小懂如何把 Prompt 当作"分层代码"来管理。
 
 ---

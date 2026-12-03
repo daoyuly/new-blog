@@ -12,6 +12,9 @@ noDate: true
 
 > 一次用户消息从进入系统到 SSE 流出，中间经历了什么？这一章把这个过程拆开来看。
 
+![一次消息从进入到 SSE 的现行路径](/xiaodong-methodology/figures/03-agent-loop.svg)
+
+
 ---
 
 ## Loop 的五个核心节点

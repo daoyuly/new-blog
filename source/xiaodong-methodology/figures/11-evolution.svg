@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="288" viewBox="0 0 980 288" role="img">
+<rect width="980" height="288" fill="#f4f1eb"/>
+<text x="490.0" y="36" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="650" fill="#1c1917">变化要能关、能退</text>
+<rect x="24.0" y="64" width="300.0" height="72" rx="10" fill="#fee2e2" stroke="#7f1d1d" stroke-width="1.5"/>
+<text x="174.0" y="89.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#7f1d1d">纠错记忆</text>
+<text x="174.0" y="111.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#7f1d1d">默认 off</text>
+<rect x="340.0" y="64" width="300.0" height="72" rx="10" fill="#fee2e2" stroke="#7f1d1d" stroke-width="1.5"/>
+<text x="490.0" y="89.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#7f1d1d">Bandit</text>
+<text x="490.0" y="111.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#7f1d1d">函数固定 off</text>
+<rect x="656.0" y="64" width="300.0" height="72" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="806.0" y="100.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">有迹可查</text>
+<rect x="24.0" y="150" width="300.0" height="72" rx="10" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>
+<text x="174.0" y="186.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#9a3412">有门可关</text>
+<rect x="340.0" y="150" width="300.0" height="72" rx="10" fill="#ecfdf3" stroke="#14532d" stroke-width="1.5"/>
+<text x="490.0" y="186.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#14532d">有路可退</text>
+<text x="490.0" y="254" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="400" fill="#57534e">文件还在，不等于默认开着。</text>
+</svg>

@@ -12,6 +12,9 @@ noDate: true
 
 > Agent 的真正复杂度，不在「让它聊起来」，而在「让它在几十个业务目录、十几个外部系统、很长的历史会话面前还能稳定可控」。
 
+![复杂度来自业务、外部系统和长会话](/xiaodong-methodology/figures/00-preface.svg)
+
+
 ---
 
 ## 一个最朴素的起点

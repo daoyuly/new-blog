@@ -12,6 +12,9 @@ noDate: true
 
 > 本词典按主题分类，收录贯穿全书的核心概念。每条术语包含定义、在小懂里的具体角色、以及对应章节的索引。术语随代码演进，以代码为准。
 
+![术语以代码为准](/xiaodong-methodology/figures/a-glossary.svg)
+
+
 ---
 
 ## A — 内核（Kernel）

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="260" viewBox="0 0 980 260" role="img">
+<rect width="980" height="260" fill="#f4f1eb"/>
+<text x="490.0" y="36" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="650" fill="#1c1917">六条可搬走的范式</text>
+<rect x="24.0" y="64" width="300.0" height="72" rx="10" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>
+<text x="174.0" y="100.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#9a3412">组合根优于自动发现</text>
+<rect x="340.0" y="64" width="300.0" height="72" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="490.0" y="100.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">契约先行</text>
+<rect x="656.0" y="64" width="300.0" height="72" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="806.0" y="100.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">能力清单不入 prompt</text>
+<rect x="24.0" y="150" width="300.0" height="72" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="174.0" y="186.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">状态外置</text>
+<rect x="340.0" y="150" width="300.0" height="72" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="490.0" y="186.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">时间走统一服务</text>
+<rect x="656.0" y="150" width="300.0" height="72" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="806.0" y="186.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="14" font-weight="500" fill="#1c1917">分档思考</text>
+</svg>

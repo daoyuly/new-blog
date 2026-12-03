@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="230" viewBox="0 0 980 230" role="img">
+<rect width="980" height="230" fill="#f4f1eb"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1c1917"/></marker></defs>
+<text x="490.0" y="36" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="650" fill="#1c1917">差异只追加，不覆盖时间线</text>
+<rect x="152.0" y="86" width="148" height="64" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="226.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">2026-07-17</text>
+<line x1="300.0" y1="118.0" x2="326.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="328.0" y="86" width="148" height="64" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="402.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">2026-10-12</text>
+<line x1="476.0" y1="118.0" x2="502.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="504.0" y="86" width="148" height="64" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="578.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">2026-12-02</text>
+<line x1="652.0" y1="118.0" x2="678.0" y2="118.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="680.0" y="86" width="148" height="64" rx="10" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>
+<text x="754.0" y="118.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#9a3412">2026-12-03</text>
+<text x="490.0" y="194" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="400" fill="#57534e">正文和代码不一致时，以代码为准。</text>
+</svg>

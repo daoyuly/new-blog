@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="278" viewBox="0 0 980 278" role="img">
+<rect width="980" height="278" fill="#f4f1eb"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1c1917"/></marker></defs>
+<text x="490.0" y="34" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="650" fill="#1c1917">协作停在同一份内存论坛</text>
+<rect x="239.0" y="58" width="150" height="62" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="314.0" y="89.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">Orchestrator</text>
+<line x1="389.0" y1="89.0" x2="413.0" y2="89.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="415.0" y="58" width="150" height="62" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="490.0" y="89.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">子 Agent</text>
+<line x1="565.0" y1="89.0" x2="589.0" y2="89.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="591.0" y="58" width="150" height="62" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="666.0" y="78.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">Observer</text>
+<text x="666.0" y="100.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">旁观</text>
+<text x="490.0" y="148" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="400" fill="#57534e">Forum、subscribe_run、asyncio.Queue 在同一个进程</text>
+<rect x="327.0" y="164" width="150" height="62" rx="10" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>
+<text x="402.0" y="184.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#9a3412">进程 A</text>
+<text x="402.0" y="206.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#9a3412">发帖</text>
+<line x1="477.0" y1="195.0" x2="501.0" y2="195.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="503.0" y="164" width="150" height="62" rx="10" fill="#fee2e2" stroke="#7f1d1d" stroke-width="1.5"/>
+<text x="578.0" y="184.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#7f1d1d">进程 B</text>
+<text x="578.0" y="206.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#7f1d1d">订阅为空</text>
+<text x="490.0" y="258" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="400" fill="#57534e">直接换回 RedisForum 会把已撤回的重复推送带回来。</text>
+</svg>

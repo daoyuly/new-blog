@@ -12,6 +12,9 @@ noDate: true
 
 > 多供应商不是可选项，是现实。每家模型的协议差异、定价差异、内容审核差异，迟早都会在生产环境里逐一兑现。
 
+![模型调用收口到 kernel/llm](/xiaodong-methodology/figures/12-model.svg)
+
+
 ---
 
 ## 多供应商现实

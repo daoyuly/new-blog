@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="278" viewBox="0 0 980 278" role="img">
+<rect width="980" height="278" fill="#f4f1eb"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1c1917"/></marker></defs>
+<text x="490.0" y="34" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="650" fill="#1c1917">一次消息的现行路径</text>
+<rect x="151.0" y="58" width="150" height="62" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="226.0" y="89.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">用户消息</text>
+<line x1="301.0" y1="89.0" x2="325.0" y2="89.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="327.0" y="58" width="150" height="62" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="402.0" y="89.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">Runtime</text>
+<line x1="477.0" y1="89.0" x2="501.0" y2="89.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="503.0" y="58" width="150" height="62" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="578.0" y="89.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">Orchestrator</text>
+<line x1="653.0" y1="89.0" x2="677.0" y2="89.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="679.0" y="58" width="150" height="62" rx="10" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>
+<text x="754.0" y="78.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#9a3412">Planner</text>
+<text x="754.0" y="100.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#9a3412">默认四路赛跑</text>
+<text x="490.0" y="148" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="400" fill="#57534e">置信度低于 0.5：不派发，记 STEP_FAILED</text>
+<rect x="151.0" y="164" width="150" height="62" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="226.0" y="195.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">Executor</text>
+<line x1="301.0" y1="195.0" x2="325.0" y2="195.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="327.0" y="164" width="150" height="62" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="402.0" y="195.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">SkillRouter</text>
+<line x1="477.0" y1="195.0" x2="501.0" y2="195.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="503.0" y="164" width="150" height="62" rx="10" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>
+<text x="578.0" y="195.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#9a3412">本进程 Forum</text>
+<line x1="653.0" y1="195.0" x2="677.0" y2="195.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="679.0" y="164" width="150" height="62" rx="10" fill="#ecfdf3" stroke="#14532d" stroke-width="1.5"/>
+<text x="754.0" y="184.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#14532d">本连接队列</text>
+<text x="754.0" y="206.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#14532d">再到 SSE</text>
+<text x="490.0" y="258" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="400" fill="#57534e">发帖和这条 SSE 必须在同一进程。另一 Pod 的订阅表是空的。</text>
+</svg>

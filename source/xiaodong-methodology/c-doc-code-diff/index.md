@@ -12,6 +12,9 @@ noDate: true
 
 **上一份快照**：2026-07-17。**本轮校正**：2026-10-12，对照 `app/composition.py`、`app/kernel/flags.py`、`main.py` 与 memoryos / thinking_pipeline 实现，改了方法论正文。
 
+![差异清单的时间线](/xiaodong-methodology/figures/c-diff.svg)
+
+
 发现新差异请追加，不要覆盖下面的时间线。正文与代码再不一致时，以代码为准。
 
 ---

@@ -12,6 +12,9 @@ noDate: true
 
 > 单 Agent 是对话助手的起点，不是终点。当一次对话要同时处理日程确认、记事本写入与会议纪要检索时，你面对的不再是一个 Agent 的优化问题，而是一个协作系统的工程问题。
 
+![跨进程时 Forum 订阅为空](/xiaodong-methodology/figures/07-multi-agent.svg)
+
+
 ---
 
 ## 从单 Agent 到 Supervisor

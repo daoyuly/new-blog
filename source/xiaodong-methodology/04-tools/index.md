@@ -12,6 +12,9 @@ noDate: true
 
 > 让一组会继续变长的业务能力被 LLM 稳定路由，需要的不是更好的 prompt，而是一套有结构的注册、发现与降级机制。2026-10-12：`_CAPABILITY_META` 11 个键，Planner 只看见启动时真正 `register_capability` 的那些。
 
+![SkillRouter 的三级解析](/xiaodong-methodology/figures/04-tools.svg)
+
+
 ---
 
 ## 工具系统的起点：一个注册表

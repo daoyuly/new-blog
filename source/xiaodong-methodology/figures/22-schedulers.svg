@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="278" viewBox="0 0 980 278" role="img">
+<rect width="980" height="278" fill="#f4f1eb"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1c1917"/></marker></defs>
+<text x="490.0" y="34" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="18" font-weight="650" fill="#1c1917">现行启动看这张，不看后文旧类名</text>
+<rect x="151.0" y="58" width="150" height="62" rx="10" fill="#ecfdf3" stroke="#14532d" stroke-width="1.5"/>
+<text x="226.0" y="78.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#14532d">定时任务</text>
+<text x="226.0" y="100.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#14532d">Redis 队列</text>
+<line x1="301.0" y1="89.0" x2="325.0" y2="89.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="327.0" y="58" width="150" height="62" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="402.0" y="78.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">IM Event</text>
+<text x="402.0" y="100.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">RocketMQ</text>
+<line x1="477.0" y1="89.0" x2="501.0" y2="89.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="503.0" y="58" width="150" height="62" rx="10" fill="#fffdf8" stroke="#d6d3d1" stroke-width="1.5"/>
+<text x="578.0" y="78.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">Usage Habit</text>
+<text x="578.0" y="100.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#1c1917">RocketMQ</text>
+<line x1="653.0" y1="89.0" x2="677.0" y2="89.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="679.0" y="58" width="150" height="62" rx="10" fill="#ffedd5" stroke="#9a3412" stroke-width="1.5"/>
+<text x="754.0" y="78.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#9a3412">主动执行</text>
+<text x="754.0" y="100.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#9a3412">Redis List</text>
+<text x="490.0" y="148" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="400" fill="#57534e">主动三条受 PROACTIVE_SERVICE_ENABLED 门控，默认不启</text>
+<rect x="239.0" y="164" width="150" height="62" rx="10" fill="#fee2e2" stroke="#7f1d1d" stroke-width="1.5"/>
+<text x="314.0" y="184.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#7f1d1d">摘要调度</text>
+<text x="314.0" y="206.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#7f1d1d">类已不在</text>
+<line x1="389.0" y1="195.0" x2="413.0" y2="195.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="415.0" y="164" width="150" height="62" rx="10" fill="#fee2e2" stroke="#7f1d1d" stroke-width="1.5"/>
+<text x="490.0" y="184.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#7f1d1d">新闻爬取</text>
+<text x="490.0" y="206.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#7f1d1d">类已不在</text>
+<line x1="565.0" y1="195.0" x2="589.0" y2="195.0" stroke="#1c1917" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="591.0" y="164" width="150" height="62" rx="10" fill="#fee2e2" stroke="#7f1d1d" stroke-width="1.5"/>
+<text x="666.0" y="184.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#7f1d1d">标签权重</text>
+<text x="666.0" y="206.0" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="15" font-weight="500" fill="#7f1d1d">只创建不启动</text>
+<text x="490.0" y="258" text-anchor="middle" font-family="PingFang SC, Noto Sans SC, Source Han Sans SC, sans-serif" font-size="13" font-weight="400" fill="#57534e">后文若把主动执行写成 RocketMQ，那是更早的说法。</text>
+</svg>
