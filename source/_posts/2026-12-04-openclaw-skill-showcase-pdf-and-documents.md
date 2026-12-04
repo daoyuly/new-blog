@@ -1,8 +1,13 @@
 ---
 title: OpenClaw Skill 每日推荐 - PDF与文档处理
+tags:
+  - openclaw
+  - skill
+  - pdf-and-documents
+categories:
+  - 技术推荐
+abbrlink: 57527
 date: 2026-12-04 11:30:00
-tags: [openclaw, skill, pdf-and-documents]
-categories: [技术推荐]
 ---
 
 # OpenClaw Skill 每日推荐 - PDF与文档处理

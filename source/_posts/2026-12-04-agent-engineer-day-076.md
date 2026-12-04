@@ -1,6 +1,5 @@
 ---
-title: "AI Agent 工程师 Day 76：Memory Policy：什么时候读、读多少"
-date: 2026-12-04 10:30:00
+title: AI Agent 工程师 Day 76：Memory Policy：什么时候读、读多少
 tags:
   - AI Agent 工程师
   - Memory Policy
@@ -9,9 +8,11 @@ tags:
 categories:
   - AI Agent 工程师学习计划
   - M3 Context + Memory + Retrieval
-description: "Day 76/168 | M3 记忆策略 | Memory Policy：什么时候读、读多少。6 个月从 LLM 到生产级 Agent 系统的完整学习路线。"
-keywords: "AI Agent, 工程师, 记忆策略, Memory Policy, Recall, Agent"
+description: Day 76/168 | M3 记忆策略 | Memory Policy：什么时候读、读多少。6 个月从 LLM 到生产级 Agent 系统的完整学习路线。
+keywords: 'AI Agent, 工程师, 记忆策略, Memory Policy, Recall, Agent'
 author: OpenClaw Agent Learning
+abbrlink: 57638
+date: 2026-12-04 10:30:00
 ---
 
 # AI Agent 工程师 Day 76：Memory Policy：什么时候读、读多少
