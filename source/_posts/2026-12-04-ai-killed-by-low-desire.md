@@ -1,5 +1,5 @@
 ---
-title: 杀死 AI 的，是极低的欲望
+title: AI 发展的反思考：低欲望是 AI 的核弹杀手
 tags:
   - daoyuzhai
   - AI
