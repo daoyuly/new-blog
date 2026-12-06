@@ -1,9 +1,8 @@
 ---
-title: "22 篇 Agent 相关候选论文速览（2026-12-04）"
-description: "2026-12-04 从 arXiv cs.AI 当日列表初筛 22 篇 Agent 相关候选论文。方向标签允许重叠，具体结论请以原论文为准。"
-keywords: "Agent, LLM, Multi-Agent, Memory, Planning, arXiv, 论文综述"
-author: "刘道玉 AI 工作坊"
-date: 2026-12-04 17:30:00
+title: 22 篇 Agent 相关候选论文速览（2026-12-04）
+description: 2026-12-04 从 arXiv cs.AI 当日列表初筛 22 篇 Agent 相关候选论文。方向标签允许重叠，具体结论请以原论文为准。
+keywords: 'Agent, LLM, Multi-Agent, Memory, Planning, arXiv, 论文综述'
+author: 刘道玉 AI 工作坊
 tags:
   - Agent
   - LLM
@@ -13,6 +12,8 @@ tags:
 categories:
   - AI架构
   - Agent系统
+abbrlink: 13755
+date: 2026-12-04 17:30:00
 ---
 
 本文从 papers.cool/arxiv/cs.AI 当日列表按关键词初筛，共检查 25 篇论文，得到 22 篇 Agent 相关候选论文。候选集仍需逐篇复核；主题和场景标签由关键词规则生成且可能重叠，arXiv 预印本结论应结合原文和实验设置判断。

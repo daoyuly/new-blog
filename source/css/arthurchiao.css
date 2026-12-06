@@ -981,6 +981,31 @@ a.ws-item:hover h3 {
   padding-top: 0.15rem;
 }
 
+/* 随笔列表：日期放在标题下面，标题与摘要行高 1.5 */
+#daoyuzhai .topic-list-item {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.2rem;
+}
+#daoyuzhai .topic-list-item__main {
+  display: contents;
+}
+#daoyuzhai .article-entry h3.topic-list-item__title {
+  order: 1;
+  margin-top: 0;
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+#daoyuzhai .topic-list-item__meta {
+  order: 2;
+  padding-top: 0;
+}
+#daoyuzhai .topic-list-item__desc {
+  order: 3;
+  margin-top: 0.15rem;
+  line-height: 1.5;
+}
+
 .topic-list-empty {
   color: var(--ac-text-muted);
   font-size: 0.95rem;
