@@ -16,7 +16,7 @@ noHeader: true
   <a href="/workshop/products/">Agent产品</a>
 </nav>
 
-<p class="biz-lead">合作中已脱敏展示的代表性<strong>项目案例</strong>，覆盖健康硬件、医疗品牌与数字人口播等方向。</p>
+<p class="biz-lead">已结束、已脱敏的交付记录，覆盖健康硬件、医疗品牌与数字人口播。用来对照方法，不是当前在接的项目。</p>
 
 <div class="case-list">
   <div class="case-item">
@@ -59,4 +59,4 @@ noHeader: true
   </div>
 </div>
 
-<p class="case-note">客户与数据已脱敏；更细交付范围与周期可在沟通后说明。商务合作请见 <a href="/business/">合作</a> 页面。</p>
+<p class="case-note">客户与数据已脱敏。这些记录不对外延展成新的交付。若讨论咨询、内训或开源，见 <a href="/business/">合作</a>。</p>

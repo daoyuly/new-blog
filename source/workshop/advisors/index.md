@@ -16,13 +16,13 @@ noHeader: true
     <a class="is-current" href="/workshop/advisors/">顾问团队</a>
     <a href="/workshop/products/">Agent产品</a>
   </nav>
-  <p class="ws-lead">四位顾问分别负责技术研发、产品、前线交付与企业方案。</p>
+  <p class="ws-lead">几位长期一起讨论 Agent 落地的同行。此处只作背景，不构成合伙、雇佣或联合承接。</p>
   <div class="ws-list">
     <div class="ws-item">
       <div class="ws-item__main">
         <h3>道玉（Fleven）</h3>
         <p class="ws-role">AI 技术研发专家、AI 工作坊主理人</p>
-        <p>河北农业大学本科，天津大学在职研究生，拥有超过 15 年技术研发经验。长期从事软件工程与前端研发，并持续投入 AI 应用与 Personal Agent 设计与架构。现以 AI 工作坊主理人推动 AI 产品落地。</p>
+        <p>河北农业大学本科，天津大学在职研究生，拥有超过 15 年技术研发经验。长期从事软件工程与前端研发，并持续投入 AI 应用与 Personal Agent 的设计与架构。本站记录这些工程实践；对外合作限于个人时间的咨询、内训和开源。</p>
       </div>
     </div>
     <div class="ws-item">

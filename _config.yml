@@ -4,16 +4,15 @@
 
 # Site
 title: 刘道玉 AI 工作坊
-subtitle: 'AI 赋能个人与企业效率提升'
-description: '刘道玉 AI 工作坊 - 专注 AI 应用落地、OpenClaw 开源项目、具身智能、大模型实践，帮助个人和企业用 AI 提升效率。'
+subtitle: 'AI Agent 研发与工程实践'
+description: '刘道玉的 AI Agent 研发笔记：编排、上下文与记忆、评测与工程实践。个人技术记录，不代表任职单位。'
 keywords:
   - 刘道玉
   - 刘道玉 AI 工作坊
+  - AI Agent
+  - Agent 工程
   - OpenClaw
-  - AI 工作坊
-  - AI 应用
   - 大模型
-  - 具身智能
 author: 刘道玉 AI 工作坊
 language: zh-CN
 timezone: ''

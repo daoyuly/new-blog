@@ -1,7 +1,7 @@
 # Header
 # 侧栏与移动顶栏标题（与站点 _config.yml 的 author/title 保持一致即可）
 author: 刘道玉 AI 工作坊
-subtitle: ''
+subtitle: 'AI Agent 研发与工程实践'
 
 menu:
   随笔: /daoyuzhai/

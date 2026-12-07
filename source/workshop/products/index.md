@@ -16,7 +16,7 @@ noHeader: true
     <a href="/workshop/advisors/">顾问团队</a>
     <a class="is-current" href="/workshop/products/">Agent产品</a>
   </nav>
-  <p class="ws-lead">可以独立运行、按家庭或组织持续使用的产品。</p>
+  <p class="ws-lead">个人在做的技术项目，不是对外承接的产品线。</p>
   <div class="ws-list">
     <a class="ws-item" href="/family-archive/">
       <div class="ws-item__main">
