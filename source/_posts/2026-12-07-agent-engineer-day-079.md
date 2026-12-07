@@ -1,6 +1,5 @@
 ---
-title: "AI Agent 工程师 Day 79：Recall Evaluation：召回质量评估"
-date: 2026-12-07 10:30:00
+title: AI Agent 工程师 Day 79：Recall Evaluation：召回质量评估
 tags:
   - AI Agent 工程师
   - Recall Evaluation
@@ -9,9 +8,13 @@ tags:
 categories:
   - AI Agent 工程师学习计划
   - M3 Context + Memory + Retrieval
-description: "Day 79/168 | M3 召回评估 | Recall Evaluation：召回质量评估。6 个月从 LLM 到生产级 Agent 系统的完整学习路线。"
-keywords: "AI Agent, 工程师, 召回评估, Recall Evaluation, Precision, Noise"
+description: >-
+  Day 79/168 | M3 召回评估 | Recall Evaluation：召回质量评估。6 个月从 LLM 到生产级 Agent
+  系统的完整学习路线。
+keywords: 'AI Agent, 工程师, 召回评估, Recall Evaluation, Precision, Noise'
 author: OpenClaw Agent Learning
+abbrlink: 46605
+date: 2026-12-07 10:30:00
 ---
 
 # AI Agent 工程师 Day 79：Recall Evaluation：召回质量评估
