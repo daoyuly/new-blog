@@ -1,6 +1,5 @@
 ---
-title: "AI Agent 工程师 Day 80：Task Relevance Evaluation：记忆是否真的帮助了任务"
-date: 2026-12-08 10:30:00
+title: AI Agent 工程师 Day 80：Task Relevance Evaluation：记忆是否真的帮助了任务
 tags:
   - AI Agent 工程师
   - Task Relevance
@@ -9,9 +8,13 @@ tags:
 categories:
   - AI Agent 工程师学习计划
   - M3 Context + Memory + Retrieval
-description: "Day 80/168 | M3 任务相关性评估 | Task Relevance Evaluation：记忆是否真的帮助了任务。6 个月从 LLM 到生产级 Agent 系统的完整学习路线。"
-keywords: "AI Agent, 工程师, 任务相关性评估, Task Relevance, Evaluation, Memory"
+description: >-
+  Day 80/168 | M3 任务相关性评估 | Task Relevance Evaluation：记忆是否真的帮助了任务。6 个月从 LLM 到生产级
+  Agent 系统的完整学习路线。
+keywords: 'AI Agent, 工程师, 任务相关性评估, Task Relevance, Evaluation, Memory'
 author: OpenClaw Agent Learning
+abbrlink: 54587
+date: 2026-12-08 10:30:00
 ---
 
 # AI Agent 工程师 Day 80：Task Relevance Evaluation：记忆是否真的帮助了任务
