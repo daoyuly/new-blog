@@ -4,7 +4,7 @@ tags:
   - daoyuzhai
 description: 应用程序的智能体化是明年 agent 应用的主题。CLI 的接口本来就是语言，用 pi 和定制 skills 就能走完这一步，危险操作仍由人确认。
 abbrlink: 23195
-date: 2026-12-07 16:38:44
+date: 2026-12-08 22:38:44
 ---
 
 应用程序的智能体化，会是明年 agent 应用的主题之一。
