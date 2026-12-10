@@ -86,7 +86,7 @@ RETRYABLE_STATUS = {502, 503, 504, 429}
 
 def is_retryable(exc: Exception) -> bool:
     if isinstance(exc, TimeoutError):
-        return True  # 是否真的可重���，取决于幂等性，见下文
+        return True  # 是否真的可重试，取决于幂等性，见下文
     if hasattr(exc, "status_code"):
         return exc.status_code in RETRYABLE_STATUS
     if isinstance(exc, (ConnectionError,)):
@@ -301,7 +301,7 @@ def execute_with_policy(tool, args, retry_p: RetryPolicy, timeout_p: TimeoutPoli
 从下游的 P99 延迟反推，留一定余量；同时受 Agent 任务总时间预算约束。更好的做法是做预算传递：总预算逐层扣减，单次超时不超过剩余预算。
 
 **Q5：DELETE 收到 404 应该算失败吗？**
-不应。如果 DELETE 幂等（目标不存在 = 已达到删除目的），404 应视为成功��把幂等操作的“目标已不存在”当失败，是重试死循环的常见根源。
+不应。如果 DELETE 幂等（目标不存在 = 已达到删除目的），404 应视为成功的把幂等操作的“目标已不存在”当失败，是重试死循环的常见根源。
 
 ---
 

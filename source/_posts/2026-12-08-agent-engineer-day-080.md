@@ -27,7 +27,7 @@ date: 2026-12-08 10:30:00
 
 # Task Relevance Evaluation：记忆是否真的帮助了任务
 
-**一句话结论：Agent Memory 系统的价值不取决于“存了多少”，而取决于“命中了多少与当前任务相关的记忆”。** Task Relevance Evaluation（任务相关性评估）是验证 Memory 层是否真正贡献于任务完成度的关键方法，其核心手段是：人工标注 Memory 与任务的 Relevance（相关性）、做有/无 Memory 的 Ablation 实验（消融实验）、统计 Memory Hit Rate（记忆命中率），并在 Context Cost（上下文成本）与 Task Success（任务成功率）之间做定量权衡。没有这套评估，你的 Memory ��统只是一台“昂贵的存储机器”。
+**一句话结论：Agent Memory 系统的价值不取决于“存了多少”，而取决于“命中了多少与当前任务相关的记忆”。** Task Relevance Evaluation（任务相关性评估）是验证 Memory 层是否真正贡献于任务完成度的关键方法，其核心手段是：人工标注 Memory 与任务的 Relevance（相关性）、做有/无 Memory 的 Ablation 实验（消融实验）、统计 Memory Hit Rate（记忆命中率），并在 Context Cost（上下文成本）与 Task Success（任务成功率）之间做定量权衡。没有这套评估，你的 Memory 系统只是一台“昂贵的存储机器”。
 
 ---
 
@@ -35,7 +35,7 @@ date: 2026-12-08 10:30:00
 
 在 6 个月 AI Agent 工程师路线的 M3 阶段（Memory & Context Engineering），你已经学会了如何写入记忆、如何检索记忆、如何做分层 Memory。但这里有一个残酷的工程事实：**检索回来的记忆，大部分是无效的，甚至是有害的**。
 
-无效记忆浪费 Context Window（上下文窗口）和 Token 预算；���害记忆会把 Agent 引向错误方向——比如把上周某用户的偏好错误地应用到当前用户身上。更隐蔽的问题是：即使任务成功了，你也无法归因——成功到底是因为 Memory 帮了忙，还是 Agent 本身能力足够？
+无效记忆浪费 Context Window（上下文窗口）和 Token 预算；有害记忆会把 Agent 引向错误方向——比如把上周某用户的偏好错误地应用到当前用户身上。更隐蔽的问题是：即使任务成功了，你也无法归因——成功到底是因为 Memory 帮了忙，还是 Agent 本身能力足够？
 
 这就是 Task Relevance Evaluation 的位置：它是 Memory 系统的“审计师”。因果链很清晰：
 

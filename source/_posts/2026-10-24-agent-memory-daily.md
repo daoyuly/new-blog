@@ -181,7 +181,7 @@ Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG 
 3.  **TencentCloud/TencentDB-Agent-Memory**
     *   **工程价值：** 解决了企业级落地的权限与复用问题。它将记忆抽象为 Chat Memory、Doc Memory 等四种资产，并强调“团队级”共享与隔离。对于需要多 Agent 协同或企业内部知识流转的架构师，其架构设计极具参考价值。
 
-## 4. 工程实践���议
+## 4. 工程实践的建议
 
 1.  **引入双层记忆机制（Vector + KG）：** 不要仅依赖纯向量数据库。在处理涉及实体关系或时间线的复杂任务时，应借鉴 HippoRAG 或 cognee 的思路，构建“向量检索 + 知识图谱”的混合架构，以大幅降低 LLM 的关系幻觉。
 2.  **实施激进的上下文沙盒化：** 在构建 Agent 工作流时，必须对工具的输出进行拦截和压缩。建议参考 `context-mode`，在 Tool 与 LLM 之间加一层 Memory 代理，剥离冗余日志，仅将状态变更和关键结果写入上下文并持久化。

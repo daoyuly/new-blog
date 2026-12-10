@@ -138,7 +138,7 @@ Agent 执行 Action → Environment 的 State 发生变化 → Environment 返�
 
 ### 2.4 Environment 是 Coding Agent 的基础
 
-为什么 Coding Agent（��� Claude Code、Cursor Agent、Devin）的成功如此依赖 Environment？因为写代码是一个**长程、有状态、需要反馈闭环**的任务。
+为什么 Coding Agent（例如 Claude Code、Cursor Agent、Devin）的成功如此依赖 Environment？因为写代码是一个**长程、有状态、需要反馈闭环**的任务。
 
 拆开看一个 Coding Agent 完成任务的循环：
 
@@ -288,7 +288,7 @@ TOOLS = [
 **Q1：一个 Tool 加了内部缓存/会话状态，它就变成 Environment 了吗？**
 A：接近了。一旦组件需要你考虑"状态在多次调用间如何保持、如何失效、如何恢复"，它就在向 Environment 演化。判断标准是：你是否需要为它设计状态管理和观测通道。有状态的 Tool 通常应该被重构为一个显式的 Environment。
 
-**Q2：MCP（Model Context Protocol）是 Tool 框架还是 Environment 框���？**
+**Q2：MCP（Model Context Protocol）是 Tool 框架还是 Environment 框架？**
 A：两者都涉及。MCP 主要标准化的是 Tool 的接入协议（发现、描述、调用），这是 Actions Space 的接口层。但如果一个 MCP Server 背后维护了有状态的服务（如数据库、文件系统），那整套 MCP Server + 后端就是一个小型 Environment。MCP 本身是接口标准，Environment 是它背后连接的世界。
 
 **Q3：Environment 和 Agent Framework（如 LangChain、AutoGen）是什么关系？**

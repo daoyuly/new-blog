@@ -225,7 +225,7 @@ Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG 
 *   **MemTensor/MemOS (12k+ stars)**
     *   **工程价值**：首次将记忆提升到“OS”层级。其最大的工程亮点在于实测能带来 **35.24% 的 Token 节省**。通过混合检索和跨任务技能复用，解决了长对话中 Context Window 迅速膨胀导致的成本和延迟问题，适合需要高并发和长周期运行的 SaaS 应用集成。
 *   **TencentCloud/TencentDB-Agent-Memory (29k+ stars)**
-    *   **工程价值**：主打“团队级记忆中心”。它将非结构化的对话、文档、代码转化为四种标准化记忆资产。对于企业级多 Agent 协同场景（如研发 Agent、测试 Agent 共享项目上下文），提供了开箱即用��记忆隔离与共享机制，填补了多智能体记忆联邦的空白。
+    *   **工程价值**：主打“团队级记忆中心”。它将非结构化的对话、文档、代码转化为四种标准化记忆资产。对于企业级多 Agent 协同场景（如研发 Agent、测试 Agent 共享项目上下文），提供了开箱即用的记忆隔离与共享机制，填补了多智能体记忆联邦的空白。
 *   **mksglu/context-mode (31k+ stars)**
     *   **工程价值**：极致的上下文窗口优化。通过沙箱化工具输出（实现 98% 的体积缩减）并持久化会话记忆，专门解决 AI Coding Agent 在读取大型代码库或执行多次终端命令时的上下文溢出问题，是 Coding Agent 基建的利器。
 

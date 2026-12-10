@@ -243,7 +243,7 @@ Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG 
     *   **为何关注**：它直接解决了长上下文 Agent 成本过高的问题。其内置的混合检索和极持久化机制，为构建需要长时间运行的 SuperAgent 提供了底层基础设施。
 2.  **volcengine/OpenViking**
     *   **亮点**：自进化上下文数据库，将 Agent Memory、Knowledge RAG 和 Skills 三者统一。
-    *   **为何关注**：打破了“记忆”与“技能”的孤岛。在工程实践中，Agent 的“经验记忆”可以直接转化为“可调用的工具技能”，极大提升��� Agent 在特定业务域的进化效率。
+    *   **为何关注**：打破了“记忆”与“技能”的孤岛。在工程实践中，Agent 的“经验记忆”可以直接转化为“可调用的工具技能”，极大提升了 Agent 在特定业务域的进化效率。
 3.  **mksglu/context-mode**
     *   **亮点**：专注于上下文窗口优化，对沙盒工具输出实现 98% 的缩减，并强制跨平台路由。
     *   **为何关注**：极具现实工程价值。当前 Agent 调用工具（如代码执行、网页抓取）时会产生海量冗余输出填满上下文，该项目提供了即插即用的“上下文过滤器”，是 Coding Agent 的刚需组件。

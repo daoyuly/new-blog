@@ -262,7 +262,7 @@ print(llm_perf_calculator(7, 4096, 32, 4096))
 正常。先检查是否混淆了 Prefill 和 Decode；再检查实测吞吐是否被 Python/kernel 启动 overhead 拖累（小模型更明显）；最后看 KV 访存和 attention kernel 效率。60%-70% 吻合即可用于决策，无需强行拟合到 99%。
 
 **Q2：为什么训练常用 Compute Bound 衡量（MFU），推理 Decode 却看带宽？**
-训练时 M 维度大��全 batch 全序列并行），GEMM 算术强度高；Decode 是逐 token 的向量-矩阵乘，权重每步重搬一次，AI 极低。两个阶段物理性质不同，指标自然不同。
+训练时 M 维度大（全 batch 全序列并行），GEMM 算术强度高；Decode 是逐 token 的向量-矩阵乘，权重每步重搬一次，AI 极低。两个阶段物理性质不同，指标自然不同。
 
 **Q3：这个模型适用于 MoE 模型吗？**
 需要修改：每 token 只激活部分专家，访存量按激活参数量算而非总参数量。MoE 的 Decode 速度往往比同激活参数量的稠密模型更快（总带宽需求下降）。

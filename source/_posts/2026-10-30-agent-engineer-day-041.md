@@ -327,7 +327,7 @@ class ModelGateway:
 
 - **多模型编排（Model Routing）**：复杂 Agent 通常“一个任务走多模型”——规划用强模型、执行用快模型、总结用便宜模型。没有 Gateway，这种编排意味着三套调用代码；有 Gateway，就是三次 `generate()` 调用，只是参数不同。
 - **容错与可用性（Fallback）**：生产事故的第一来源往往是上游 API 抖动。Gateway 的降级链路（主模型→备用模型→缓存结果）能把可用性从“取决于单一厂商”变成自己可控。
-- **可观测性（Observability）**：Agent 调试的核心难点是“模型为什么这么回答”。Gateway 记录的���整请求/响应链路，是接入 Langfuse、OpenTelemetry 等 LLM 可观测工具的标准数据源。
+- **可观测性（Observability）**：Agent 调试的核心难点是“模型为什么这么回答”。Gateway 记录的完整请求/响应链路，是接入 Langfuse、OpenTelemetry 等 LLM 可观测工具的标准数据源。
 - **成本工程（Cost Engineering）**：Agent 系统的 token 消耗容易失控（循环调用放大用量），Gateway 是唯一能做全局成本计量和预算熔断的位置。
 
 一句话：**Agent 的智能上限由模型决定，工程下限由 Gateway 决定。**

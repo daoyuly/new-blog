@@ -172,7 +172,7 @@ date: 2026-12-03 15:00:00
 **判断 2：多智能体协作的实证研究正在“祛魅”，分层 Handoff 将取代全对等协作成为主流。**
 论据：预注册测试论文的关键词（handoff / tiers / orchestrator / subagents / summaries）指向一个结论：扁平多 agent 自由协作在受控实验中大量失败模式被证实，而“分层 orchestrator + 子 agent + 摘要传递”的层级结构通过率显著更高。对开发者的影响：不要默认“加更多 agent”能提升质量；应采用主 orchestrator 负责规划与验证、subagent 负责执行的单向 handoff 架构，并在 handoff 边界强制携带结构化摘要而非全量上下文。
 
-**判断 3：企业级场景正在成为 Agent Harness 的新主战场，角色条件化与权���边界是下一步框架标配。**
+**判断 3：企业级场景正在成为 Agent Harness 的新主战场，角色条件化与权限边界是下一步框架标配。**
 论据：今日至少 3 条动态直接面向企业（Silent Instruction Overrides 覆盖企业工作流、Role-Conditioned Benchmark、Incident/Manager 角色推理基准），且“静默指令覆盖”研究显示即使 Claude 等闭源模型也存在被隐式指令劫持的风险——这是企业落地的硬性安全阈值。对开发者的影响：框架选型需内置角色权限模型与指令隔离机制，纯面向消费者的框架（无 role-scoped 上下文）在企业场景中将被淘汰。
 
 ---

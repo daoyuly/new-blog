@@ -201,7 +201,7 @@ Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG 
 2.  **volcengine/OpenViking (41824 stars)**
     *   **工程价值**：打破了 Memory、RAG、Skills 的概念壁垒，将其统一为“自进化上下文数据库”。对于架构师而言，该项目提供了一个极简的统一数据底座，避免了在 Agent 开发中拼凑多个独立组件（如单独的向量库、单独的技能库）导致的架构腐化。
 3.  **rohitg00/agentmemory (30214 stars)**
-    *   **工程价值**：垂直场景的工程典范。明确标���基于真实基准测试的 AI 编码 Agent 持久记忆。对于开发 AI 编程助手（如类似 Devin 的产品）的团队，它提供了现成的代码上下文持久化方案，能直接解决代码库索引丢失、跨文件修改遗忘等痛点。
+    *   **工程价值**：垂直场景的工程典范。明确标示基于真实基准测试的 AI 编码 Agent 持久记忆。对于开发 AI 编程助手（如类似 Devin 的产品）的团队，它提供了现成的代码上下文持久化方案，能直接解决代码库索引丢失、跨文件修改遗忘等痛点。
 
 ## 4. 工程实践建议
 

@@ -235,7 +235,7 @@ Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG 
 
 1. **MemTensor/MemOS**：将记忆提升到操作系统层级。其最大的工程价值在于证明了“混合检索+跨任务复用”在 Token 节省上的巨大潜力（35.24%）。对于需要长周期运行的 SuperAgent，MemOS 提供了避免上下文爆炸的可行路径。
 2. **volcengine/OpenViking**：统一了 Agent Memory、Knowledge RAG 和 Skills。工程价值在于打破了“记忆”与“技能”的孤岛，实现了自演进上下文数据库的标准化，适合需要将历史对话快速转化为可执行动作的企业级场景。
-3. **mksglu/context-mode**：专攻上下文窗口优化。其沙盒化工具输出实现了 98% 的上下文缩减，对于 AI 编码 Agent 等“工具调用频繁、输出冗长”的��景具有立竿见影的降本增效价值。
+3. **mksglu/context-mode**：专攻上下文窗口优化。其沙盒化工具输出实现了 98% 的上下文缩减，对于 AI 编码 Agent 等“工具调用频繁、输出冗长”的场景具有立竿见影的降本增效价值。
 
 ## 4. 工程实践建议
 

@@ -33,7 +33,7 @@ date: 2026-12-07 10:30:00
 
 ## 背景与动机：为什么在 M3 第 4 周学这个
 
-在 6 个月 AI Agent 工程师路线中，你已经走过了 M1 的 LLM 基础、M2 的 Agent 框架与工具调用，进入 M3 后开始构建**有状态的 Agent**——记忆系统是这个阶段的主体工��。前面几周你可能已经搭好了 Memory 的写入、索引与检索管线，但很快会遇到一个现实问题：
+在 6 个月 AI Agent 工程师路线中，你已经走过了 M1 的 LLM 基础、M2 的 Agent 框架与工具调用，进入 M3 后开始构建**有状态的 Agent**——记忆系统是这个阶段的主体工程。前面几周你可能已经搭好了 Memory 的写入、索引与检索管线，但很快会遇到一个现实问题：
 
 > 你无法通过“看起来还行”来判断记忆系统是否真的在帮 Agent，还是在害它。
 
@@ -223,7 +223,7 @@ Precision 是集合层面的二元指标（召回的条目中相关的比例）�
 
 ---
 
-## ���考资料
+## 参考资料
 
 - Pinecone — Learning to Rank / Evaluation Metrics for Retrieval: https://www.pinecone.io/learn/semantic-search/
 - LangSmith Evaluation 文档（召回与检索质量评估）：https://docs.smith.langchain.com/evaluation

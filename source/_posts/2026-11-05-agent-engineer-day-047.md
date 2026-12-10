@@ -33,7 +33,7 @@ date: 2026-11-05 10:30:00
 
 ## 一、背景与动机：为什么这是 Agent 工程师路线的必修课
 
-在 6 个月 AI Agent 工程师路线中，M1 阶段你学会了让 Agent 读代码（文件系统工具）、M2 阶段开始让 Agent **写代码**。而“写代码”和“改对代码”之间隔着一整个工程体系，Git 就是其中的第一道基础设��。
+在 6 个月 AI Agent 工程师路线中，M1 阶段你学会了让 Agent 读代码（文件系统工具）、M2 阶段开始让 Agent **写代码**。而“写代码”和“改对代码”之间隔着一整个工程体系，Git 就是其中的第一道基础设施。
 
 为什么不用模型自己记住改了什么？三个硬约束：
 
@@ -286,7 +286,7 @@ tools.git_add_and_commit("fix: strip whitespace from token key")
 ## 参考资料
 
 - [Git 官方文档](https://git-scm.com/doc) — `git diff`、`git status` 底层语义的权威来源
-- [SWE-agent (Princeton NLP)](https://swe-agent.com/) — 学术界经典 Coding Agent，其工具接口��计与本文的 Edit-Observe-Refine 回路高度一致
+- [SWE-agent (Princeton NLP)](https://swe-agent.com/) — 学术界经典 Coding Agent，其工具接口设计与本文的 Edit-Observe-Refine 回路高度一致
 - [OpenAI Cookbook: Function Calling](https://cookbook.openai.com/examples/function_calling) — Tool 封装与结构化输出规范
 - [Anthropic: Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — Agent 工作流设计原则，含反馈回路思想
 - [GitPython 文档](https://gitpython.readthedocs.io/) — 若不想用 `subprocess`，可用 GitPython 做程序化 Git 操作

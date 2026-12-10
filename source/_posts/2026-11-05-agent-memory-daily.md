@@ -182,7 +182,7 @@ Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG 
 
 **趋势三：底层数学几何特征与知识抑制机制成为记忆安全新焦点。**
 论据：arXiv 论文《The Geometry of Ignorance》提出通过激活碎片化检测 LLM 中的被抑制知识，分析其几何指标与行为攻击的关联（来源：arXiv 论文）。
-影响：随着 Agent 记忆系统具备持久性与自演化能力，如何对特定记忆进行“可控遗忘”以及防止记忆被恶��“攻击唤醒”将成为企业级 Memory 部署的硬性安全合规要求。
+影响：随着 Agent 记忆系统具备持久性与自演化能力，如何对特定记忆进行“可控遗忘”以及防止记忆被恶意“攻击唤醒”将成为企业级 Memory 部署的硬性安全合规要求。
 
 ---
 

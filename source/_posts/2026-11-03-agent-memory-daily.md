@@ -211,7 +211,7 @@ Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG 
 1.  **MemTensor/MemOS (12229 stars)**
     *   **工程价值**：该项目是目前最接近“Memory OS”概念的开源实现。其最大的工程亮点在于量化了记忆系统的收益（35.24% token savings）。它将记忆抽象为操作系统级别的资源，支持混合检索和跨任务技能复用，适合需要处理超长周期任务的企业级 Agent 架构参考。
 2.  **volcengine/OpenViking (41402 stars)**
-    *   **工程价值**：将 Agent Memory、Knowledge RAG 和 Skills 三者统一在“自进化上下文数据库”中。打破了传统架构中“RAG 负责知识、Memory 负责历史��的割裂状态，为构建具有统一世界观的 SuperAgent 提供了一站式后端基座。
+    *   **工程价值**：将 Agent Memory、Knowledge RAG 和 Skills 三者统一在“自进化上下文数据库”中。打破了传统架构中“RAG 负责知识、Memory 负责历史”的割裂状态，为构建具有统一世界观的 SuperAgent 提供了一站式后端基座。
 3.  **rohitg00/agentmemory (30100 stars)**
     *   **工程价值**：专为 AI Coding Agents 打造的持久化记忆方案。在软件工程场景下，代码库状态频繁变化，该项目通过真实基准测试验证了记忆的持久性与一致性，为构建可靠的 AI 程序员提供了直接的记忆基础设施。
 

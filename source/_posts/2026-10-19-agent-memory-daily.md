@@ -218,7 +218,7 @@ Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG 
 
 **趋势三：记忆架构向轻量化、本地化与隐私保护方向下沉。**
 论据：arXiv 论文探索通过随机投影实现隐私保护的 RAG，开源界推出 Cognee（使用小模型免费实现长期记忆）、Rekal（单文件 SQLite 记忆）及 KHMS（基于文件的自我安装记忆）。（来源：arXiv 论文 + GitHub 开源）
-影响：随着 Agent 在企业端落地，数据不出域的轻量级记忆方案将成为标配，基于小模型和本地文件��持久化记忆将大幅降低智能体的部署成本与合规风险。
+影响：随着 Agent 在企业端落地，数据不出域的轻量级记忆方案将成为标配，基于小模型和本地文件的持久化记忆将大幅降低智能体的部署成本与合规风险。
 
 ## 2. 技术演进路线图
 

@@ -84,7 +84,7 @@ LLM 输出（概率生成，不可保证正确）
 
 一个安全的 Shell Environment 至少要显式控制这五个维度，每一个都对应一类真实事故：
 
-**（1）Timeout（超时）**——Agent 最大的敌人是"挂起"。LLM 可能生成 `tail -f log`（永不退出）、交互式命令（等 stdin）、死循环。没有超时的 Agent 会永久占用一个 worker 线程���任务队列雪崩。`subprocess.run(..., timeout=N)` 超时后抛 `TimeoutExpired` 并自动 kill 子进程。注意 kill 单进程可能不够——如果命令是 `bash script.sh`，script.sh 里又起了子进程，形成进程树。生产级方案建议用 `start_new_session=True`（让子进程成为新会话组长），超时后 `os.killpg` 杀整个进程组。
+**（1）Timeout（超时）**——Agent 最大的敌人是"挂起"。LLM 可能生成 `tail -f log`（永不退出）、交互式命令（等 stdin）、死循环。没有超时的 Agent 会永久占用一个 worker 线程导致任务队列雪崩。`subprocess.run(..., timeout=N)` 超时后抛 `TimeoutExpired` 并自动 kill 子进程。注意 kill 单进程可能不够——如果命令是 `bash script.sh`，script.sh 里又起了子进程，形成进程树。生产级方案建议用 `start_new_session=True`（让子进程成为新会话组长），超时后 `os.killpg` 杀整个进程组。
 
 **（2）Working Directory（工作目录）**——两个作用：一是**相对路径安全**，把 Agent 限制在一个 workspace 目录内执行，避免它在 `/etc` 里"发挥"；二是**结果可复现**，同样的命令在不同 cwd 下结果不同，记录 cwd 是调试的基本功。用 `cwd=` 参数指定，并先验证目录存在且在允许范围内（防止 `cwd="/"` 或路径穿越 `../..`）。
 

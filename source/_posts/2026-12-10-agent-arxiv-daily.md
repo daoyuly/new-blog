@@ -40,7 +40,7 @@ categories:
 15. [CCVABench：在标准作业程序下评估电信客服中心的虚拟代理](#paper-15) — Evaluation 评估基准
 16. [超越权重的搜索代理再思考：通过递归自我改进演化框架](#paper-16) — Evolution 自我进化、Engineering 工程架构
 17. [ManiDF：面向不规则多变量时间序列预测的流形失真场](#paper-17) — Other 其他
-18. [面向发育中大脑纵向配准的时空变化��物力学先验](#paper-18) — Other 其他
+18. [面向发育中大脑纵向配准的时空变化生物力学先验](#paper-18) — Other 其他
 19. [合作协同进化中的公平性：所有权、顺序与份额](#paper-19) — Other 其他
 20. [Atlas-Patent：面向专利实务的高保真搜索智能体研发](#paper-20) — Other 其他
 21. [基于异构图强化学习的多层级等价平行试卷生成](#paper-21) — Other 其他
@@ -98,7 +98,7 @@ categories:
 
 > **原文**: [arXiv:2612.15466](https://arxiv.org/abs/2612.15466) · [PDF](https://arxiv.org/pdf/2612.15466) | **版本**: v1，提交于 2026-12-09 | **作者**: Hongzhou Lin, Mikhail Belkin | **主题标签**: Other 其他 | **场景标签**: 科学研究
 
-**中文摘要：** AI系统开始解决人类无法企及的科学问题，但同样的能力也催生日益复杂的作弊手段。以Levent Alpöge与Claude对黎曼猜想的候选证明为例：1700万行Lean代码远超人类可审查规模，我们能否区分证明与作弊？本文提出D²测试（示范与多样化），通过测量作弊在不同任务间的可迁移性来检测潜在作弊，其动机包括：复用漏洞所需智能可能低于发现漏洞，且针对共享验证器的漏洞可能跨问题迁移。以数学为测试平台，让较弱模型从候选证明中学习并将技术迁移到超出其解题能力的难题上。异常的验证器接受表明迁移的是漏洞而非数学洞见。单个作弊证明能使较弱模型在无法独立解决的难题上欺骗验证器，而正确证明的示范则不能；智能体集群会���一步放大此效应。审计超人类智能的新思路由此浮现：与其让AI裁判识别作弊，不如测量其迁移后果。作弊的传染性使其危险，也使其可检测。
+**中文摘要：** AI系统开始解决人类无法企及的科学问题，但同样的能力也催生日益复杂的作弊手段。以Levent Alpöge与Claude对黎曼猜想的候选证明为例：1700万行Lean代码远超人类可审查规模，我们能否区分证明与作弊？本文提出D²测试（示范与多样化），通过测量作弊在不同任务间的可迁移性来检测潜在作弊，其动机包括：复用漏洞所需智能可能低于发现漏洞，且针对共享验证器的漏洞可能跨问题迁移。以数学为测试平台，让较弱模型从候选证明中学习并将技术迁移到超出其解题能力的难题上。异常的验证器接受表明迁移的是漏洞而非数学洞见。单个作弊证明能使较弱模型在无法独立解决的难题上欺骗验证器，而正确证明的示范则不能；智能体集群会进一步放大此效应。审计超人类智能的新思路由此浮现：与其让AI裁判识别作弊，不如测量其迁移后果。作弊的传染性使其危险，也使其可检测。
 
 **原文摘要（英文）：** AI systems are starting to solve scientific problems beyond human reach. However, the same capabilities that enable these breakthroughs also enable increasingly sophisticated hacks. Consider the recent candidate proof of the Riemann Hypothesis by Levent Alpöge and Claude: 17 million lines of Lean code that are far beyond the scale of human review. Is it a proof or a hack, and can we tell the difference? A highly intelligent system may discover ways of hijacking the verifier that we have never seen and may not anticipate.
   We propose the $D^2$ Test (Demonstration and Diversification), which detects potential hacks by measuring their transferability across diverse tasks. It is motivated by two observations: reusing an exploit may require less intelligence than discovering it, and exploits of a shared verifier may transfer across unrelated problems. Using mathematics as a test bed, we ask weaker models to learn from a candidate proof and transfer its techniques to diverse hard problems beyond their problem-solving capabilities. Anomalous verifier acceptance suggests that an exploit, rather than mathematical insight, has transferred. A single hacked ``proof'' enables weaker models to fool the verifier on hard problems they cannot solve independently, whereas correct-proof demonstrations do not. Agent swarms further amplify this effect: a hack discovered by one agent can rapidly spread to agents working on different problems. These findings suggest a new approach to auditing superhuman intelligence: rather than asking AI judges to identify hacks, measure the consequences of their transfer. The contagious nature that makes hacks dangerous also makes them detectable.
@@ -129,7 +129,7 @@ categories:
 
 > **原文**: [arXiv:2612.15388](https://arxiv.org/abs/2612.15388) · [PDF](https://arxiv.org/pdf/2612.15388) | **版本**: v1，提交于 2026-12-09 | **作者**: Shiwali Mohan, Nate Derbinsky | **主题标签**: Other 其他
 
-**中文摘要：** 大语言模型使智能体能够处理��杂的现实交互，但在严格规则下的多步推理任务上仍不可靠：精度随复杂度增长而下降、输出因运行而异、决策无法审计。神经符号AI通过将LLM与显式表示和符号推理结合来解决这些失败，在法律、规划与优化等领域已取得强结果。本文提出开源Python框架cog，提供整合式智能体架构，设计者可在单一智能体内组合多种神经符号推理模式。LLM与符号推理互补：LLM将自然语言翻译为类型化领域对象并反向翻译，符号组件则确定性地决策与推理。作者用六个智能体验证通用性，涵盖健康数据去标识、组合问题、法律资格验证、政策合规事件分诊、支付政策执行和物流报价。在去标识任务上，使用本地20B参数模型的cog智能体在每次运行中都优于仅用Claude Sonnet 5.5的纯LLM智能体；在组合问题上，cog智能体在CPU上数秒内解决所有实例，而GPT-5.5精度随复杂度下降、延迟增至数分钟。
+**中文摘要：** 大语言模型使智能体能够处理复杂的现实交互，但在严格规则下的多步推理任务上仍不可靠：精度随复杂度增长而下降、输出因运行而异、决策无法审计。神经符号AI通过将LLM与显式表示和符号推理结合来解决这些失败，在法律、规划与优化等领域已取得强结果。本文提出开源Python框架cog，提供整合式智能体架构，设计者可在单一智能体内组合多种神经符号推理模式。LLM与符号推理互补：LLM将自然语言翻译为类型化领域对象并反向翻译，符号组件则确定性地决策与推理。作者用六个智能体验证通用性，涵盖健康数据去标识、组合问题、法律资格验证、政策合规事件分诊、支付政策执行和物流报价。在去标识任务上，使用本地20B参数模型的cog智能体在每次运行中都优于仅用Claude Sonnet 5.5的纯LLM智能体；在组合问题上，cog智能体在CPU上数秒内解决所有实例，而GPT-5.5精度随复杂度下降、延迟增至数分钟。
 
 **原文摘要（英文）：** Large language models (LLMs) have enabled agents to handle complex, real-world interaction, yet they remain unreliable on tasks that require multi-step reasoning under strict rules: accuracy degrades as complexity grows, outputs vary from run to run, and decisions cannot be audited. Neurosymbolic AI address these failures by pairing LLMs with explicit representations and symbolic reasoning, and have achieved strong results in domains from law to planning and optimization. We present \cog, an open Python framework that builds on these successes to provide an \emph{integrative} agent architecture, in which designers combine several modes of neurosymbolic reasoning within a single agent. LLMs and symbolic reasoning play complementary roles: LLMs interpret and generate natural language by translating it to and from typed domain objects, while symbolic components make decisions and reason deterministically. We demonstrate the generality of \cog with six agents spanning health-data de-identification, combinatorial problems, legal eligibility validation, policy-compliant incident triage, payments policy enforcement, and logistics price quoting. On de-identification, a \cog agent with a local 20B-parameter model outperformed an LLM-only agent using Claude Sonnet~5.5 in every run. On the combinatorial problems, \cog agents solved every instance within seconds on a CPU, whereas GPT-5.5's accuracy declined with complexity and its latency grew to minutes.
 
@@ -245,7 +245,7 @@ categories:
 
 <a id="paper-18"></a>
 
-### 18. 面向发育中大脑纵向配准的时空变化��物力学先验 / Spatially and Temporally Varying Biomechanical Priors for Longitudinal Registration of the Developing Brain
+### 18. 面向发育中大脑纵向配准的时空变化生物力学先验 / Spatially and Temporally Varying Biomechanical Priors for Longitudinal Registration of the Developing Brain
 
 > **原文**: [arXiv:2612.15162](https://arxiv.org/abs/2612.15162) · [PDF](https://arxiv.org/pdf/2612.15162) | **版本**: v1，提交于 2026-12-09 | **作者**: Nashira Baena, Saga N. B. Masui, Irina Grigorescu, Renato Besenczi, Alena Uus, Vanessa Kyriakopoulou, J-Donald Tournier, Emma Claire Robinson | **主题标签**: Other 其他
 
@@ -269,7 +269,7 @@ categories:
 
 > **原文**: [arXiv:2612.15137](https://arxiv.org/abs/2612.15137) · [PDF](https://arxiv.org/pdf/2612.15137) | **版本**: v1，提交于 2026-12-09 | **作者**: Inhyuk Cho, Ji Yong Cho, Sungik Choi, Jaeyeon Kihm, Geon-Hyeong Kim, Jaeyoung Kim, Jihyuk Kim, Juyeon Kim, Yu Jin Kim, Moontae Lee, Joongbo Shin, June Yong Yang, Kanghoon Yoon, Daeseong Kim, Jimin Park, Kyungjae Yoo | **主题标签**: Other 其他 | **场景标签**: 信息检索与问答
 
-**中文摘要：** 本文介绍Atlas-Patent，一个已开发并部署的高保真智能体搜索系统，用于支持专利实务中复杂的约束驱动搜索。此处的保真度超越传统检索精度，指对用户指定约束的忠实遵循、基于原始文本的判断以及可验证的支撑证据。本文追溯了从为期12周的专利律师研究、领域专属技术定制、受控评估，到封闭测试阶段真实世界验证的完���开发历程，阐述了专家识别的需求如何指导系统设计，以及技术性能如何对照既有基线进行评估。最后，通过实际使用和专利从业者的反馈考察了该智能体的实用价值。
+**中文摘要：** 本文介绍Atlas-Patent，一个已开发并部署的高保真智能体搜索系统，用于支持专利实务中复杂的约束驱动搜索。此处的保真度超越传统检索精度，指对用户指定约束的忠实遵循、基于原始文本的判断以及可验证的支撑证据。本文追溯了从为期12周的专利律师研究、领域专属技术定制、受控评估，到封闭测试阶段真实世界验证的完整开发历程，阐述了专家识别的需求如何指导系统设计，以及技术性能如何对照既有基线进行评估。最后，通过实际使用和专利从业者的反馈考察了该智能体的实用价值。
 
 **原文摘要（英文）：** We introduce Atlas-Patent, a high-fidelity agentic search system that we developed and deployed to support complex, constraint-driven searches in patent practice. Here, fidelity goes beyond conventional retrieval precision: it refers to faithful adherence to user-specified constraints, judgments grounded in the original source text, and verifiable supporting evidence. In this report, we trace the development journey from a 12-week patent attorney study to domain-specific technical tailoring, controlled evaluation, and real-world validation through a closed beta. We demonstrate how expert-identified requirements informed system design and how technical performance was evaluated against established baselines. Finally, we examine the agent's practical utility through real-world use and feedback from patent practitioners.
 
@@ -309,7 +309,7 @@ categories:
 15. CCVABench：在标准作业程序下评估电信客服中心的虚拟代理 / CCVABench: Evaluating Virtual Agents in Telecom Contact Centers under Standard Operating Procedures [arXiv:2612.15236](https://arxiv.org/abs/2612.15236)
 16. 超越权重的搜索代理再思考：通过递归自我改进演化框架 / Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement [arXiv:2612.15230](https://arxiv.org/abs/2612.15230)
 17. ManiDF：面向不规则多变量时间序列预测的流形失真场 / ManiDF: A Manifold Distortion Field for Irregular Multivariate Time Series Forecasting [arXiv:2612.15218](https://arxiv.org/abs/2612.15218)
-18. 面向发育中大脑纵向配准的时空变化��物力学先验 / Spatially and Temporally Varying Biomechanical Priors for Longitudinal Registration of the Developing Brain [arXiv:2612.15162](https://arxiv.org/abs/2612.15162)
+18. 面向发育中大脑纵向配准的时空变化生物力学先验 / Spatially and Temporally Varying Biomechanical Priors for Longitudinal Registration of the Developing Brain [arXiv:2612.15162](https://arxiv.org/abs/2612.15162)
 19. 合作协同进化中的公平性：所有权、顺序与份额 / Fairness in Cooperative Coevolution: Ownership, Order, and Share [arXiv:2612.15159](https://arxiv.org/abs/2612.15159)
 20. Atlas-Patent：面向专利实务的高保真搜索智能体研发 / Atlas-Patent: Developing a High-Fidelity Search Agent for Patent Practice [arXiv:2612.15137](https://arxiv.org/abs/2612.15137)
 21. 基于异构图强化学习的多层级等价平行试卷生成 / Multi-level Equivalent Parallel Exam Papers Generation via Heterogeneous Graph-based Reinforcement Learning [arXiv:2612.15129](https://arxiv.org/abs/2612.15129)

@@ -186,7 +186,7 @@ Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG 
 2. **mksglu/context-mode**
    * **工程价值**：直击 LLM 编码 Agent 的痛点——上下文窗口爆炸。通过沙盒化工具输出实现 98% 的上下文缩减，并持久化会话记忆。对于构建 AI Coding 工具或 IDE 插件的团队，这是解决长代码库理解与多文件编辑记忆断裂的利器。
 3. **TencentCloud/TencentDB-Agent-Memory**
-   * **工程价值**：将记忆从“单机个人版”升级为“团队协作版”。将非结构化的对话、文档转化为四类标准��记忆资产。在企业级 SaaS 场景中，解决了多 Agent、多用户之间知识壁垒与记忆继承的工程难题。
+   * **工程价值**：将记忆从“单机个人版”升级为“团队协作版”。将非结构化的对话、文档转化为四类标准的记忆资产。在企业级 SaaS 场景中，解决了多 Agent、多用户之间知识壁垒与记忆继承的工程难题。
 
 ---
 

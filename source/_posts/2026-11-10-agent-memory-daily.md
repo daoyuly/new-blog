@@ -181,7 +181,7 @@ Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG 
 *   **影响Z**：纯向量检索在处理复杂多跳推理和长期上下文时存在语义漂移问题，Graph-based Memory 将成为企业级 Agent 保持事实一致性、减少幻觉的标配方案。
 
 **趋势3：记忆资产化与多 Agent 协作下的“团队级记忆共享”需求爆发。**
-*   **论据Y**：GitHub 上涌现支持多玩家群体协作的 Agent 框架（来源：开源项目 ruflo 8万+星），以及将对话、文档、代码转化为四类可复用记忆资产的团队级记忆枢���（来源：开源项目 TencentDB-Agent-Memory）。
+*   **论据Y**：GitHub 上涌现支持多玩家群体协作的 Agent 框架（来源：开源项目 ruflo 8万+星），以及将对话、文档、代码转化为四类可复用记忆资产的团队级记忆枢纽（来源：开源项目 TencentDB-Agent-Memory）。
 *   **影响Z**：Agent Memory 正从单机/单会话上下文，升级为团队和企业级的知识资产中心。如何解决多 Agent 并发读写、记忆权限隔离及资产沉淀，将成为新的工程焦点。
 
 ---

@@ -321,7 +321,7 @@ A：方法论完全通用——“先建地图、再缩小范围、预算控制�
 1. **SWE-bench** (https://www.swe-bench.github.io) —— Coding Agent 定位与修复能力的标准评测基准，其任务构造方式与本文练习高度一致。
 2. **SWE-agent 论文** (https://arxiv.org/abs/2405.15793) —— Princeton 团队提出的 Agent-Computer Interface（ACI）设计理念，是本文 2.1 节工具设计原则的学术出处。
 3. **Anthropic: Building effective agents** (https://www.anthropic.com/research/building-effective-agents) —— 官方工程指南，其中“让 Agent 使用为任务定制的工具”一节与本篇主旨直接相关。
-4. **Aider 的 repo map 设计** (https://aider.chat/docs/repomap.html) —— 一个生产级“代码库地图”实���，展示了如何用 PageRank 式算法压缩仓库结构进上下文。
+4. **Aider 的 repo map 设计** (https://aider.chat/docs/repomap.html) —— 一个生产级“代码库地图”实例，展示了如何用 PageRank 式算法压缩仓库结构进上下文。
 5. **OpenAI Cookbook: Function calling** (https://cookbook.openai.com/examples/function_calling) —— 实现本文工具集的 API 基础。
 
 ---

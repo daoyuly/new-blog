@@ -222,7 +222,7 @@ Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG 
 ## 4. 工程实践建议
 
 1.  **实施分层记忆压缩策略**：在 Agent 工作流中接入类似 SUMONE 的即插即用摘要器。对近期对话保持全量原文，对中长历史记录采用 Masked 机制提取关键实体与动作，避免上下文窗口溢出导致的性能衰减或安全对齐脆弱（参考 arXiv Addition by Subtraction）。
-2.  **采用“文件/SQLite优先”的轻量级长期记忆**：在非必要使用重型图数据库的场景下，借鉴 Rekal 或 KHMS 的工程架构，将长期记忆落盘为本地 SQLite 或 Markdown 文件。这不仅能大幅降低部署成本，还能让 Agent 记忆具备极强的可读性、可���植性和人类可干预性。
+2.  **采用“文件/SQLite优先”的轻量级长期记忆**：在非必要使用重型图数据库的场景下，借鉴 Rekal 或 KHMS 的工程架构，将长期记忆落盘为本地 SQLite 或 Markdown 文件。这不仅能大幅降低部署成本，还能让 Agent 记忆具备极强的可读性、可移植性和人类可干预性。
 3.  **构建实体中心的知识图谱作为记忆骨架**：在处理多跳推理任务时，放弃纯文本块检索。引入类似 NERDs 或 HippoRAG 的机制，将抽取的实体和关系构建为轻量级图谱。当 Agent 检索时，通过图游走激活相关子图，从而提供具备逻辑因果关系的上下文。
 
 ## 5. FAQ (Agent Memory 常见问题解答)

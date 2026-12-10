@@ -77,7 +77,7 @@ Server 可以向 Client/模型暴露三种东西，区分它们是理解 MCP 的
 
 ### 2.3 两个基础设施概念
 
-- **传输层��Transport）**：消息怎么传。两种标准方式：
+- **传输层（Transport）**：消息怎么传。两种标准方式：
   - **stdio**：Server 作为子进程，通过标准输入输出通信，适合本地场景；
   - **Streamable HTTP**：基于 HTTP + SSE 的远程传输，适合生产部署。
 - **发现机制（Discovery）**：Client 连上 Server 后先“握手”——通过 `initialize` 请求交换协议版本和能力（capabilities），然后调用 `tools/list`、`resources/list`、`prompts/list` 拿到可用能力清单。**能力是动态发现的，不是写死的**，这是 MCP 与传统 SDK 的根本差异之一。
@@ -149,7 +149,7 @@ if __name__ == "__main__":
 
 注意这几个细节的因果关系：
 
-- **类型注解 + docstring 不是装饰**：SDK 自动把它们编译成 JSON Schema��你写的 `a: float` 变成 Schema 里的 `"type": "number"`，docstring 变成 description——**这就是模型看到的全部信息**。写得含糊，模型调用就会含糊。
+- **类型注解 + docstring 不是装饰**：SDK 自动把它们编译成 JSON Schema，你写的 `a: float` 变成 Schema 里的 `"type": "number"`，docstring 变成 description——**这就是模型看到的全部信息**。写得含糊，模型调用就会含糊。
 - **错误返回字符串而不是抛异常**：Agent 场景下，错误信息是模型修正行为的输入。除以零返回 `"Error: division by zero"`，模型下次就会先判断 b 是否为零。
 - **stdio 传输**：本地场景零网络配置，Server 作为 Host 的子进程被拉起。
 

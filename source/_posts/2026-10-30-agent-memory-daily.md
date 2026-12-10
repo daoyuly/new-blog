@@ -199,7 +199,7 @@ Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG 
 *   **影响Z**：纯文本/向量检索在处理多跳推理和溯源时存在“黑盒”缺陷。图记忆技术的普及将大幅提升 Agent 在开放世界多任务场景（如 Jarvis-1 展示的能力）中的准确性与可解释性。
 
 **趋势3：端侧与轻量化记忆管理成为工程落地的核心痛点。**
-*   **论据Y**：GitHub 项目强调上下文窗��优化（来源：开源-mksglu/context-mode，工具输出缩减 98%）与基于小模型的免费持久记忆（来源：开源-topoteretes/cognee）；HN 社区涌现基于单文件 SQLite（来源：HN-Rekal）或文件系统（来源：HN-KHMS）的极简长期记忆方案。
+*   **论据Y**：GitHub 项目强调上下文窗口优化（来源：开源-mksglu/context-mode，工具输出缩减 98%）与基于小模型的免费持久记忆（来源：开源-topoteretes/cognee）；HN 社区涌现基于单文件 SQLite（来源：HN-Rekal）或文件系统（来源：HN-KHMS）的极简长期记忆方案。
 *   **影响Z**：在 Token 成本和上下文窗口限制下，粗暴的 Memory 注入不可持续。工程界正通过“上下文沙箱化”和“轻量级持久化”手段，倒逼 Memory 系统实现极高密度的信息压缩与路由过滤。
 
 ## 二、技术演进路线图

@@ -86,7 +86,7 @@ Client connect → initialize 握手确认能力
     ↓
 list_tools() → 拉取工具描述
     ↓
-register() → 转换为 Agent 工具格式，注入运行��
+register() → 转换为 Agent 工具格式，注入运行时
     ↓
 LLM 收到增强后的工具列表 → 推理时选择并调用
     ↓
@@ -146,7 +146,7 @@ Client 重新调用 tools/list() 拉取最新清单
 
 Client 拿到新清单后要做 diff，因为盲目全量替换注册表有副作用：如果 LLM 正在对话中引用了某个工具，突然替换可能导致上下文里的 tool_call_id 对不上。稳妥做法是增量更新。
 
-**变更高频的坑**：如果 Server 频繁发送 list_changed（比如每次内部状态变化都发），Client 会陷入通知风暴。工程上的防御是 **debounce**——收到通知后延迟 1-2 秒再拉取，期间合并多次通知。另外，如果你的传输层不支持 Server → Client 的服务端推送（某些 HTTP 短轮询场景），��需要退化为**定期轮询 list_tools**，这是降级方案而非首选。
+**变更高频的坑**：如果 Server 频繁发送 list_changed（比如每次内部状态变化都发），Client 会陷入通知风暴。工程上的防御是 **debounce**——收到通知后延迟 1-2 秒再拉取，期间合并多次通知。另外，如果你的传输层不支持 Server → Client 的服务端推送（某些 HTTP 短轮询场景），就需要退化为**定期轮询 list_tools**，这是降级方案而非首选。
 
 ### 2.4 Discovery 对 Agent 扩展性的影响：从工具到生态
 
@@ -299,7 +299,7 @@ Discovery 在真实 Agent 系统中是承重墙级别的机制：
 
 - **插件化 Agent 平台**：企业级 Agent 平台（如 Claude Enterprise、各类 Agent 网关）的核心卖点就是“接入即用”——底层正是 MCP Discovery + 权限治理。
 - **Multi-Agent 系统**：子 Agent 可以把上层 Agent 的 MCP Server 视为自己的工具源，Discovery 是 Agent 间能力分发的统一通道。
-- **LLM 网关与路由**：生产系统中 Discovery 的注册���同时服务两个消费者——LLM（要 schema）和路由器（要工具元数据做意图分流）。
+- **LLM 网关与路由**：生产系统中 Discovery 的注册表同时服务两个消费者——LLM（要 schema）和路由器（要工具元数据做意图分流）。
 - **可观测性**：注册表记录了“哪个 Server 提供了哪个工具、何时变更”，是工具调用链路追踪的数据基础。
 
 掌握 Discovery 之后，你看任何 Agent 框架的“插件/扩展”机制，都会发现它们在解决同一个问题：**能力如何在不修改核心的情况下被发现、验证和接入**。

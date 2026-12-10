@@ -202,7 +202,7 @@ Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG 
 1.  **MemTensor/MemOS (11.9k stars)**
     *   **工程价值：** 提出了“Memory OS”的范式，将记忆当作操作系统资源来管理。其最大的工程亮点是“35.24% token savings”和“hybrid-retrieval”。对于高并发的 Agent 应用，Token 消耗是核心成本，MemOS 提供了在保持记忆有效性的前提下进行极致 Token 压缩的工程参考。
 2.  **volcengine/OpenViking (40.4k stars)**
-    *   **工程价值：** 打破了 Memory、RAG 和 Skills 的传统界限。传统工程中，长期记忆和外部知识检索往往是割裂的两套 Pipeline，OpenViking 将其统一为“自进化上下文数据库”，大幅降低了 Agent 编排的复杂度，为构建“全能型 SuperAgent”���供了底座支撑。
+    *   **工程价值：** 打破了 Memory、RAG 和 Skills 的传统界限。传统工程中，长期记忆和外部知识检索往往是割裂的两套 Pipeline，OpenViking 将其统一为“自进化上下文数据库”，大幅降低了 Agent 编排的复杂度，为构建“全能型 SuperAgent”提供了底座支撑。
 3.  **mksglu/context-mode (31.3k stars)**
     *   **工程价值：** 极致的上下文窗口优化工具。其宣称对沙箱工具输出实现 98% 的压缩，这解决了 Coding Agent 常见的“工具调用结果吃满 Context Window”的痛点。其“持久化会话记忆”和“跨 17 个平台路由”的能力，对构建长周期自动化编程 Agent 具有直接的落地价值。
 
