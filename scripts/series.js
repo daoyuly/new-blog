@@ -1,7 +1,8 @@
 'use strict';
 
-// 系列发布器: 读取 source/software-design-philosophy 与 source/agentic-design-patterns
-// 下按主题分目录的 *.md（不移动文件），渲染为独立文章页和按主题分组的目录页。
+// 系列发布器: 读取 source/software-design-philosophy、source/agentic-design-patterns
+// 与 source/gpu-learning-daily 下按主题分目录的 *.md（不移动文件），
+// 渲染为独立文章页和按主题分组的目录页。
 // URL: /:series/:abbrlink.html ，目录页 /:series/
 // 不进入首页文章流。旧文章地址和旧专题页重定向到新地址。
 // 依赖: hexo-front-matter、moment、hexo-abbrlink（与周报发布器相同）。
@@ -11,6 +12,7 @@ const path = require('path');
 const fm = require('hexo-front-matter');
 const moment = require('moment');
 const crc16 = require('hexo-abbrlink/lib/crc16');
+const { slugize } = require('hexo-util');
 
 const SERIES = [
   {
@@ -35,6 +37,95 @@ const SERIES = [
       'tags/Agent-设计/index.html',
     ],
   },
+  {
+    key: 'gpu-learning-daily',
+    title: 'GPU 学习日报',
+    source: 'source/gpu-learning-daily',
+    lead: '30 天从 GPU 硬件到 LLM 推理性能的完整学习路线。从 CPU 与 GPU 的心智模型出发，途经 CUDA 编程、性能模型（Roofline）、内存层次，最终落到 Continuous Batching、KV Cache 与推理优化实战——搞懂大模型推理到底快在哪、慢在哪。',
+    defaultTag: 'GPU 学习日报',
+    topicRedirect: 'topics/gpu-learning/index.html',
+    legacyIndexes: [
+      'tags/GPU-学习日报/index.html',
+      'tags/GPU-学习日报/page/2/index.html',
+      'tags/GPU-学习日报/page/3/index.html',
+      'tags/GPU/index.html',
+      'tags/GPU/page/2/index.html',
+      'categories/GPU-→-LLM-Inference-学习计划/index.html',
+      'categories/GPU-→-LLM-Inference-学习计划/page/2/index.html',
+      'categories/GPU-→-LLM-Inference-学习计划/page/3/index.html',
+      'categories/GPU-→-LLM-Inference-学习计划/Week-1-建立-GPU-心智模型/index.html',
+      'categories/GPU-→-LLM-Inference-学习计划/Week-2-GPU-性能模型/index.html',
+      'categories/GPU-→-LLM-Inference-学习计划/Week-3-从-GPU-进入-LLM/index.html',
+      'categories/GPU-→-LLM-Inference-学习计划/Week-4-CUDA-Profiling-GPU-推理性能/index.html',
+      'tags/Arithmetic-Intensity/index.html',
+      'tags/Batching/index.html',
+      'tags/Block/index.html',
+      'tags/CPU/index.html',
+      'tags/CUDA/index.html',
+      'tags/CUDA-Core/index.html',
+      'tags/Compute-Bound/index.html',
+      'tags/Continuous-Batch/index.html',
+      'tags/FLOPS/index.html',
+      'tags/FLOPs/index.html',
+      'tags/FlashAttention/index.html',
+      'tags/Grid/index.html',
+      'tags/HBM/index.html',
+      'tags/IO-优化/index.html',
+      'tags/Kernel/index.html',
+      'tags/Kernel-Launch/index.html',
+      'tags/LLM-Inference/index.html',
+      'tags/LLM-Serving/index.html',
+      'tags/Latency/index.html',
+      'tags/Llama/index.html',
+      'tags/MMA/index.html',
+      'tags/Memory-Bandwidth/index.html',
+      'tags/Memory-Bound/index.html',
+      'tags/Memory-Traffic/index.html',
+      'tags/Mini-Project/index.html',
+      'tags/Nsight/index.html',
+      'tags/Operator-Fusion/index.html',
+      'tags/Overhead/index.html',
+      'tags/PagedAttention/index.html',
+      'tags/Performance-Model/index.html',
+      'tags/Profiler/index.html',
+      'tags/Profiling/index.html',
+      'tags/Qwen/index.html',
+      'tags/RMSNorm/index.html',
+      'tags/Register/index.html',
+      'tags/Roofline/index.html',
+      'tags/SIMT/index.html',
+      'tags/SM/index.html',
+      'tags/SRAM/index.html',
+      'tags/Shared-Memory/index.html',
+      'tags/SiLU/index.html',
+      'tags/Synchronization/index.html',
+      'tags/TPOT/index.html',
+      'tags/TTFT/index.html',
+      'tags/Tensor-Core/index.html',
+      'tags/Thread/index.html',
+      'tags/Throughput/index.html',
+      'tags/Tiling/index.html',
+      'tags/Transformer/index.html',
+      'tags/Warp/index.html',
+      'tags/vLLM/index.html',
+      'tags/体系结构/index.html',
+      'tags/内存层次/index.html',
+      'tags/工具开发/index.html',
+      'tags/工程师/index.html',
+      'tags/带宽/index.html',
+      'tags/并行计算/index.html',
+      'tags/性能分析/index.html',
+      'tags/性能对比/index.html',
+      'tags/性能模型/index.html',
+      'tags/数据类型/index.html',
+      'tags/显存管理/index.html',
+      'tags/硬件结构/index.html',
+      'tags/算力/index.html',
+      'tags/线程索引/index.html',
+      'tags/编程入门/index.html',
+      'tags/计算量/index.html',
+    ],
+  },
 ];
 
 function escapeHtml(str) {
@@ -56,6 +147,13 @@ function toTagObjects(val) {
     .map(item => String(item).trim())
     .filter(Boolean);
   return arr.map(name => ({ name }));
+}
+
+// 主题的 head 模板会调用 categories.first()，普通数组没有这个方法。
+function namedList(items, pathFor) {
+  const list = items.map(item => ({ name: item.name, path: pathFor(item.name) }));
+  list.first = () => list[0];
+  return list;
 }
 
 function parseDate(value, fallback) {
@@ -89,7 +187,7 @@ function groupLabel(name) {
 }
 
 function readingOrder(filename, date) {
-  const chapter = filename.match(/-ch(\d+)/) || filename.match(/^ADP-?(\d+)/);
+  const chapter = filename.match(/-ch(\d+)/) || filename.match(/^ADP-?(\d+)/) || filename.match(/gpu-learning-day-(\d+)/);
   if (chapter) return [0, Number(chapter[1])];
   const appendix = filename.match(/^ADP-\s*([A-G])(?:_|\s|-)/);
   if (appendix) return [1, appendix[1].toUpperCase().charCodeAt(0)];
@@ -134,8 +232,8 @@ function loadSeries(series) {
       slug: abbrlink,
       date,
       order: readingOrder(filename, date),
-      tags: tags.length ? tags : [{ name: series.defaultTag }],
-      categories: toTagObjects(parsed.categories),
+      tags: namedList(tags.length ? tags : [{ name: series.defaultTag }], name => `tags/${slugize(name)}/`),
+      categories: namedList(toTagObjects(parsed.categories), () => series.key),
       body: parsed._content || '',
       legacyPath: `${date.format('YYYY')}/${filename.replace(/\.md$/, '')}/index.html`,
     };
@@ -241,7 +339,7 @@ hexo.extend.generator.register('series', function () {
 
     const indexUrl = joinRoot(root, `${series.key}/`);
     results.push({
-      path: `topics/${series.key}/index.html`,
+      path: series.topicRedirect || `topics/${series.key}/index.html`,
       data: redirectHtml(indexUrl),
     });
     for (const legacyIndex of series.legacyIndexes || []) {

@@ -39,6 +39,7 @@ i18n_dir: :lang
 skip_render:
   - 'editor/**'
   - 'pages/**'
+  - 'html-pages/**'
   - 'googlec5827812e9d24888.html'
 
 # Writing
@@ -106,6 +107,7 @@ ignore:
   - '**/weekly-2026/**'
   - '**/software-design-philosophy/**'
   - '**/agentic-design-patterns/**'
+  - '**/gpu-learning-daily/**'
 
 # Extensions
 ## Plugins: https://hexo.io/plugins/

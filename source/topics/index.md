@@ -8,7 +8,7 @@ noHeader: true
 ---
 
 <div class="hub-grid">
-  <a class="hub-card" href="/topics/gpu-learning/">
+  <a class="hub-card" href="/gpu-learning-daily/">
     <h2>GPU 学习日报</h2>
     <p>30 天从 GPU 硬件到 LLM 推理性能的完整学习路线——CUDA 编程、Roofline 性能模型、Continuous Batching、KV Cache 与推理优化实战。</p>
     <span>已完结 · 23 篇</span>
