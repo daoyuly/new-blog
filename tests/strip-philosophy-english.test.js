@@ -145,7 +145,7 @@ description: "这本书是关于如何设计软件系统以最小化其复杂性
 });
 
 test('系列原文里的中文、代码和图片都会留下来', () => {
-  const posts = listPosts(path.join(__dirname, '../source/_posts'));
+  const posts = listPosts(path.join(__dirname, '../source/software-design-philosophy'));
   assert.ok(posts.length >= 20);
   for (const file of posts) {
     const source = fs.readFileSync(file, 'utf8');

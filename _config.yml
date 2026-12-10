@@ -104,6 +104,8 @@ exclude:
 ignore:
   - '**/weekly/**'
   - '**/weekly-2026/**'
+  - '**/software-design-philosophy/**'
+  - '**/agentic-design-patterns/**'
 
 # Extensions
 ## Plugins: https://hexo.io/plugins/

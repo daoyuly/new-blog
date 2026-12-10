@@ -302,10 +302,17 @@ function transformMarkdown(source, mode = 'hide') {
 }
 
 function listPosts(dir) {
-  return fs.readdirSync(dir)
-    .filter(name => name.startsWith('软件设计的哲学-') && name.endsWith('.md'))
-    .sort()
-    .map(name => path.join(dir, name));
+  if (!fs.existsSync(dir)) return [];
+  const found = [];
+  const visit = current => {
+    for (const name of fs.readdirSync(current).sort()) {
+      const full = path.join(current, name);
+      if (fs.statSync(full).isDirectory()) visit(full);
+      else if (name.startsWith('软件设计的哲学-') && name.endsWith('.md')) found.push(full);
+    }
+  };
+  visit(dir);
+  return found;
 }
 
 function run(options) {
@@ -338,7 +345,7 @@ function parseArgs(argv) {
   const options = {
     mode: 'hide',
     write: false,
-    dir: path.join(process.cwd(), 'source/_posts')
+    dir: path.join(process.cwd(), 'source/software-design-philosophy')
   };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -352,7 +359,7 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log(`用法: node tools/strip-philosophy-english.js [--mode hide|remove] [--write] [--dir source/_posts]
+  console.log(`用法: node tools/strip-philosophy-english.js [--mode hide|remove] [--write] [--dir source/software-design-philosophy]
 
 hide    用 HTML 注释藏起英文，页面上看不见，源文件里还在
 remove  删除英文段落、英文摘要，以及藏英文用的注释
