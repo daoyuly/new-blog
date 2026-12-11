@@ -1153,6 +1153,22 @@ html.opencode-style .hub-sections {
   margin: 0;
 }
 
+html.opencode-style .research-index.hub-sections {
+  grid-template-columns: 1fr;
+  gap: 32px 0;
+}
+
+html.opencode-style .research-index .topic-list-item {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+html.opencode-style .research-index .topic-list-item__meta {
+  margin-top: 0;
+}
+
 html.opencode-style .article-entry .hub-grid--doors {
   grid-template-columns: repeat(3, 1fr);
   gap: 0 24px;

@@ -51,7 +51,7 @@ hexo.extend.generator.register('research', function (locals) {
   const buckets = partition(locals.posts.toArray());
   const serialLinks = SERIAL_TOPICS.map(item => `<a href="${item.path}">${item.title}</a>`).join(' · ');
 
-  const research = `<div class="hub-sections">
+  const research = `<div class="hub-sections research-index">
 ${section('论文与综述', '/papers/', '全部', buckets.paper, root)}
 ${section('项目拆解', '/research/teardowns/', '全部', buckets.teardown, root)}
 ${section('Skill', '/research/skills/', '全部', buckets.skill, root)}
