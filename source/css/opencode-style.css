@@ -1,0 +1,1579 @@
+/**
+ * opencode-style
+ * OpenCode marketing system applied to this blog.
+ * Tokens follow DESIGN.md. Berkeley Mono is commercial; the stack below
+ * is the documented substitute order.
+ */
+
+html.opencode-style {
+  --oc-primary: #201d1d;
+  --oc-on-primary: #fdfcfc;
+  --oc-ink: #201d1d;
+  --oc-ink-deep: #0f0000;
+  --oc-charcoal: #302c2c;
+  --oc-body: #424245;
+  --oc-mute: #646262;
+  --oc-stone: #6e6e73;
+  --oc-ash: #9a9898;
+  --oc-canvas: #fdfcfc;
+  --oc-surface-soft: #f8f7f7;
+  --oc-surface-card: #f1eeee;
+  --oc-surface-dark: #201d1d;
+  --oc-surface-dark-elevated: #302c2c;
+  --oc-hairline: rgba(15, 0, 0, 0.12);
+  --oc-hairline-strong: #646262;
+  --oc-on-dark: #fdfcfc;
+  --oc-on-dark-mute: #9a9898;
+  --oc-accent: #007aff;
+  --oc-accent-hover: #0056b3;
+  --oc-danger: #d70015;
+  --oc-warning: #995f06;
+  --oc-success: #248a3d;
+  --oc-font: "Berkeley Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --oc-col: min(960px, calc(100% - 32px));
+  --oc-section: 96px;
+
+  color-scheme: light;
+  background: var(--oc-canvas);
+  font-synthesis-style: none;
+}
+
+html.opencode-style,
+html.opencode-style body,
+html.opencode-style button,
+html.opencode-style input,
+html.opencode-style select,
+html.opencode-style textarea {
+  font-family: var(--oc-font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--oc-body);
+}
+
+html.opencode-style body {
+  background: var(--oc-canvas);
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.opencode-style em,
+html.opencode-style i,
+html.opencode-style cite,
+html.opencode-style dfn {
+  font-style: normal;
+  font-weight: 500;
+}
+
+html.opencode-style strong,
+html.opencode-style b {
+  font-weight: 700;
+  color: var(--oc-ink);
+}
+
+html.opencode-style ::selection {
+  background: var(--oc-ink);
+  color: var(--oc-on-primary);
+}
+
+html.opencode-style :focus-visible {
+  outline: 1px solid var(--oc-ink);
+  outline-offset: 2px;
+}
+
+/* ─── 画布：去掉侧栏、灰底和卡片浮起 ─── */
+html.opencode-style .left-col,
+html.opencode-style .tools-col,
+html.opencode-style .anm-canvas,
+html.opencode-style .btnctn.js-mobile-btnctn,
+html.opencode-style #mobile-nav .intrude-less,
+html.opencode-style #mobile-nav .overlay {
+  display: none !important;
+}
+
+html.opencode-style #container,
+html.opencode-style .mid-col,
+html.opencode-style .mid-col.show,
+html.opencode-style .mid-col.hide {
+  background: var(--oc-canvas);
+  opacity: 1;
+  left: 0;
+  animation: none;
+}
+
+html.opencode-style .article,
+html.opencode-style .article.show,
+html.opencode-style .article-index {
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+}
+
+html.opencode-style .body-wrap {
+  width: var(--oc-col);
+  max-width: var(--oc-col);
+  margin: 32px auto var(--oc-section);
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html.opencode-style .menu-l,
+html.opencode-style .content-ll,
+html.opencode-style #js-content {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+/* ─── 顶栏 primary-nav ─── */
+html.opencode-style .site-top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: auto;
+  background: var(--oc-canvas);
+  border-bottom: 1px solid var(--oc-hairline);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html.opencode-style .site-top-nav__inner {
+  width: var(--oc-col);
+  max-width: var(--oc-col);
+  min-height: 56px;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  box-sizing: border-box;
+}
+
+html.opencode-style .site-top-nav__brand {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+html.opencode-style .site-top-nav__brand a,
+html.opencode-style .site-top-nav__links a,
+html.opencode-style .site-top-nav__dropdown-label {
+  color: var(--oc-ink);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 2;
+  text-decoration: none;
+}
+
+html.opencode-style .site-top-nav__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+}
+
+html.opencode-style .site-top-nav__links a.is-active,
+html.opencode-style .site-top-nav__brand a.is-active {
+  color: var(--oc-ink);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--oc-ash);
+}
+
+html.opencode-style .site-top-nav__links a:hover,
+html.opencode-style .site-top-nav__brand a:hover {
+  color: var(--oc-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.opencode-style .site-top-nav__dropdown {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+  margin-bottom: -8px;
+}
+
+html.opencode-style .site-top-nav__dropdown-label {
+  color: var(--oc-mute);
+  cursor: default;
+  user-select: none;
+}
+
+html.opencode-style .site-top-nav__dropdown:hover .site-top-nav__dropdown-label,
+html.opencode-style .site-top-nav__dropdown:focus-within .site-top-nav__dropdown-label {
+  color: var(--oc-ink);
+}
+
+html.opencode-style .site-top-nav__dropdown-panel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 16rem;
+  max-width: 22rem;
+  padding: 4px 0;
+  background: var(--oc-canvas);
+  border: 1px solid var(--oc-hairline);
+  border-radius: 0;
+  box-shadow: none;
+  z-index: 1001;
+}
+
+html.opencode-style .site-top-nav__dropdown:hover .site-top-nav__dropdown-panel,
+html.opencode-style .site-top-nav__dropdown:focus-within .site-top-nav__dropdown-panel {
+  display: block;
+}
+
+html.opencode-style .site-top-nav__dropdown-panel a {
+  display: block;
+  padding: 8px 16px;
+  color: var(--oc-mute);
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+html.opencode-style .site-top-nav__dropdown-panel a:hover {
+  color: var(--oc-ink);
+  background: var(--oc-surface-soft);
+  text-decoration: none;
+}
+
+/* ─── 页脚 ─── */
+html.opencode-style #footer {
+  width: 100%;
+  margin: 0;
+  padding: 32px 0;
+  border-top: 1px solid var(--oc-hairline);
+  background: var(--oc-canvas);
+  text-align: left;
+  text-shadow: none;
+  opacity: 1;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--oc-mute);
+}
+
+html.opencode-style #footer .outer {
+  width: var(--oc-col);
+  max-width: var(--oc-col);
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html.opencode-style #footer .footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--oc-hairline);
+  font-size: 14px;
+  line-height: 2;
+}
+
+html.opencode-style #footer .footer-nav a {
+  color: var(--oc-body);
+  text-decoration: none;
+  padding: 0 16px;
+  border-right: 1px solid var(--oc-hairline);
+}
+
+html.opencode-style #footer .footer-nav a:first-child {
+  padding-left: 0;
+}
+
+html.opencode-style #footer .footer-nav a:hover {
+  color: var(--oc-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.opencode-style #footer .footer-nav-sep {
+  display: none;
+}
+
+html.opencode-style #footer-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+html.opencode-style #footer .footer-left,
+html.opencode-style #footer .footer-right {
+  float: none;
+  color: var(--oc-mute);
+  font-size: 14px;
+  line-height: 2;
+}
+
+html.opencode-style #footer a {
+  color: var(--oc-mute);
+  text-decoration: none;
+}
+
+html.opencode-style #footer a:hover {
+  color: var(--oc-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ─── 首页列表 list-row ─── */
+html.opencode-style .home-search-list-wrap {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 32px;
+  text-align: left;
+}
+
+html.opencode-style .home-search-list-wrap .home-search-ul.search-ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html.opencode-style .home-search-list-wrap .search-li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--oc-hairline);
+  background: transparent;
+}
+
+html.opencode-style .home-search-list-wrap .search-title {
+  display: block;
+  overflow: visible;
+  white-space: normal;
+  text-overflow: unset;
+  color: var(--oc-ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+html.opencode-style .home-search-list-wrap .search-title:hover {
+  color: var(--oc-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.opencode-style .sticky-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 8px;
+  background: var(--oc-surface-dark);
+  color: var(--oc-on-dark);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 2;
+  border-radius: 4px;
+  vertical-align: baseline;
+}
+
+html.opencode-style .home-search-list-wrap .search-time,
+html.opencode-style .home-search-list-wrap .search-tag {
+  display: inline-block;
+  margin: 0 16px 0 0;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--oc-mute);
+  vertical-align: middle;
+}
+
+html.opencode-style .home-search-list-wrap .search-tag a {
+  color: var(--oc-mute);
+  text-decoration: none;
+}
+
+html.opencode-style .home-search-list-wrap .search-tag a::before {
+  content: "[";
+}
+
+html.opencode-style .home-search-list-wrap .search-tag a::after {
+  content: "]";
+}
+
+html.opencode-style .home-search-list-wrap .search-tag a:hover {
+  color: var(--oc-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ─── 分页 button-primary / button-secondary ─── */
+html.opencode-style #page-nav {
+  margin-top: 32px;
+  text-align: left;
+}
+
+html.opencode-style #page-nav .page-number,
+html.opencode-style #page-nav .extend {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 36px;
+  height: 36px;
+  margin: 0 8px 8px 0;
+  padding: 0 12px;
+  border: 1px solid var(--oc-hairline-strong);
+  border-radius: 4px;
+  background: var(--oc-canvas);
+  color: var(--oc-ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 34px;
+  text-align: center;
+  text-decoration: none;
+  opacity: 1;
+  width: auto;
+}
+
+html.opencode-style #page-nav .page-number.current {
+  background: var(--oc-primary);
+  border-color: var(--oc-primary);
+  color: var(--oc-on-primary);
+  cursor: default;
+}
+
+html.opencode-style #page-nav .page-number:hover,
+html.opencode-style #page-nav .extend:hover {
+  background: var(--oc-surface-soft);
+  color: var(--oc-ink);
+  text-decoration: none;
+}
+
+html.opencode-style #page-nav .page-number.current:hover {
+  background: var(--oc-ink-deep);
+  border-color: var(--oc-ink-deep);
+  color: var(--oc-on-primary);
+}
+
+/* ─── 文章 ─── */
+html.opencode-style .article-inner {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+html.opencode-style .article-header {
+  border: none;
+  padding: 0;
+  margin: 0 0 32px;
+}
+
+html.opencode-style .article-inner h1.article-title,
+html.opencode-style h1.article-title,
+html.opencode-style .article-title {
+  display: block;
+  margin: 0 0 4px;
+  padding: 0;
+  border: none;
+  color: var(--oc-ink);
+  font-family: var(--oc-font);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+html.opencode-style .article-title:hover {
+  color: var(--oc-ink);
+}
+
+html.opencode-style .archive-article-date,
+html.opencode-style .article-header .archive-article-date {
+  float: none;
+  display: block;
+  margin: 0;
+  border: none;
+  color: var(--oc-mute);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 2;
+  text-align: left;
+}
+
+html.opencode-style .icon-calendar,
+html.opencode-style .article-header .icon {
+  display: none;
+}
+
+html.opencode-style .article-entry {
+  color: var(--oc-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+html.opencode-style .article-entry p {
+  margin: 16px 0;
+}
+
+html.opencode-style .article-entry h1,
+html.opencode-style .article-entry h2,
+html.opencode-style .article-entry h3,
+html.opencode-style .article-entry h4,
+html.opencode-style .article-entry h5,
+html.opencode-style .article-entry h6 {
+  color: var(--oc-ink);
+  font-family: var(--oc-font);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+html.opencode-style .article-entry h2 {
+  margin: 48px 0 16px;
+  padding: 0 0 8px;
+  border: none;
+  border-bottom: 1px solid var(--oc-hairline);
+}
+
+html.opencode-style .article-entry h3,
+html.opencode-style .article-entry h4,
+html.opencode-style .article-entry h5,
+html.opencode-style .article-entry h6 {
+  margin: 24px 0 8px;
+  padding: 0;
+  border: none;
+  font-weight: 500;
+  color: var(--oc-ink);
+}
+
+html.opencode-style .article-entry a {
+  color: var(--oc-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.opencode-style .article-entry a:hover {
+  color: var(--oc-ink-deep);
+}
+
+html.opencode-style .article-entry blockquote {
+  margin: 16px 0;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 4px;
+  background: var(--oc-surface-soft);
+  color: var(--oc-body);
+  font-style: normal;
+}
+
+html.opencode-style .article-entry blockquote p {
+  margin: 8px 0;
+}
+
+html.opencode-style .article-entry blockquote p:first-child {
+  margin-top: 0;
+}
+
+html.opencode-style .article-entry blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+html.opencode-style .article-entry hr {
+  height: 0;
+  margin: 32px 0;
+  border: none;
+  border-top: 1px solid var(--oc-hairline);
+}
+
+html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list),
+html.opencode-style .article-entry ol:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list) {
+  margin: 16px 0;
+  padding-left: 0;
+  list-style: none !important;
+}
+
+html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list) > li,
+html.opencode-style .article-entry ol:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list) > li {
+  position: relative;
+  margin: 8px 0;
+  padding-left: 3em;
+  line-height: 1.5;
+  list-style: none !important;
+}
+
+html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list) > li::marker,
+html.opencode-style .article-entry ol:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list) > li::marker {
+  content: none;
+}
+
+html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list) > li::before,
+html.opencode-style .article-entry ol:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list) > li::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  float: none;
+  display: inline;
+  color: var(--oc-ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list) > li::before {
+  content: "[+]";
+}
+
+html.opencode-style .article-entry ul ul > li::before {
+  content: "[-]" !important;
+}
+
+html.opencode-style .article-entry ol:not(.biz-steps) {
+  counter-reset: oc-item;
+}
+
+html.opencode-style .article-entry ol:not(.biz-steps) > li {
+  counter-increment: oc-item;
+}
+
+html.opencode-style .article-entry ol:not(.biz-steps) > li::before {
+  content: "[" counter(oc-item) "]";
+}
+
+/* ─── 代码 install-snippet；语义色只出现在代码里 ─── */
+html.opencode-style .article-entry code,
+html.opencode-style .article-entry pre,
+html.opencode-style .article-entry .highlight,
+html.opencode-style .article-entry .gist .gist-file {
+  font-family: var(--oc-font);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+html.opencode-style .article-entry :not(pre) > code {
+  padding: 0 4px;
+  border: none;
+  border-radius: 4px;
+  background: var(--oc-surface-card);
+  color: var(--oc-ink);
+}
+
+html.opencode-style .article-entry pre,
+html.opencode-style .article-entry .highlight {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 4px;
+  background: var(--oc-surface-card);
+  color: var(--oc-ink);
+  overflow-x: auto;
+}
+
+html.opencode-style .article-entry .highlight pre,
+html.opencode-style .article-entry pre code {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--oc-ink);
+}
+
+html.opencode-style .article-entry .highlight table {
+  margin: 0;
+  width: auto;
+  display: table;
+  background: transparent;
+}
+
+html.opencode-style .article-entry .highlight td {
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+html.opencode-style .article-entry .highlight .gutter {
+  padding-right: 16px;
+}
+
+html.opencode-style .article-entry .highlight .gutter pre,
+html.opencode-style .article-entry .highlight .gutter pre .line {
+  color: var(--oc-ash);
+  background: transparent;
+}
+
+html.opencode-style .article-entry .highlight .line,
+html.opencode-style .article-entry pre .line {
+  color: var(--oc-ink);
+  min-height: 0;
+  background: transparent;
+}
+
+html.opencode-style .article-entry pre .comment,
+html.opencode-style .article-entry .highlight .comment {
+  color: var(--oc-stone);
+  font-style: normal;
+}
+
+html.opencode-style .article-entry pre .keyword,
+html.opencode-style .article-entry .highlight .keyword,
+html.opencode-style .article-entry pre .function .keyword,
+html.opencode-style .article-entry .highlight .function .keyword {
+  color: var(--oc-danger);
+}
+
+html.opencode-style .article-entry pre .string,
+html.opencode-style .article-entry .highlight .string,
+html.opencode-style .article-entry pre .value,
+html.opencode-style .article-entry .highlight .value {
+  color: var(--oc-accent-hover);
+}
+
+html.opencode-style .article-entry pre .number,
+html.opencode-style .article-entry .highlight .number {
+  color: var(--oc-warning);
+}
+
+html.opencode-style .article-entry pre .title,
+html.opencode-style .article-entry .highlight .title,
+html.opencode-style .article-entry pre .function .title,
+html.opencode-style .article-entry .highlight .function .title,
+html.opencode-style .article-entry pre .built_in,
+html.opencode-style .article-entry .highlight .built_in,
+html.opencode-style .article-entry pre .class,
+html.opencode-style .article-entry .highlight .class,
+html.opencode-style .article-entry pre .attribute,
+html.opencode-style .article-entry .highlight .attribute {
+  color: var(--oc-accent);
+}
+
+html.opencode-style .article-entry pre .function,
+html.opencode-style .article-entry .highlight .function,
+html.opencode-style .article-entry pre .params,
+html.opencode-style .article-entry .highlight .params,
+html.opencode-style .article-entry pre .tag,
+html.opencode-style .article-entry .highlight .tag {
+  color: var(--oc-ink);
+}
+
+/* ─── 表格 chart-tile 式细线 ─── */
+html.opencode-style .article-entry table {
+  display: table;
+  width: 100%;
+  margin: 16px 0;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 2;
+  background: var(--oc-canvas);
+}
+
+html.opencode-style .article-entry th,
+html.opencode-style .article-entry td {
+  padding: 8px 12px;
+  border: 1px solid var(--oc-hairline);
+  text-align: left;
+  color: var(--oc-body);
+  white-space: normal;
+}
+
+html.opencode-style .article-entry thead,
+html.opencode-style .article-entry th {
+  background: var(--oc-surface-soft);
+  color: var(--oc-ink);
+  font-weight: 500;
+}
+
+html.opencode-style .article-entry tbody tr:nth-child(even),
+html.opencode-style .article-entry tbody tr:hover {
+  background: transparent;
+}
+
+html.opencode-style .article-entry img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 16px 0;
+  border-radius: 0;
+}
+
+html.opencode-style .article-entry figure {
+  margin: 16px 0;
+}
+
+html.opencode-style .article-entry figcaption {
+  margin-top: 8px;
+  color: var(--oc-mute);
+  font-size: 14px;
+  line-height: 2;
+  text-align: left;
+}
+
+html.opencode-style .article-entry .katex,
+html.opencode-style .article-entry .katex-display {
+  font-family: KaTeX_Main, "Times New Roman", serif;
+}
+
+/* ─── 标签：括号文字，不用色块丝带 ─── */
+html.opencode-style .tagcloud a,
+html.opencode-style .tagcloud a.color1,
+html.opencode-style .tagcloud a.color2,
+html.opencode-style .tagcloud a.color3,
+html.opencode-style .tagcloud a.color4,
+html.opencode-style .tagcloud a.color5,
+html.opencode-style .article-tag-list-link,
+html.opencode-style .article-category-link {
+  float: none;
+  height: auto;
+  margin: 0 12px 0 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent !important;
+  color: var(--oc-mute) !important;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 2;
+  text-decoration: none;
+  opacity: 1;
+}
+
+html.opencode-style .tagcloud a::before,
+html.opencode-style .tagcloud a::after,
+html.opencode-style .article-tag-list-link::before,
+html.opencode-style .article-category-link::before {
+  content: "[" !important;
+  display: inline !important;
+  border: 0 !important;
+  background: none !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+html.opencode-style .tagcloud a::after,
+html.opencode-style .article-tag-list-link::after,
+html.opencode-style .article-category-link::after {
+  content: "]" !important;
+}
+
+html.opencode-style .article-info {
+  margin: 32px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--oc-hairline);
+}
+
+html.opencode-style .article-info-index.article-info {
+  margin: 32px 0 0;
+}
+
+/* ─── 上一篇 / 下一篇 / 相关文章 ─── */
+html.opencode-style #article-nav {
+  display: grid;
+  gap: 8px;
+  margin: 48px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--oc-hairline);
+}
+
+html.opencode-style #article-nav .article-nav-link-wrap {
+  display: block;
+  color: var(--oc-ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+html.opencode-style #article-nav .icon-circle-left,
+html.opencode-style #article-nav .icon-circle-right {
+  display: none;
+}
+
+html.opencode-style #article-nav-newer .article-nav-title::before {
+  content: "[<] ";
+  color: var(--oc-mute);
+  font-weight: 400;
+}
+
+html.opencode-style #article-nav-older .article-nav-title::before {
+  content: "[>] ";
+  color: var(--oc-mute);
+  font-weight: 400;
+}
+
+html.opencode-style #article-nav .article-nav-title {
+  color: var(--oc-ink);
+  font-size: 16px;
+}
+
+html.opencode-style #article-nav .article-nav-link-wrap:hover .article-nav-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.opencode-style .related-posts {
+  margin: 48px 0 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  border-top: 1px solid var(--oc-hairline);
+}
+
+html.opencode-style .related-posts-title {
+  margin: 16px 0 8px;
+  color: var(--oc-ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+html.opencode-style .related-posts-title .icon-related {
+  display: none;
+}
+
+html.opencode-style .related-posts-title::before {
+  content: "[+] ";
+  font-weight: 500;
+}
+
+html.opencode-style .related-posts-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html.opencode-style .related-post-item {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--oc-hairline);
+}
+
+html.opencode-style .related-post-link {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--oc-ink);
+  text-decoration: none;
+}
+
+html.opencode-style .related-post-title {
+  font-weight: 500;
+  white-space: normal;
+}
+
+html.opencode-style .related-post-link:hover .related-post-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.opencode-style .related-post-tag {
+  color: var(--oc-mute);
+  font-size: 14px;
+  line-height: 2;
+}
+
+html.opencode-style .giscus-wrap {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--oc-hairline);
+  text-align: left;
+}
+
+/* ─── 归档 ─── */
+html.opencode-style .archives-wrap {
+  position: static;
+  width: 100%;
+  margin: 0 0 32px;
+  padding: 0;
+  background: transparent;
+  border-bottom: 1px solid var(--oc-hairline);
+}
+
+html.opencode-style .archive-year-wrap,
+html.opencode-style .archives-wrap .archive-year-wrap {
+  position: static;
+  width: auto;
+  padding: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+html.opencode-style .archive-year-wrap a {
+  padding: 0;
+  color: var(--oc-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+html.opencode-style .archives .archive-article {
+  margin: 0;
+  padding: 12px 0;
+  border-top: none;
+  border-bottom: 1px solid var(--oc-hairline);
+}
+
+html.opencode-style .archives .archive-article-title {
+  color: var(--oc-ink);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+html.opencode-style .archives .archive-article-title:hover {
+  color: var(--oc-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ─── 目录与回到顶部 ─── */
+html.opencode-style .mod-side-operation__jump-to-top .icon-back,
+html.opencode-style .toc-container.tooltip-left {
+  background: var(--oc-primary);
+  color: var(--oc-on-primary);
+  border-radius: 4px;
+}
+
+html.opencode-style .mod-side-operation__jump-to-top .icon-back {
+  font-size: 0;
+  line-height: 40px;
+}
+
+html.opencode-style .mod-side-operation__jump-to-top .icon-back::before {
+  content: "[^]";
+  font-family: var(--oc-font);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--oc-on-primary);
+  background: none;
+  transform: none;
+}
+
+html.opencode-style .jump-container:hover .icon-back,
+html.opencode-style .toc-container.tooltip-left:hover {
+  background: var(--oc-ink-deep);
+}
+
+html.opencode-style .toc-container.tooltip-left .tooltip-east .tooltip-content {
+  background: var(--oc-canvas);
+  color: var(--oc-ink);
+  border: 1px solid var(--oc-hairline);
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+html.opencode-style .toc-container.tooltip-left .tooltip-content a {
+  color: var(--oc-ink);
+  text-decoration: none;
+}
+
+html.opencode-style .toc-container.tooltip-left .tooltip-content a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.opencode-style .toc-container.tooltip-left .tooltip-content::before,
+html.opencode-style .toc-container.tooltip-left .tooltip-content::after {
+  display: none;
+}
+
+html.opencode-style .icon-plane {
+  display: none !important;
+}
+
+/* ─── 表单 text-input ─── */
+html.opencode-style input[type="text"],
+html.opencode-style input[type="email"],
+html.opencode-style input[type="search"],
+html.opencode-style input[type="url"],
+html.opencode-style textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--oc-hairline);
+  border-radius: 4px;
+  background: var(--oc-surface-soft);
+  color: var(--oc-ink);
+  font: inherit;
+}
+
+html.opencode-style textarea {
+  min-height: 120px;
+  padding: 12px;
+}
+
+html.opencode-style input[type="text"]:focus,
+html.opencode-style input[type="email"]:focus,
+html.opencode-style input[type="search"]:focus,
+html.opencode-style input[type="url"]:focus,
+html.opencode-style textarea:focus {
+  background: var(--oc-canvas);
+  border-color: var(--oc-ink);
+  outline: none;
+}
+
+html.opencode-style button,
+html.opencode-style input[type="submit"],
+html.opencode-style .article-entry .btn {
+  height: 36px;
+  padding: 4px 20px;
+  border: none;
+  border-radius: 4px;
+  background: var(--oc-primary);
+  color: var(--oc-on-primary);
+  font-family: var(--oc-font);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 2;
+  cursor: pointer;
+}
+
+html.opencode-style button:hover,
+html.opencode-style input[type="submit"]:hover {
+  background: var(--oc-ink-deep);
+}
+
+/* ─── 枢纽 / 专题 / 工作坊：同一套细线行 ─── */
+html.opencode-style .article-entry .hub-grid,
+html.opencode-style .hub-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+  margin: 0;
+}
+
+html.opencode-style .article-entry .hub-grid--doors {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 24px;
+}
+
+html.opencode-style .article-entry .hub-card {
+  display: block;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--oc-hairline);
+  color: inherit;
+  text-decoration: none;
+}
+
+html.opencode-style .article-entry .hub-card h2,
+html.opencode-style .article-entry .hub-section__head h2,
+html.opencode-style .article-entry .ws-head h2,
+html.opencode-style .article-entry .ws-item h3,
+html.opencode-style .topic-list-item__title,
+html.opencode-style .case-item__title {
+  margin: 0 0 4px;
+  padding: 0;
+  border: none;
+  color: var(--oc-ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+html.opencode-style .article-entry .hub-card p,
+html.opencode-style .topic-list-item__desc,
+html.opencode-style .ws-item p,
+html.opencode-style .case-item__desc,
+html.opencode-style .hub-note,
+html.opencode-style .ws-intro,
+html.opencode-style .ws-note,
+html.opencode-style .ws-close {
+  margin: 0;
+  color: var(--oc-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+html.opencode-style .article-entry .hub-card span,
+html.opencode-style .topic-list-item__meta,
+html.opencode-style .case-item__meta {
+  display: block;
+  margin-top: 4px;
+  color: var(--oc-mute);
+  font-size: 14px;
+  line-height: 2;
+}
+
+html.opencode-style .article-entry a.hub-card,
+html.opencode-style .article-entry a.ws-item,
+html.opencode-style .article-entry a.topic-list-item,
+html.opencode-style .article-entry a.series-card,
+html.opencode-style .article-entry a.search-title {
+  text-decoration: none;
+}
+
+html.opencode-style .article-entry .hub-card:hover,
+html.opencode-style .topic-list-item:hover,
+html.opencode-style a.ws-item:hover {
+  text-decoration: none;
+  background: transparent;
+}
+
+html.opencode-style .article-entry .hub-card:hover h2,
+html.opencode-style .topic-list-item:hover .topic-list-item__title,
+html.opencode-style a.ws-item:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--oc-ink);
+}
+
+html.opencode-style .topic-list,
+html.opencode-style .case-list {
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+html.opencode-style .topic-list-item,
+html.opencode-style .ws-item,
+html.opencode-style .case-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--oc-hairline);
+  color: inherit;
+  text-decoration: none;
+}
+
+html.opencode-style .case-item {
+  display: block;
+}
+
+html.opencode-style #daoyuzhai .topic-list-item {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+html.opencode-style #daoyuzhai .topic-list-item__main {
+  display: contents;
+}
+
+html.opencode-style #daoyuzhai .article-entry h3.topic-list-item__title {
+  order: 1;
+  margin: 0;
+}
+
+html.opencode-style #daoyuzhai .topic-list-item__meta {
+  order: 2;
+}
+
+html.opencode-style #daoyuzhai .topic-list-item__desc {
+  order: 3;
+}
+
+html.opencode-style .ws {
+  max-width: 40rem;
+  text-align: left;
+}
+
+html.opencode-style .ws-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 16px 0 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--oc-hairline);
+  border-bottom: 1px solid var(--oc-hairline);
+}
+
+html.opencode-style .ws-nav a {
+  color: var(--oc-mute);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+html.opencode-style .ws-nav a:hover,
+html.opencode-style .ws-nav a.is-current {
+  color: var(--oc-ink);
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 var(--oc-ash);
+}
+
+html.opencode-style .ws-tag,
+html.opencode-style .case-item__tag {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--oc-surface-dark);
+  color: var(--oc-on-dark);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 2;
+}
+
+html.opencode-style .ws-block {
+  margin-top: 48px;
+}
+
+html.opencode-style .ws-head,
+html.opencode-style .hub-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--oc-hairline);
+}
+
+html.opencode-style .ws-head a,
+html.opencode-style .hub-section__head a,
+html.opencode-style .hub-note a,
+html.opencode-style .ws-close a {
+  color: var(--oc-ink);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ─── 商业页：去掉渐变和投影 ─── */
+html.opencode-style .biz-page {
+  max-width: 960px;
+  margin: 0;
+  text-align: left;
+  color: var(--oc-body);
+}
+
+html.opencode-style .biz-page .biz-lead,
+html.opencode-style .biz-page .biz-disclaimer,
+html.opencode-style .family-archive-page .biz-manifesto,
+html.opencode-style .biz-section--compliance,
+html.opencode-style .biz-section--contact,
+html.opencode-style .biz-section--cases-cta,
+html.opencode-style .family-archive-page .biz-section--family-cta,
+html.opencode-style .biz-section--series-cta,
+html.opencode-style .case-note {
+  margin: 0 0 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--oc-hairline);
+  border-radius: 4px;
+  background: var(--oc-surface-soft);
+  box-shadow: none;
+  color: var(--oc-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+html.opencode-style .biz-section h2,
+html.opencode-style .biz-page .biz-section h2 {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--oc-hairline);
+  color: var(--oc-ink);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+html.opencode-style .biz-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html.opencode-style .biz-list li,
+html.opencode-style .biz-steps li {
+  margin: 0;
+  padding: 8px 0 8px 3em;
+  border-bottom: 1px solid var(--oc-hairline);
+  color: var(--oc-body);
+  line-height: 1.5;
+}
+
+html.opencode-style .biz-k {
+  color: var(--oc-ink);
+  font-family: var(--oc-font);
+  font-weight: 700;
+}
+
+html.opencode-style .biz-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: biz-step;
+}
+
+html.opencode-style .biz-steps li::before {
+  content: "[" counter(biz-step) "]";
+  top: 8px;
+  width: auto;
+  height: auto;
+  line-height: 1.5;
+  background: transparent;
+  color: var(--oc-ink);
+  font-family: var(--oc-font);
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 0;
+}
+
+html.opencode-style .biz-cards,
+html.opencode-style .biz-cards--series,
+html.opencode-style .family-archive-page .biz-cards--family {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+html.opencode-style .biz-card,
+html.opencode-style .series-card {
+  padding: 16px;
+  border: 1px solid var(--oc-hairline);
+  border-left-width: 1px;
+  border-radius: 0;
+  background: var(--oc-canvas);
+  box-shadow: none;
+  color: inherit;
+  text-decoration: none;
+}
+
+html.opencode-style .biz-card:hover,
+html.opencode-style .series-card:hover {
+  border-color: var(--oc-hairline-strong);
+  background: var(--oc-canvas);
+  box-shadow: none;
+}
+
+html.opencode-style .biz-card__title,
+html.opencode-style .series-card:hover .biz-card__title {
+  color: var(--oc-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+html.opencode-style .biz-card__desc {
+  color: var(--oc-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+html.opencode-style .series-card__meta,
+html.opencode-style .biz-note,
+html.opencode-style .biz-meta,
+html.opencode-style .biz-wechat-hint {
+  color: var(--oc-mute);
+  font-size: 14px;
+  font-style: normal;
+  line-height: 2;
+}
+
+html.opencode-style .biz-wechat {
+  padding: 8px;
+  border: 1px solid var(--oc-hairline);
+  border-radius: 4px;
+  background: var(--oc-canvas);
+  box-shadow: none;
+}
+
+html.opencode-style .biz-wechat img {
+  width: 220px;
+  border-radius: 0;
+}
+
+@media (min-width: 640px) {
+  html.opencode-style .biz-cards,
+  html.opencode-style .family-archive-page .biz-cards--family,
+  html.opencode-style .biz-cards--series {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  html.opencode-style .biz-cards--series {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ─── 滚动条保持细、无圆角装饰 ─── */
+html.opencode-style ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html.opencode-style ::-webkit-scrollbar-thumb {
+  background: var(--oc-hairline-strong);
+  border-radius: 0;
+}
+
+/* ─── 断点：96 → 64 → 48，标题 38 → 28 ─── */
+@media (max-width: 850px) {
+  html.opencode-style {
+    --oc-section: 64px;
+  }
+
+  html.opencode-style .article-entry .hub-grid,
+  html.opencode-style .article-entry .hub-grid--doors,
+  html.opencode-style .hub-sections,
+  html.opencode-style .biz-cards--series {
+    grid-template-columns: 1fr;
+  }
+
+  html.opencode-style #footer-info {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  html.opencode-style .site-top-nav__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    padding: 8px 0;
+  }
+
+  html.opencode-style .site-top-nav__brand {
+    white-space: nowrap;
+  }
+
+  html.opencode-style .site-top-nav__links {
+    width: 100%;
+    gap: 0 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  html.opencode-style {
+    --oc-section: 48px;
+    --oc-col: min(960px, calc(100% - 32px));
+  }
+
+  html.opencode-style .article-inner h1.article-title,
+  html.opencode-style h1.article-title,
+  html.opencode-style .article-title {
+    font-size: 28px;
+  }
+
+  html.opencode-style .site-top-nav__inner {
+    min-height: 56px;
+    padding: 8px 0;
+  }
+
+  html.opencode-style .related-post-link,
+  html.opencode-style .topic-list-item,
+  html.opencode-style .ws-item {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  html.opencode-style #footer .footer-nav a {
+    display: block;
+    padding: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--oc-hairline);
+  }
+}

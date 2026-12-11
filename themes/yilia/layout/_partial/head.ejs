@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html class="opencode-style">
 <head>
   <meta charset="utf-8">
   <%
@@ -62,7 +62,7 @@
     <link rel="icon" href="<%- theme.favicon %>">
   <% } %>
   <%- partial('css') %>
-  <link rel="stylesheet" type="text/css" href="<%= config.root %>css/arthurchiao.css">
+  <link rel="stylesheet" type="text/css" href="<%= config.root %>css/opencode-style.css">
   <% if (is_post() && page.content && page.content.indexOf('$$') !== -1) { %>
   <%- partial('katex') %>
   <% } %>
