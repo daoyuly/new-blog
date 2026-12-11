@@ -38,6 +38,11 @@ noHeader: true
     <p>代码即设计决策的累加。探讨软件架构、设计哲学与工程实践中的深层思考——从 AI 编程的理论边界到系统设计的本质规律。</p>
     <span>21 篇</span>
   </a>
+  <a class="hub-card" href="/TKDE/">
+    <h2>技术蒸馏</h2>
+    <p>会议演讲与工程实践的技术蒸馏。把 AICon、QCon 等分享收成可检索的笔记，从 Agent、推理、数据到行业落地。</p>
+    <span>200 篇</span>
+  </a>
   <a class="hub-card" href="/topics/beauty-of-learning/">
     <h2>学习之美</h2>
     <p>学习的本质是认知的重塑。从有效提问、学习公式、认知模型出发，探索如何在学习中找到美与秩序。</p>

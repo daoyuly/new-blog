@@ -1,7 +1,7 @@
 'use strict';
 
-// 系列发布器: 读取 source/software-design-philosophy、source/agentic-design-patterns
-// 与 source/gpu-learning-daily 下按主题分目录的 *.md（不移动文件），
+// 系列发布器: 读取 source/software-design-philosophy、source/agentic-design-patterns、
+// source/gpu-learning-daily 与 source/TKDE 下的 *.md（不移动文件），
 // 渲染为独立文章页和按主题分组的目录页。
 // URL: /:series/:abbrlink.html ，目录页 /:series/
 // 不进入首页文章流。旧文章地址和旧专题页重定向到新地址。
@@ -126,6 +126,16 @@ const SERIES = [
       'tags/计算量/index.html',
     ],
   },
+  {
+    key: 'TKDE',
+    title: '技术蒸馏',
+    source: 'source/TKDE',
+    lead: '会议演讲与工程实践的技术蒸馏。把 AICon、QCon 等分享收成可检索的笔记，从 Agent、推理、数据到行业落地。',
+    defaultTag: '技术蒸馏',
+    groupBy: 'month',
+    topicRedirect: false,
+    legacyTagSlugs: ['TKDE', '技术蒸馏'],
+  },
 ];
 
 function escapeHtml(str) {
@@ -183,7 +193,10 @@ function claimAbbrlink(preferred, used) {
 }
 
 function groupLabel(name) {
-  return String(name).replace(/^\d+-/, '');
+  const text = String(name);
+  const stripped = text.replace(/^\d+-/, '');
+  if (!stripped || /^\d+$/.test(stripped)) return text;
+  return stripped;
 }
 
 function readingOrder(filename, date) {
@@ -217,8 +230,10 @@ function loadSeries(series) {
     const parsed = fm.parse(raw);
     const filename = path.basename(full);
     const relative = path.relative(root, full).split(path.sep);
-    const group = relative.length > 1 ? relative[0] : '其他';
     const date = parseDate(parsed.date, fs.statSync(full).mtime);
+    const group = relative.length > 1
+      ? relative[0]
+      : (series.groupBy === 'month' ? date.format('YYYY-MM') : '其他');
     const title = parsed.title || filename.replace(/\.md$/, '');
     const abbrlink = claimAbbrlink(parsed.abbrlink || (crc16(title) >>> 0), used);
     const tags = toTagObjects(parsed.tags);
@@ -338,15 +353,33 @@ hexo.extend.generator.register('series', function () {
     });
 
     const indexUrl = joinRoot(root, `${series.key}/`);
-    results.push({
-      path: series.topicRedirect || `topics/${series.key}/index.html`,
-      data: redirectHtml(indexUrl),
-    });
+    if (series.topicRedirect !== false) {
+      results.push({
+        path: series.topicRedirect || `topics/${series.key}/index.html`,
+        data: redirectHtml(indexUrl),
+      });
+    }
     for (const legacyIndex of series.legacyIndexes || []) {
       results.push({
         path: legacyIndex,
         data: redirectHtml(indexUrl),
       });
+    }
+    const perPage = Number(this.config.per_page) || 0;
+    for (const slug of series.legacyTagSlugs || []) {
+      results.push({
+        path: `tags/${slug}/index.html`,
+        data: redirectHtml(indexUrl),
+      });
+      if (perPage > 0) {
+        const pages = Math.ceil(posts.length / perPage);
+        for (let page = 2; page <= pages; page++) {
+          results.push({
+            path: `tags/${slug}/page/${page}/index.html`,
+            data: redirectHtml(indexUrl),
+          });
+        }
+      }
     }
 
     for (const post of posts) {

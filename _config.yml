@@ -108,6 +108,7 @@ ignore:
   - '**/software-design-philosophy/**'
   - '**/agentic-design-patterns/**'
   - '**/gpu-learning-daily/**'
+  - '**/TKDE/**'
 
 # Extensions
 ## Plugins: https://hexo.io/plugins/
