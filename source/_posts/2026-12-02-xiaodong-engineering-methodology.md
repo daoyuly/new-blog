@@ -1,10 +1,9 @@
 ---
-title: 小懂工程方法论
-sticky: 200
+title: 一个 Personal Agen 的工程方法论
+sticky: 100
 tags:
   - Agent
   - 软件工程
-  - 小懂
 categories:
   - 软件工程
 description: 一个 Personal Agent 全能助手 Agent 的设计哲学与工程范式。从边界、Agent Loop、工具、记忆，到安全、可观测和工程门控。
@@ -15,9 +14,9 @@ date: 2026-12-02 15:00:00
 
 「小懂」是一个全能助手后端服务。这本方法论关心的，是怎么用工程手段把「越用越懂你」和「主动为你服务」做到能在生产环境里被反复信赖。它不是产品手册，而是一份工程沉淀：踩过的坑、做过的取舍、收敛下来的范式。
 
-全书在这里：[小懂工程方法论](https://www.daoyuly.cn/xiaodong-methodology/)。
+全书在这里：[工程方法论](https://www.daoyuly.cn/xiaodong-methodology/)。
 
-学习视频：[小懂工程方法论讲解](https://mxppxm.github.io/videos/xiaodong-methodology/)。
+学习视频：[工程方法论讲解](https://mxppxm.github.io/videos/xiaodong-methodology/)。
 
 ## 怎么读
 

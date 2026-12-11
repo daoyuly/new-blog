@@ -2,6 +2,7 @@
 title: "ContextBackbone：为 Agent 的每次模型调用构建上下文"
 date: 2026-12-11 12:00:00
 permalink: 2026/context-backbone/
+sticky: 1
 tags:
   - AI Agent
   - Context Engineering

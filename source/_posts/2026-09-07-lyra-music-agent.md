@@ -1,6 +1,6 @@
 ---
 title: Lyra：一个不推荐歌曲的音乐 agent
-sticky: 1
+sticky: 2
 tags:
   - Lyra
   - 音乐
