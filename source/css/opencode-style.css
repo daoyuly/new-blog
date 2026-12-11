@@ -1155,8 +1155,12 @@ html.opencode-style .hub-sections {
   margin: 0;
 }
 
+html.opencode-style .article-entry .hub-grid,
 html.opencode-style .research-index.hub-sections {
   grid-template-columns: 1fr;
+}
+
+html.opencode-style .research-index.hub-sections {
   gap: 32px 0;
 }
 
@@ -1177,11 +1181,27 @@ html.opencode-style .article-entry .hub-grid--doors {
 }
 
 html.opencode-style .article-entry .hub-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   padding: 12px 0;
   border-bottom: 1px solid var(--oc-hairline);
   color: inherit;
   text-decoration: none;
+}
+
+html.opencode-style .article-entry .hub-card h2 {
+  order: 1;
+}
+
+html.opencode-style .article-entry .hub-card span {
+  order: 2;
+  margin-top: 0;
+}
+
+html.opencode-style .article-entry .hub-card p {
+  order: 3;
+  margin-top: 4px;
 }
 
 html.opencode-style .article-entry .hub-card h2,
@@ -1221,6 +1241,14 @@ html.opencode-style .case-item__meta {
   color: var(--oc-mute);
   font-size: 14px;
   line-height: 2;
+}
+
+html.opencode-style .article-entry .hub-card span {
+  margin-top: 0;
+}
+
+html.opencode-style .article-entry .hub-card p {
+  margin-top: 4px;
 }
 
 html.opencode-style .article-entry a.hub-card,
