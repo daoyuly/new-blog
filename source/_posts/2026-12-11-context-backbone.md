@@ -35,6 +35,17 @@ Agent 在第四轮可能需要第一轮的一个短代号，同时还要读一�
 3. **模型提出计划，运行时校验。** 当前 `context-plan/v1` 只接受对本轮候选的选择和排序。运行时校验候选 ID、目录绑定和必需素材。默认向 Planner 披露候选标识和类型等字段，正文由宿主显式开启。
 4. **从选材追到实际发送。** View 关联来源、预算和诊断。示例中的宿主将 View 映射为 Provider 请求并复核请求体绑定。这样可以区分上下文选择、协议映射和模型回答三个环节的问题。 [架构设计](https://github.com/daoyuly/context-backbone/blob/main/docs/context-engineering-sdk/25-model-harness-architecture-review.md) · [Planner 契约](https://github.com/daoyuly/context-backbone/blob/main/docs/context-engineering-sdk/18-context-planner.md)
 
+## 一条消息在 Context 里会经历什么
+
+当前已跑通的是**会话内文本消息**的生命周期。假设用户第一轮给出了一个项目代号，后面几轮才用到它。
+
+1. **写入并产生新版本。** 宿主用 `context.add()` 加入用户或助手的文本。每次成功写入都会生成新的版本。并发写入时，调用方可以传入 `expectedRevision`，避免基于过时版本追加消息。
+2. **为本轮固定快照。** `context.build()` 在异步读取开始前固定当前消息集合和快照。构建期间新写入的消息，等下一次 Build 再参与选择。
+3. **决定哪些消息进入本轮 View。** 宿主可以声明本轮必需的消息，例如后续操作依赖的项目代号。可选 Planner 在已授权的候选里选择和排序，核心复核必需项并检查预算。成功结果随本轮封存，宿主在实际发送前再核对请求。
+4. **下一轮重新选择。** 一条消息可以在第二轮被省略，第三轮又被选入，因为原始消息仍留在当前 Context 的进程内集合中。若某项内容设置了到期时间，并被交给底层编译器，过期会使这次编译返回生命周期错误。 [Context 实现](https://github.com/daoyuly/context-backbone/blob/main/docs/context-engineering-sdk/15-context-implementation.md) · [生命周期设计](https://github.com/daoyuly/context-backbone/blob/main/docs/context-engineering-sdk/07-lifecycle-processing.md)
+
+对于跨轮工作流，下一步是让宿主按任务和阶段管理素材。例如在审批阶段加载审核 Skill，进入执行阶段后让它退出工作集，同时保留仍然生效的审批结论。素材更新、删除、分支持久化以及按任务、阶段或单次调用失效，都属于后续设计。 [顶层 API 设计](https://github.com/daoyuly/context-backbone/blob/main/docs/context-engineering-sdk/15-context-api.md)
+
 <a id="quickstart"></a>
 
 ## 快速上手
