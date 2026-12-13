@@ -187,6 +187,17 @@ body.hide-raw .block.raw{display:none}
   .cover,.part,.group,.qwrap{padding-left:5vw;padding-right:5vw}
   #brand,#foot{left:18px;right:18px}
 }
+/* 手机竖屏：顶部品牌压住 HUD，底部键盘提示换行后盖住翻页按钮 */
+@media (max-width:700px){
+  #brand{display:none}
+  #hud{top:14px;right:14px;gap:7px}
+  #hud .btn{font-size:10.5px;padding:5px 9px}
+  #count{font-size:11px;min-width:58px}
+  #foot{font-size:9.5px;bottom:10px}
+  #foot>div:last-child{display:none}
+  #nav{bottom:38px;right:14px;gap:6px}
+  #nav button{width:34px;height:34px}
+}
 
 /* ---------- stack slide ---------- */
 .slide.stack-slide{display:grid;grid-template-rows:auto 1fr;gap:1.2vh;padding:7vh 5.5vw 8vh}
