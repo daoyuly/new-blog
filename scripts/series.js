@@ -133,6 +133,7 @@ const SERIES = [
     lead: '会议演讲与工程实践的技术蒸馏。把 AICon、QCon 等分享收成可检索的笔记，从 Agent、推理、数据到行业落地。',
     defaultTag: '技术蒸馏',
     groupBy: 'month',
+    order: 'date-desc',
     topicRedirect: false,
     legacyTagSlugs: ['TKDE', '技术蒸馏'],
   },
@@ -253,6 +254,11 @@ function loadSeries(series) {
       legacyPath: `${date.format('YYYY')}/${filename.replace(/\.md$/, '')}/index.html`,
     };
   }).sort((a, b) => {
+    if (series.order === 'date-desc') {
+      const byDate = b.date.valueOf() - a.date.valueOf();
+      if (byDate) return byDate;
+      return a.filename < b.filename ? 1 : a.filename > b.filename ? -1 : 0;
+    }
     const group = a.group < b.group ? -1 : a.group > b.group ? 1 : 0;
     if (group) return group;
     if (a.order[0] !== b.order[0]) return a.order[0] - b.order[0];

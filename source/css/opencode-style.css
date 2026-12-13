@@ -589,14 +589,14 @@ html.opencode-style .article-entry hr {
   border-top: 1px solid var(--oc-hairline);
 }
 
-html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list),
+html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list):not(.series-list),
 html.opencode-style .article-entry ol:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list) {
   margin: 16px 0;
   padding-left: 0;
   list-style: none !important;
 }
 
-html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list) > li,
+html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list):not(.series-list) > li,
 html.opencode-style .article-entry ol:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list) > li {
   position: relative;
   margin: 8px 0;
@@ -605,12 +605,12 @@ html.opencode-style .article-entry ol:not(.topic-list):not(.biz-list):not(.biz-s
   list-style: none !important;
 }
 
-html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list) > li::marker,
+html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list):not(.series-list) > li::marker,
 html.opencode-style .article-entry ol:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list) > li::marker {
   content: none;
 }
 
-html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list) > li::before,
+html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list):not(.series-list) > li::before,
 html.opencode-style .article-entry ol:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list) > li::before {
   position: absolute;
   left: 0;
@@ -630,8 +630,17 @@ html.opencode-style .article-entry ol:not(.topic-list):not(.biz-list):not(.biz-s
   line-height: 1.5;
 }
 
-html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list) > li::before {
+html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list):not(.series-list) > li::before {
   content: "[+]";
+}
+
+html.opencode-style .article-entry .series-item {
+  padding-left: 0;
+}
+
+html.opencode-style .article-entry .series-item::before {
+  content: none;
+  display: none;
 }
 
 html.opencode-style .article-entry ul ul > li::before {
