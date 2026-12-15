@@ -477,7 +477,7 @@ html.opencode-style .article-title {
   font-family: var(--oc-font);
   font-size: 38px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 2;
   letter-spacing: 0;
   text-align: left;
 }
@@ -510,7 +510,7 @@ html.opencode-style .article-entry {
   color: var(--oc-body);
   font-size: 16px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 2;
   letter-spacing: 0;
 }
 
@@ -528,7 +528,7 @@ html.opencode-style .article-entry h6 {
   font-family: var(--oc-font);
   font-weight: 700;
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 2;
   letter-spacing: 0;
 }
 
@@ -601,7 +601,7 @@ html.opencode-style .article-entry ol:not(.topic-list):not(.biz-list):not(.biz-s
   position: relative;
   margin: 8px 0;
   padding-left: 3em;
-  line-height: 1.5;
+  line-height: 2;
   list-style: none !important;
 }
 
@@ -627,7 +627,7 @@ html.opencode-style .article-entry ol:not(.topic-list):not(.biz-list):not(.biz-s
   color: var(--oc-ink);
   font-size: 16px;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 2;
 }
 
 html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list):not(.series-list) > li::before {
