@@ -68,7 +68,7 @@ assert metrics([120]) == (120, None, None)
 一个 decoder-only 模型的流式请求在时间上分为两段：
 
 1. **预填充（prefill）**：一次性算完整个 prompt（128 入 token 的所有 KV Cache），产出第 1 个 token。耗时大体上随输入长度增长。
-2. **解码（decode）**：逐 token ���回归，每步只算新 token 的 attention + 前向，主要受每步固定开销主导。
+2. **解码（decode）**：逐 token 自回归，每步只算新 token 的 attention + 前向，主要受每步固定开销主导。
 
 由此得到三个常用的客户端口径（与系列固定口径一致）：
 
