@@ -8,6 +8,11 @@ noHeader: true
 ---
 
 <div class="hub-grid">
+  <a class="hub-card" href="/topics/inference-engine/">
+    <h2>推理引擎学习日报</h2>
+    <p>28 天从一次 forward 到一组 Agent 请求——Prefill/Decode 两阶段、KV Cache、PagedAttention 块管理、vLLM 源码检验与压测决策，每周交付一个可复现的小项目。</p>
+    <span>连载中 · 28 天</span>
+  </a>
   <a class="hub-card" href="/gpu-learning-daily/">
     <h2>GPU 学习日报</h2>
     <p>30 天从 GPU 硬件到 LLM 推理性能的完整学习路线——CUDA 编程、Roofline 性能模型、Continuous Batching、KV Cache 与推理优化实战。</p>
