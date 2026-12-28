@@ -12,7 +12,7 @@
     "server": "hexo server",
     "start": "node server/index.js",
     "dev": "npm run build:verified && node server/index.js",
-    "vercel-build": "npm run build:verified"
+    "vercel-build": "TZ=Asia/Shanghai npm run build:verified"
   },
   "engines": {
     "node": ">=20.19.0"
