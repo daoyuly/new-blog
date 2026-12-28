@@ -1464,32 +1464,6 @@ html.opencode-style .ws {
   text-align: left;
 }
 
-html.opencode-style .ws-charter {
-  scroll-margin-top: 5rem;
-  margin-bottom: 32px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--oc-hairline);
-}
-
-html.opencode-style .article-entry .ws-charter h2 {
-  margin-top: 0;
-  font-size: 24px;
-  line-height: 1.5;
-}
-
-html.opencode-style .ws-charter__motto {
-  padding-left: 16px;
-  border-left: 3px solid var(--oc-ink);
-  color: var(--oc-ink);
-  font-size: 18px;
-  font-weight: 600;
-}
-
-html.opencode-style .ws-charter li > strong {
-  display: block;
-  color: var(--oc-ink);
-}
-
 html.opencode-style .ws-nav {
   display: flex;
   flex-wrap: wrap;

@@ -1,0 +1,128 @@
+html.opencode-style .ws.ws-home {
+  --warm: #994325;
+  --song: "Songti SC", STSong, "Noto Serif CJK SC", serif;
+  max-width: none;
+  color: var(--oc-ink);
+  line-height: 1.75;
+}
+
+html.opencode-style .ws-home :is(h1, h2, h3, p) {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+html.opencode-style .ws-home :is(h1, h3) {
+  font: bold 30px/1.45 var(--song);
+}
+
+html.opencode-style .ws-home h1 {
+  margin: 18px 0;
+  font-size: min(3.4vw, 36px);
+  letter-spacing: -.015em;
+}
+
+.ws-home h1 span { display: block; text-wrap: balance; }
+html.opencode-style .ws-home h2 { font-size: 17px; }
+.ws-home small { color: var(--oc-mute); font-size: 14px; }
+.ws-home .intro small { color: var(--warm); font-weight: bold; letter-spacing: .1em; }
+.ws-home .intro p { color: var(--oc-body); max-width: 31em; line-height: 1.85; }
+
+html.opencode-style .ws-home a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  text-underline-offset: 5px;
+}
+
+.ws-home .section, .ws-home summary, .ws-home .links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+}
+
+.ws-home .links { justify-content: start; gap: 28px; margin-top: 18px; }
+html.opencode-style .ws-home .links a {
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 7px;
+  text-decoration-thickness: 1px;
+}
+
+.ws-home .opening, .ws-home .feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 31vw, 302px);
+  gap: clamp(32px, 5vw, 60px);
+}
+
+.ws-home .opening { padding: 24px 0 52px; }
+.ws-home section { scroll-margin-top: 80px; }
+.ws-home .section a, .ws-home .section button { font-size: 14px; }
+.ws-home .section button {
+  cursor: pointer;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+html.opencode-style .ws-home .section a,
+html.opencode-style .ws-home a.more { color: var(--warm); }
+
+.ws-home details { border-top: 1px solid var(--oc-hairline); }
+.ws-home summary { list-style: none; cursor: pointer; min-height: 46px; font-weight: bold; }
+.ws-home summary::-webkit-details-marker { display: none; }
+.ws-home summary em { color: var(--warm); font: normal 13px var(--oc-font); margin-right: 16px; }
+.ws-home summary::after { content: '+'; font-weight: 400; color: var(--oc-mute); }
+.ws-home details[open] summary::after { content: '−'; }
+html.opencode-style .ws-home details p {
+  margin: 0 0 18px 32px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--oc-body);
+}
+.ws-home .block { border-top: 1px solid var(--oc-ink); padding: 12px 0 36px; }
+.ws-home .feature { padding-top: 16px; }
+html.opencode-style .ws-home .feature p { max-width: 31em; margin: 10px 0 4px; }
+.ws-home .questions { border-left: 1px solid var(--oc-hairline); padding-left: 20px; align-self: center; }
+html.opencode-style .ws-home .questions p { font-size: 15px; margin: 7px 0; }
+.ws-home .questions b { color: var(--warm); margin-right: 14px; }
+
+html.opencode-style .ws-home a.row {
+  display: grid;
+  grid-template-columns: 180px 1fr 24px;
+  gap: 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--oc-hairline);
+}
+
+.ws-home .row span { font-size: 15px; color: var(--oc-body); }
+.ws-home .row i { font-style: normal; text-align: right; }
+html.opencode-style .ws-home .contact { max-width: 40em; margin: 12px 0; }
+html.opencode-style .ws-home :is(a, button, summary):hover {
+  color: var(--warm);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.ws-home :focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
+
+@media (min-width: 801px) and (min-height: 620px) {
+  .ws-home .intro { position: sticky; top: 84px; align-self: start; }
+}
+
+@media (max-width: 800px) {
+  .ws-home .opening, .ws-home .feature { display: block; }
+  .ws-home .opening { padding: 0 0 20px; }
+  html.opencode-style .ws-home h1 { font-size: clamp(18px, 5.55vw, 32px); margin: 10px 0 14px; }
+  html.opencode-style .ws-home h3 { font-size: 26px; }
+  .ws-home .links { margin: 10px 0 24px; }
+  .ws-home .intro p { line-height: 1.75; }
+  .ws-home .questions { margin-top: 14px; }
+  html.opencode-style .ws-home a.row { grid-template-columns: 1fr 20px; gap: 3px 10px; }
+  .ws-home .row span { grid-column: 1; }
+  .ws-home .row i { grid-area: 1 / 2 / 3 / 3; }
+  .ws-home .block { padding-bottom: 24px; }
+  .ws-home .section a { font-size: 13px; }
+}
