@@ -17,3 +17,4 @@ output/playwright/
 .agents/
 .claude/
 .cursor/
+.env
