@@ -11,5 +11,23 @@
       <% } %>
     </nav>
     <% } %>
+    <div class="site-search-actions">
+      <a href="<%= url_for(config.archive_dir + '/') %>"<% if (is_archive()) { %> aria-current="page"<% } %>>归档</a>
+      <button type="button" id="site-search-open" aria-haspopup="dialog" aria-controls="site-search" hidden>搜索</button>
+    </div>
   </div>
 </header>
+<dialog id="site-search" aria-label="搜索文章" data-root="<%= config.root %>">
+  <div class="site-search-header">
+    <form role="search">
+      <input type="search" placeholder="输入标题或标签" aria-label="搜索文章" autocomplete="off" autofocus>
+      <button value="close" type="button">关闭</button>
+    </form>
+    <div class="site-search-tools">
+      <span role="status">输入关键词开始搜索</span>
+      <label><input type="checkbox"> 包含正文</label>
+    </div>
+  </div>
+  <div class="site-search-results"></div>
+  <button class="site-search-more" type="button" hidden>显示更多</button>
+</dialog>

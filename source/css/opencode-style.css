@@ -351,6 +351,8 @@ html.opencode-style .home-search-list-wrap .search-title {
   overflow: visible;
   white-space: normal;
   text-overflow: unset;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
   color: var(--oc-ink);
   font-size: 16px;
   font-weight: 500;
@@ -364,17 +366,28 @@ html.opencode-style .home-search-list-wrap .search-title:hover {
   text-underline-offset: 3px;
 }
 
-html.opencode-style .sticky-badge {
-  display: inline-block;
-  margin-right: 8px;
-  padding: 2px 8px;
-  background: var(--oc-surface-dark);
-  color: var(--oc-on-dark);
+html.opencode-style .home-list-label {
+  margin: 0 0 4px;
+  color: var(--oc-mute);
   font-size: 14px;
-  font-weight: 400;
-  line-height: 2;
-  border-radius: 4px;
-  vertical-align: baseline;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+html.opencode-style .home-search-ul + .home-list-label {
+  margin-top: 20px;
+}
+
+html.opencode-style .home-search-list-wrap .sticky-post {
+  border: 0;
+  padding: 0;
+}
+
+html.opencode-style .sticky-post .search-title {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
 }
 
 html.opencode-style .home-search-list-wrap .search-time,
@@ -453,6 +466,120 @@ html.opencode-style #page-nav .page-number.current:hover {
   color: var(--oc-on-primary);
 }
 
+/* 仅约束文章的阅读列，图表、代码块仍可占满主体宽度。 */
+html.opencode-style .article-type-post .article-header,
+html.opencode-style .article-type-post .article-entry > :is(p, h1, h2, h3, h4, h5, h6, ol, ul, blockquote):not(:has(img, svg, video)) {
+  max-width: 720px;
+  margin-inline: auto;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+html.opencode-style .article-type-post .article-header {
+  margin-bottom: 16px;
+}
+
+html.opencode-style .article-type-post .article-entry {
+  line-height: 1.75;
+}
+
+html.opencode-style .article-type-post .article-entry :is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.4;
+  scroll-margin-top: 72px;
+}
+
+html.opencode-style .article-type-post .article-entry h1 { font-size: 26px; }
+html.opencode-style .article-type-post .article-entry h2 { font-size: 22px; }
+html.opencode-style .article-type-post .article-entry h3 { font-size: 18px; font-weight: 700; }
+
+html.opencode-style .reading-index {
+  position: sticky;
+  top: 57px;
+  z-index: 10;
+  max-width: 720px;
+  margin: 0 auto 16px;
+  border-block: 1px solid var(--oc-hairline);
+  background: var(--oc-canvas);
+  color: var(--oc-ink);
+  font-size: 14px;
+}
+
+html.opencode-style .reading-index summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+html.opencode-style .reading-index summary::-webkit-details-marker { display: none; }
+html.opencode-style .reading-index summary::before { content: "[+]"; }
+html.opencode-style .reading-index[open] summary::before { content: "[-]"; }
+html.opencode-style .reading-index summary span {
+  overflow: hidden;
+  color: var(--oc-mute);
+  text-overflow: ellipsis;
+  font-weight: 400;
+}
+
+html.opencode-style .reading-index nav {
+  position: absolute;
+  inset: 100% 0 auto;
+  max-height: 50vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-bottom: 1px solid var(--oc-hairline-strong);
+  background: var(--oc-canvas);
+}
+
+html.opencode-style .reading-sections {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+html.opencode-style .reading-sections-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--oc-body);
+  overflow-wrap: anywhere;
+}
+
+html.opencode-style .reading-sections-link:hover,
+html.opencode-style .reading-sections-link[aria-current] {
+  color: var(--oc-ink);
+  background: var(--oc-surface-card);
+  font-weight: 700;
+}
+
+html.opencode-style .reading-index ~ .article-entry :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: 120px;
+}
+
+/* Yilia switches to document scrolling at 800px. Its non-scrolling
+   overflow containers would otherwise capture the sticky index. */
+@media screen and (max-width: 800px) {
+  html.opencode-style body:has(.reading-index),
+  html.opencode-style #container:has(.reading-index) {
+    overflow: clip visible;
+  }
+}
+
+@media (max-width: 768px) {
+  html.opencode-style .reading-index { top: 0; }
+  html.opencode-style .reading-index ~ .article-entry :is(h1, h2, h3, h4, h5, h6) {
+    scroll-margin-top: 60px;
+  }
+}
+
+@media print {
+  html.opencode-style .reading-index { display: none; }
+}
+
 /* ─── 文章 ─── */
 html.opencode-style .article-inner {
   max-width: none;
@@ -477,7 +604,9 @@ html.opencode-style .article-title {
   font-family: var(--oc-font);
   font-size: 38px;
   font-weight: 700;
-  line-height: 2;
+  line-height: 1.35;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
   letter-spacing: 0;
   text-align: left;
 }
@@ -601,7 +730,7 @@ html.opencode-style .article-entry ol:not(.topic-list):not(.biz-list):not(.biz-s
   position: relative;
   margin: 8px 0;
   padding-left: 3em;
-  line-height: 2;
+  line-height: inherit;
   list-style: none !important;
 }
 
@@ -1564,7 +1693,7 @@ html.opencode-style ::-webkit-scrollbar-thumb {
   border-radius: 0;
 }
 
-/* ─── 断点：96 → 64 → 48，标题 38 → 28 ─── */
+/* ─── 断点：96 → 64 → 48，标题 38 → 24 ─── */
 @media (max-width: 850px) {
   html.opencode-style {
     --oc-section: 64px;
@@ -1595,9 +1724,22 @@ html.opencode-style ::-webkit-scrollbar-thumb {
     white-space: nowrap;
   }
 
+  html.opencode-style .site-top-nav {
+    position: static;
+  }
+
+  html.opencode-style .site-top-nav__links > a,
+  html.opencode-style .site-top-nav__brand > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
   html.opencode-style .site-top-nav__links {
     width: 100%;
-    gap: 0 12px;
+    gap: 0;
   }
 }
 
@@ -1610,7 +1752,7 @@ html.opencode-style ::-webkit-scrollbar-thumb {
   html.opencode-style .article-inner h1.article-title,
   html.opencode-style h1.article-title,
   html.opencode-style .article-title {
-    font-size: 28px;
+    font-size: 24px;
   }
 
   html.opencode-style .site-top-nav__inner {

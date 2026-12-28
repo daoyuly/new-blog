@@ -1,12 +1,22 @@
 <%# 首页：按时间倒序的文章列表 %>
 <section class="home-search-list-wrap">
+  <% const featured = [], recent = [];
+     page.posts.each(function(post) { (post.sticky ? featured : recent).push(post); });
+     if (featured.length) { %>
+    <h2 class="home-list-label">精选</h2>
+    <ul class="search-ul home-search-ul">
+      <% featured.forEach(function(post) { %>
+        <li class="search-li sticky-post">
+          <a href="<%- url_for(post.path) %>" class="search-title"><%= post.title %></a>
+        </li>
+      <% }) %>
+    </ul>
+    <% if (recent.length) { %><h2 class="home-list-label">最新文章</h2><% } %>
+  <% } %>
   <ul class="search-ul home-search-ul">
-    <% page.posts.each(function(post){ %>
-    <li class="search-li<% if (post.sticky) { %> sticky-post<% } %>">
-      <a href="<%- url_for(post.path) %>" class="search-title">
-        <% if (post.sticky) { %><span class="sticky-badge">置顶</span><% } %>
-        <span><%= post.title %></span>
-      </a>
+    <% recent.forEach(function(post) { %>
+    <li class="search-li">
+      <a href="<%- url_for(post.path) %>" class="search-title"><%= post.title %></a>
       <p class="search-time">
         <span><%= date(post.date, config.date_format) %></span>
       </p>

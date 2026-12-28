@@ -1,0 +1,89 @@
+html.opencode-style .site-top-nav__links { margin-left: auto; }
+.site-search-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+html.opencode-style .site-search-actions a,
+html.opencode-style .site-search-actions button,
+html.opencode-style #site-search button {
+  background: transparent;
+  color: var(--oc-ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  min-height: 44px;
+}
+.site-search-actions a { display: flex; align-items: center; }
+.site-search-actions :is(a,button):hover, .site-search-actions [aria-current],
+#site-search button:hover, #site-search a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 768px) {
+  html.opencode-style .site-top-nav__inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  html.opencode-style .site-top-nav__links { grid-area: 2 / 1 / 3 / 3; }
+  .site-search-actions { gap: 0; }
+  .site-search-actions > * { min-width: 44px; justify-content: center; }
+}
+
+#site-search {
+  box-sizing: border-box;
+  width: min(640px, calc(100% - 24px));
+  margin: 9vh auto auto;
+  padding: 0 20px 12px;
+  scroll-padding-top: 116px;
+  max-height: 80vh;
+  max-height: 80dvh;
+  border: 1px solid var(--oc-hairline);
+  background: var(--oc-canvas);
+  color: var(--oc-ink);
+  overscroll-behavior: contain;
+}
+#site-search::backdrop { background: rgba(32,29,29,.32); }
+.site-search-header {
+  position: sticky;
+  top: 0;
+  background: var(--oc-canvas);
+  padding-top: 12px;
+}
+#site-search form, .site-search-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#site-search form { border-bottom: 1px solid var(--oc-hairline-strong); }
+#site-search form input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  padding: 8px 0;
+}
+#site-search button { min-width: 44px; }
+.site-search-tools, .site-search-results small {
+  font-size: 14px;
+  color: var(--oc-mute);
+}
+.site-search-tools label {
+  display: flex;
+  white-space: nowrap;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.site-search-results a {
+  display: block;
+  padding: 12px 0;
+  color: var(--oc-ink);
+  border-top: 1px solid var(--oc-hairline);
+  overflow-wrap: anywhere;
+}
+.site-search-results small { display: block; margin-top: 4px; }
+#site-search .site-search-more { width: 100%; }

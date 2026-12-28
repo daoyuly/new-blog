@@ -8,6 +8,15 @@
         <% } %>
       </header>
     <% } %>
+    <% if (!index && is_post() && post.toc !== false && (post.content.match(/<h2\b[^>]*\bid=/gi) || []).length >= 6) { %>
+      <details class="reading-index">
+        <summary>目录<span aria-hidden="true"></span></summary>
+        <nav aria-label="文章目录">
+          <%- toc(post.content, { min_depth: 2, max_depth: 2, class: 'reading-sections', list_number: false }) %>
+        </nav>
+      </details>
+      <script defer src="<%= url_for('/js/reading-index.js') %>"></script>
+    <% } %>
     <div class="article-entry" itemprop="articleBody">
       <% if (post.excerpt && index){ %>
         <%- post.excerpt %>
