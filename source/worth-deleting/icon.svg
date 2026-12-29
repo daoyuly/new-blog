@@ -1,18 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-<defs>
-<linearGradient id="body" x2=".86" y2="1"><stop stop-color="#74f3cb"/><stop offset=".38" stop-color="#19c599"/><stop offset=".78" stop-color="#00a57f"/><stop offset="1" stop-color="#007060"/></linearGradient>
-<linearGradient id="lid" x2=".3" y2="1"><stop stop-color="#78f3ca"/><stop offset="1" stop-color="#00b88b"/></linearGradient>
-<linearGradient id="rim"><stop stop-color="#006458"/><stop offset=".43" stop-color="#008775"/><stop offset="1" stop-color="#004c48"/></linearGradient>
-</defs>
-<path fill="url(#rim)" d="M32 81h192l-15 135q-3 29-32 29H79q-29 0-32-29Z"/>
-<path fill="url(#body)" d="M34 87h188l-15 124q-3 24-28 24H77q-25 0-28-24Z"/>
-<path d="M45 98l13 109q2 15 15 18" stroke="#fff" opacity=".32" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path d="M84 161l29 30 60-65" fill="none" stroke="#007f6a" stroke-width="25" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M84 155l29 30 60-65" fill="none" stroke="white" stroke-width="25" stroke-linejoin="round" stroke-linecap="round"/>
-<g transform="rotate(-9 128 68)">
-<path d="M92 53V35q0-13 13-13h46q13 0 13 13v18" fill="none" stroke="#e6991a" stroke-width="19"/>
-<path d="M92 48V32q0-13 13-13h46q13 0 13 13v16" fill="none" stroke="#ffcf56" stroke-width="17"/>
-<rect x="15" y="51" width="226" height="41" rx="18" fill="url(#rim)"/>
-<rect x="15" y="44" width="226" height="37" rx="18" fill="url(#lid)"/>
-<path d="M26 56q4-6 12-6h178" stroke="#bcffe3" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
-</g></svg>
+<path fill="#ffad24" d="M62 57 9 92Q3 98 13 100L70 104Z"/>
+<path fill="#006553" d="M43 101C34 50 75 10 131 10C192 10 222 42 222 86C222 126 197 146 165 160L136 173Q116 181 101 166C86 149 91 128 110 118L139 103C157 93 160 70 142 60C129 53 111 58 105 76C97 98 73 110 43 101Z"/>
+<path fill="#00b68b" d="M43 101C34 50 75 10 131 10C179 10 211 39 211 77C211 125 171 136 140 134Q124 133 110 118L139 103C157 93 160 70 142 60C129 53 111 58 105 76C97 98 73 110 43 101Z"/>
+<circle cx="79" cy="62" r="17" fill="white"/><circle cx="74" cy="63" r="9" fill="#092f30"/>
+<path fill="#007967" d="M153 186C189 173 221 169 244 143C247 190 214 238 162 243C176 227 175 202 153 186Z"/>
+<path fill="#28d6a0" d="M153 186C189 173 221 169 244 143C242 181 203 200 168 205Q163 194 153 186Z"/>
+<circle cx="124" cy="218" r="28" fill="#ffb428"/>
+</svg>
