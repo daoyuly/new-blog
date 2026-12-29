@@ -81,3 +81,28 @@ h3{font-size:20px;margin-bottom:6px}article>svg{width:36px;height:36px;margin-bo
 #score p{font-size:16px}.receipt{padding:19px 24px}footer .bar{padding:25px 0;flex-direction:column;gap:10px}
 }
 @media(max-width:360px){.actions{flex-wrap:wrap}.actions .button{width:100%}}
+
+/* Privacy and download guidance */
+.privacy-link{display:inline-flex;align-items:center;gap:7px;color:var(--teal);font-size:14px;font-weight:600;margin-top:12px}
+.privacy-link svg{width:18px;height:18px}
+.privacy-link:hover,details a,.download-warning a{text-decoration:underline;text-underline-offset:3px}
+.audit{display:grid;grid-template-columns:2fr 3fr;gap:6%;padding:34px 38px;background:var(--mist);border-radius:18px;margin:40px 0 18px}
+.audit dl,.audit dd{margin:0}
+.audit dl{display:grid;grid-template-columns:6em 1fr;gap:14px 12px}
+.audit dt{font-weight:650;color:var(--teal)}
+.audit dd{color:var(--muted)}
+kbd{display:inline-block;background:white;border:1px solid #cadaD4;border-bottom-width:2px;padding:0 6px;border-radius:5px;font:600 14px/1.6 system-ui;color:var(--ink)}
+details{border-bottom:1px solid #dce9e4;text-align:left}
+summary{cursor:pointer;font-weight:600;padding:17px 0;color:var(--ink)}
+summary:hover,details a{color:var(--teal)}
+details p,#get details p{margin:0 0 16px}
+code{overflow-wrap:anywhere;font-size:14px}
+.download-warning,.verify{max-width:680px}
+.download-warning{background:#fff8e8;border-left:4px solid #edb241;border-radius:8px;margin:22px auto 26px;padding:20px 24px;color:#6d501e;font-size:14px;text-align:left}
+.download-warning strong{font-size:17px;color:#51380c}
+#get .download-warning p{margin:5px 0 9px;color:#62491e;font-size:15px}
+.verify{margin:12px auto 0}
+.verify summary{text-align:center}
+.verify code{display:block;color:var(--ink);padding:12px 16px;background:var(--mist);margin-bottom:12px}
+@media(max-width:900px){.audit{grid-template-columns:1fr;gap:20px;padding:24px}.privacy-link{font-size:13px}}
+@media(max-width:560px){.audit dl{display:block}.audit dd+dt{margin-top:14px}.audit,.download-warning{padding:18px}.privacy-link{font-size:12px;gap:4px}#safe summary{font-size:15px}}

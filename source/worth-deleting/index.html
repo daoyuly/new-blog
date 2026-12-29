@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>值不值得删 · 放心删，删得明白 | Windows C 盘清理助手</title>
-<meta name="description" content="C 盘快满了？在本机找出大文件、重复副本和浏览器缓存，查看评分依据和影响，再决定怎么处理。Windows 10 / 11 免安装试用版。">
+<meta name="description" content="C 盘快满了？离线扫描常用目录，在本机用机器学习识别重要资料，不上传文件。备份与核对操作可追溯。Windows 10 / 11 免安装试用版。">
 <link rel="canonical" href="https://www.daoyuly.cn/worth-deleting/">
 <link rel="icon" href="icon.svg?v=bird" type="image/svg+xml">
 <meta property="og:image" content="https://www.daoyuly.cn/worth-deleting/poster.jpg">
@@ -18,7 +18,7 @@
 </svg>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="icon.svg?v=bird" width="39" height="39" alt="">值不值得删</a>
-<nav aria-label="产品导航"><a href="#why">清理难题</a><a href="#how">使用演示</a><a href="#safe">安全保护</a><a href="#score">评分机制</a></nav>
+<nav aria-label="产品导航"><a href="#why">清理难题</a><a href="#how">使用演示</a><a href="#safe">安全与隐私</a><a href="#score">评分机制</a></nav>
 <a class="button small" href="#get"><svg><use href="#down"/></svg>下载试用</a>
 </div></header>
 <main id="top">
@@ -28,7 +28,8 @@
 <h1>放心删，<br><span>删得明白<svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffce53" stroke="none" d="M2 17Q118 -5 287 6Q308 10 291 15Q152 8 8 22Z"/></svg></span>。</h1>
 <p>C 盘快满了，却怕删错重要文件？<br>看清哪些能清、哪些要留，每一条建议都有理由。</p>
 <div class="actions"><a href="#get" class="button"><svg><use href="#down"/></svg>下载 Windows 版</a><a class="button light" href="#how"><svg><use href="#play"/></svg>看使用演示</a></div>
-<div class="meta">Windows 10 / 11 x64　·　免安装　·　本地运行</div>
+<div class="meta">Windows 10 / 11 x64　·　免安装　·　试用版不删除文件</div>
+<a class="privacy-link" href="#safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg>离线扫描与识别 · 不上传文件 · 查看审计范围 →</a>
 </div>
 <div class="visual"><img src="hero.webp" alt="问号鸟，提醒你清理之前先问一句值不值得删" fetchpriority="high"></div>
 </div></div>
@@ -45,12 +46,37 @@
 <a href="demo.html" class="inline" target="_blank" rel="noopener">用示例文件试一试 ↗</a></div>
 <figure><video controls playsinline preload="none" poster="poster.jpg" width="1600" height="900" aria-label="使用示例文件查重、检查评分和复查剩余空间"><source src="guide.mp4" type="video/mp4"><a href="guide.mp4">下载演示视频</a></video><figcaption>带字幕的操作演示 · 使用模拟文件和空间数据</figcaption></figure>
 </div></section>
-<section class="wrap" id="safe"><div class="label">安全保护</div><h2>最后一步，由你决定</h2>
+<section class="wrap" id="safe">
+<div class="label">安全与隐私</div>
+<h2>文件留在本机，处理前由你确认</h2>
 <div class="three">
-<article><h3><svg><use href="#tick"/></svg>普通扫描只读</h3><p>在电脑上分析文件名、路径、大小与修改时间。主动预览、查重或备份时才按需读取文件内容。</p></article>
-<article><h3><svg><use href="#tick"/></svg>重要文件优先保留</h3><p>识别到工作资料或系统组件会建议保留。手动保护按路径生效，文件搬家后要重新设置。</p></article>
-<article><h3><svg><use href="#tick"/></svg>试用版不删除文件</h3><p>工具给出建议和步骤，清理由你在对应软件中完成。跨盘备份会保留原件，操作记录留在本机。</p></article>
-</div></section>
+<article>
+<h3><svg><use href="#tick"/></svg>只读扫描常用目录</h3>
+<p>扫描 C 盘当前用户的桌面、下载、文档、图片、视频、临时目录及部分软件和浏览器缓存目录。不会全盘扫描，也不需要管理员权限。</p>
+</article>
+<article>
+<h3><svg><use href="#tick"/></svg>机器学习在本机运行</h3>
+<p>内置模型根据文件名和最多两级目录识别可能重要的资料。扫描和识别无需连接外网，不向云端发送文件、路径或评分结果。</p>
+</article>
+<article>
+<h3><svg><use href="#tick"/></svg>重要资料优先保留</h3>
+<p>模型提示有风险时，只会让建议更保守。手动保护按路径生效，文件改名或移动后需要重新设置。试用版不会删除文件，跨盘备份会保留原件。</p>
+</article>
+</div>
+<div class="audit">
+<div><h3>哪些操作可追溯、可审计？</h3>
+<p>在软件中按 <kbd>Ctrl</kbd> + <kbd>H</kbd> 打开「操作记录」，选中记录，点「完整路径和操作详情」查看时间、路径、判断依据和执行结果。</p></div>
+<dl>
+<dt>官网试用版</dt><dd>记录关联核对和跨盘备份。已有符合条件的回收测试版记录时，还能核对原位置并追加结果。普通扫描不写操作日志。在浏览器或资源管理器里自行清理的文件，本工具无法追踪。</dd>
+<dt>回收测试版</dt><dd>另行记录移入回收站的申请、两次确认或取消、文件标识和执行结果。结果不明确时标为「待核对」。官网试用包不含此功能。</dd>
+</dl>
+</div>
+<details><summary>什么时候会读取文件内容或打开外部应用？</summary>
+<p>普通扫描只看文件名、路径、大小、修改时间和属性。主动预览、查重、核对解压内容或备份时，会按需读取相关文件。选择「查安装记录」时，会读取本机注册表中的软件名称和版本。点击「产品官网」会打开浏览器访问网站，点击「意见反馈」会打开邮件草稿，由你决定是否发送。</p></details>
+<details><summary>审计日志存在哪里，怎样保护隐私？</summary>
+<p>日志和校验文件保存在 <code>%LOCALAPPDATA%&#92;WorthDeleting</code>。日志不含文件正文，但可能包含账户名、计算机名、完整路径和模型判断。反馈时请勿附上原始日志或含私人信息的截图。</p>
+<p>打开记录时，程序会核对日志和校验文件。校验能发现部分损坏，无法防止两份文件同时被替换。需要留档时，请将两份文件一起妥善保存。</p></details>
+</section>
 <section class="band" id="score"><div class="wrap split">
 <div><div class="label">评分机制</div><h2>明明重复，为什么还要留？</h2>
 <p>「练习素材」里有一份 128 MB 的附件，已经 400 天没改过。逐字节比对后发现，它和「华南回款记录」里的附件内容相同。</p>
@@ -61,8 +87,16 @@
 <div class="row total"><span><s>81</s> → 49 分</span><strong>建议保留</strong></div></div>
 </div></section>
 <section id="get" class="wrap"><img src="icon.svg?v=bird" width="72" height="72" alt=""><h2>下次清理，先看看值不值得删</h2><p>v0.14　·　Windows 10 / 11 x64　·　解压即用</p>
+<aside class="download-warning" aria-label="下载安全提示">
+<strong>如果 360 或其他安全软件提示木马风险</strong>
+<p>当前试用包未签名，尚未在 Windows 实机验收。若出现风险提示，请停止运行，不要关闭防护或添加信任。仅凭提示无法判断是否误报。</p>
+<a href="mailto:liudaoyu@outlook.com?subject=值不值得删安全提示反馈">反馈安全提示</a> · 请提供软件版本和告警名称，隐去账户名和私人路径。
+</aside>
 <a class="button" href="worth-deleting-win64.zip" download><svg><use href="#down"/></svg>下载 Windows 试用版</a>
-<p class="notice">试用包未签名，尚未在 Windows 实机验收。请<a href="SHA256SUMS.txt">核对 SHA-256</a>。<br>如果校验不符或系统拦截，请停止运行，保持系统防护开启。</p>
+<details class="verify"><summary>如何核对下载包的 SHA-256？</summary>
+<p>在 ZIP 所在目录打开 PowerShell，运行下面的命令，将结果与<a href="SHA256SUMS.txt">校验清单</a>第一行比较。</p>
+<code>Get-FileHash -Algorithm SHA256 '.&#92;worth-deleting-win64.zip'</code>
+<p>若结果不一致，请勿运行。校验值相同仅说明文件与发布包一致，不能证明软件安全。</p></details>
 </section></main>
 <footer><div class="wrap bar"><a href="/" class="brand"><img src="icon.svg?v=bird" width="28" height="28" alt="">值不值得删</a><a href="mailto:liudaoyu@outlook.com?subject=值不值得删使用反馈">意见反馈 · liudaoyu@outlook.com</a><a href="/">daoyuly.cn ↗</a></div></footer>
 </body></html>
