@@ -92,10 +92,12 @@
 <p>当前试用包未签名，尚未在 Windows 实机验收。若出现风险提示，请停止运行，不要关闭防护或添加信任。仅凭提示无法判断是否误报。</p>
 <a href="mailto:liudaoyu@outlook.com?subject=值不值得删安全提示反馈">反馈安全提示</a> · 请提供软件版本和告警名称，隐去账户名和私人路径。
 </aside>
-<a class="button" href="worth-deleting-win64.zip" download><svg><use href="#down"/></svg>下载 Windows 试用版</a>
+<div class="download-actions"><a class="button" href="https://daoyu-blog-oss.oss-cn-beijing.aliyuncs.com/WorthDeleting-Windows-x64-v0.1.zip" download="WorthDeleting-Windows-x64-v0.1.zip"><svg><use href="#down"/></svg>下载 Windows 试用版</a>
+<a class="button light" href="https://github.com/daoyuly/worth-deleting" target="_blank" rel="noopener noreferrer" aria-describedby="repo-access"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>GitHub 源码 ↗</a></div>
+<p class="notice" id="repo-access">下载文件名中的 v0.1 对应软件版本 v0.14。<br>源码仓库需要访问权限，仓库版本可能与下载包不同。</p>
 <details class="verify"><summary>如何核对下载包的 SHA-256？</summary>
 <p>在 ZIP 所在目录打开 PowerShell，运行下面的命令，将结果与<a href="SHA256SUMS.txt">校验清单</a>第一行比较。</p>
-<code>Get-FileHash -Algorithm SHA256 '.&#92;worth-deleting-win64.zip'</code>
+<code>Get-FileHash -Algorithm SHA256 '.&#92;WorthDeleting-Windows-x64-v0.1.zip'</code>
 <p>若结果不一致，请勿运行。校验值相同仅说明文件与发布包一致，不能证明软件安全。</p></details>
 </section></main>
 <footer><div class="wrap bar"><a href="/" class="brand"><img src="icon.svg?v=bird" width="28" height="28" alt="">值不值得删</a><a href="mailto:liudaoyu@outlook.com?subject=值不值得删使用反馈">意见反馈 · liudaoyu@outlook.com</a><a href="/">daoyuly.cn ↗</a></div></footer>
