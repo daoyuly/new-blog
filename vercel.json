@@ -12,6 +12,13 @@
   ],
   "routes": [
     {
+      "src": "/worth-deleting(/index\\.html|/)?",
+      "status": 308,
+      "headers": {
+        "Location": "https://clean-disk.daoyuly.cn/"
+      }
+    },
+    {
       "src": "/",
       "has": [
         {
@@ -25,7 +32,7 @@
       }
     },
     {
-      "src": "/(style.css|demo.html|icon.svg|guide.mp4|poster.jpg|hero.webp|SHA256SUMS.txt|worth-deleting-win64.zip)",
+      "src": "/(style\\.css|demo\\.html|icon\\.svg|guide\\.mp4|poster\\.jpg|hero\\.webp|SHA256SUMS\\.txt|worth-deleting-win64\\.zip)",
       "has": [
         {
           "type": "host",
@@ -38,14 +45,14 @@
       }
     },
     {
-      "src": "/index.html",
+      "src": "/index\\.html",
       "has": [
         {
           "type": "host",
           "value": "clean-disk.daoyuly.cn"
         }
       ],
-      "dest": "/public/worth-deleting/index.html",
+      "dest": "/worth-deleting/index.html",
       "headers": {
         "X-Product": "clean-disk"
       }

@@ -18,7 +18,7 @@ noHeader: true
   </nav>
   <p class="ws-lead">个人在做的技术项目，不是对外承接的产品线。</p>
   <div class="ws-list">
-    <a class="ws-item" href="/worth-deleting/">
+    <a class="ws-item" href="https://clean-disk.daoyuly.cn/">
       <div class="ws-item__main">
         <h3>值不值得删</h3>
         <p>Windows C 盘清理助手。在本机找出重复文件和缓存，看清评分依据与影响，再决定怎么处理。</p>
