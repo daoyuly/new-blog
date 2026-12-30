@@ -104,7 +104,7 @@
           "value": "agent.daoyuly.cn"
         }
       ],
-      "dest": "/workshop/products/index.html",
+      "dest": "/agent/index.html",
       "headers": {
         "X-Product": "agent"
       }
