@@ -7,7 +7,6 @@
     <linearGradient id="edge" x2="0" y2="1">
       <stop stop-color="#064941"/><stop offset="1" stop-color="#022c2a"/>
     </linearGradient>
-    
   </defs>
   <path fill="url(#case)" d="M6 184Q6 175 9 165L39 51Q46 25 73 25H183Q210 25 217 51L247 165Q250 175 250 184V196H6Z"/>
   <path fill="none" stroke="white" stroke-opacity=".36" stroke-width="3" d="M12 161L42 52Q48 28 73 28H183Q208 28 214 52L244 161"/>

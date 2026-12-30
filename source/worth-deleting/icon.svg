@@ -1,9 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-<path fill="#ffad24" d="M62 57 9 92Q3 98 13 100L70 104Z"/>
-<path fill="#006553" d="M43 101C34 50 75 10 131 10C192 10 222 42 222 86C222 126 197 146 165 160L136 173Q116 181 101 166C86 149 91 128 110 118L139 103C157 93 160 70 142 60C129 53 111 58 105 76C97 98 73 110 43 101Z"/>
-<path fill="#00b68b" d="M43 101C34 50 75 10 131 10C179 10 211 39 211 77C211 125 171 136 140 134Q124 133 110 118L139 103C157 93 160 70 142 60C129 53 111 58 105 76C97 98 73 110 43 101Z"/>
-<circle cx="79" cy="62" r="17" fill="white"/><circle cx="74" cy="63" r="9" fill="#092f30"/>
-<path fill="#007967" d="M153 186C189 173 221 169 244 143C247 190 214 238 162 243C176 227 175 202 153 186Z"/>
-<path fill="#28d6a0" d="M153 186C189 173 221 169 244 143C242 181 203 200 168 205Q163 194 153 186Z"/>
-<circle cx="124" cy="218" r="28" fill="#ffb428"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img">
+  <title>Clear Disk</title>
+  <defs>
+    <linearGradient id="case" x1=".28" y1="0" x2=".65" y2="1">
+      <stop stop-color="#65dfff"/><stop offset=".48" stop-color="#257aff"/><stop offset="1" stop-color="#1645d1"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#132e7b"/><stop offset="1" stop-color="#06163f"/>
+    </linearGradient>
+    <linearGradient id="fill"><stop stop-color="#a00420"/><stop offset="1" stop-color="#d50922"/></linearGradient>
+  </defs>
+  <path fill="url(#case)" d="M6 184Q6 175 9 165L39 51Q46 25 73 25H183Q210 25 217 51L247 165Q250 175 250 184V196H6Z"/>
+  <path fill="none" stroke="white" stroke-opacity=".36" stroke-width="3" d="M12 161L42 52Q48 28 73 28H183Q208 28 214 52L244 161"/>
+  <rect x="46" y="78" width="164" height="42" rx="21" fill="#f0f6ff"/>
+  <path d="M67 85H189L179 113H67a14 14 0 0 1 0-28" fill="url(#fill)"/>
+  <path d="M189 85H189a14 14 0 0 1 0 28H179Z" fill="#f0f6ff"/>
+  <rect x="7" y="158" width="242" height="69" rx="31" fill="#fff" opacity=".32"/>
+  <rect x="6" y="161" width="244" height="70" rx="31" fill="url(#edge)"/>
+  <path d="M36 196h99" stroke="#06163f" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="210" cy="196" r="10" fill="#79fbff"/>
 </svg>

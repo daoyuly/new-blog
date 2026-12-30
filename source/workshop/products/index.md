@@ -20,15 +20,15 @@ noHeader: true
   <div class="ws-list">
     <a class="ws-item" href="https://clear-disk.daoyuly.cn/">
       <div class="ws-item__main">
-        <h3>值不值得删</h3>
+        <h3><img src="/worth-deleting/icon.svg" width="32" height="32" style="display:inline-block;vertical-align:middle;margin:0 8px 0 0" alt="">值不值得删 · Clear Disk</h3>
         <p>Windows C 盘清理助手。在本机找出重复文件和缓存，看清评分依据与影响，再决定怎么处理。</p>
       </div>
       <span class="ws-tag">试用</span>
     </a>
     <a class="ws-item" href="https://clean-disk.daoyuly.cn/">
       <div class="ws-item__main">
-        <h3>Clean Disk</h3>
-        <p>提前估算下一次工作的磁盘需求，试算剪辑、导出和归档方案。</p>
+        <h3><img src="/clean-disk/icon.svg" width="32" height="32" style="display:inline-block;vertical-align:middle;margin:0 8px 0 0" alt="">Clean Disk</h3>
+        <p>通过三组 Windows 示例，查看 C 盘剩余空间、近期新增文件和存放建议。</p>
       </div>
       <span class="ws-tag">交互演示</span>
     </a>
