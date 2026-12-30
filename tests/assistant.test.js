@@ -66,3 +66,13 @@ test('visitor intent takes priority over incidental location and polite wording'
     ['他在北京哪家公司工作', 'current'], ['他多大了', 'private']
   ]) assert.equal(ask(question).topic, topic, question);
 });
+
+test('broad questions about Daoyu tolerate common wording and typos without swallowing other intents', () => {
+  for (const question of ['刘道玉怎样样', '刘道玉怎么样？', '刘道玉怎样', '刘道玉这个人怎么样', '他人怎么样', '如何评价刘道玉？', '你觉得道玉怎么样呢？']) {
+    const result = ask(question);
+    assert.equal(result.topic, 'profile', question);
+    assert.match(result.answer, /UMU/);
+    assert.equal(result.sources[0].url, '/about/');
+  }
+  assert.equal(ask('刘道玉的工资怎么样').topic, 'private');
+});
