@@ -12,6 +12,7 @@ const statusLine = document.getElementById('status');
 const modes = { model: 'AI 生成 · Kimi', profile: '公开资料', smalltalk: '闲聊', fallback: '检索结果', notice: '拉哥提示' };
 const quota = document.getElementById('quota');
 const limit = document.getElementById('limit');
+const avatar = document.getElementById('lage-avatar');
 const examples = welcome.querySelectorAll('button');
 const greeting = welcome.querySelector('h2');
 const initialGreeting = greeting.textContent;
@@ -21,6 +22,27 @@ let resetAt = 0;
 let refreshTimer;
 let active;
 let expiry;
+let smileTimer;
+
+function updateAvatar() {
+  if (!avatar) return;
+  const typing = !input.readOnly && document.activeElement === input && input.value.trim();
+  avatar.dataset.state = smileTimer ? 'happy' : active ? 'thinking' : typing ? 'typing' : 'idle';
+}
+
+function stopSmiling() {
+  clearTimeout(smileTimer);
+  smileTimer = undefined;
+}
+
+function smile() {
+  if (!avatar) return;
+  stopSmiling();
+  smileTimer = setTimeout(() => {
+    smileTimer = undefined;
+    updateAvatar();
+  }, 2000);
+}
 
 // Use a site-local random identifier, without collecting browser characteristics.
 // The server's independent HttpOnly cookie also works with storage disabled.
@@ -75,6 +97,7 @@ function controls() {
   input.readOnly = !!active || reset.disabled || remaining === 0;
   input.placeholder = remaining === 0 ? '明天再来聊吧' : welcome.hidden ? '继续提问…' : '输入你想问的问题…';
   statusLine.classList.toggle('busy', !!active);
+  updateAvatar();
 }
 
 function status(message) {
@@ -84,6 +107,7 @@ function status(message) {
 
 function clearView(message) {
   clearTimeout(expiry);
+  stopSmiling();
   log.replaceChildren();
   welcome.hidden = false;
   input.value = '';
@@ -155,6 +179,7 @@ async function* events(body) {
 async function ask(message) {
   if (!message || active || reset.disabled || remaining === 0) return;
   clearTimeout(expiry);
+  stopSmiling();
   const run = new AbortController();
   active = run;
   welcome.hidden = true;
@@ -208,13 +233,19 @@ async function ask(message) {
     if (active === run) {
       active = null;
       if (!answered) input.value = message;
+      else smile();
       controls();
       armExpiry();
     }
   }
 }
 
-input.addEventListener('input', controls);
+input.addEventListener('focus', updateAvatar);
+input.addEventListener('blur', updateAvatar);
+input.addEventListener('input', () => {
+  stopSmiling();
+  controls();
+});
 input.addEventListener('keydown', event => {
   if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
     event.preventDefault();
@@ -231,6 +262,7 @@ for (const button of examples) {
 stop.addEventListener('click', () => active?.abort());
 reset.addEventListener('click', async () => {
   clearTimeout(expiry);
+  stopSmiling();
   active?.abort();
   active = null;
   reset.disabled = true;

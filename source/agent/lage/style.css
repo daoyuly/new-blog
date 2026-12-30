@@ -7,7 +7,7 @@ a,button { color:#115849 }
 a { text-underline-offset:5px }
 header a { text-decoration:none; font-weight:600 }
 main { margin-block:auto; padding:48px 0 64px; display:grid; grid-template-columns: 38% 56%; justify-content:space-between; align-items:center }
-.intro svg { width:clamp(140px,15vw,205px); display:block }
+.intro svg { width:min(100%,clamp(235px,23vw,296px)); display:block }
 h1 { font-size:clamp(28px,3.8vw,46px); line-height:1.25; letter-spacing:-.035em; margin:22px 0 14px }
 .intro p { font-size:17px; max-width:22em; color:#52625c; margin:0 0 22px }
 .intro a { font-size:14px }
@@ -38,7 +38,7 @@ small { line-height:1.55; text-align:center; color:#63746c; margin-top:12px; fon
 @media(max-width:760px) {
   header { padding:14px 0; font-size:14px }
   main { display:block; margin:0 auto; padding:18px 0 }
-  .intro svg { width:52px; float:left; margin-right:10px }
+  .intro svg { width:68px; float:left; margin:-6px 9px 0 0 }
   h1 { margin:0; font-size:22px; line-height:46px }
   .intro p { margin:10px 0 16px; font-size:14px; max-width:none }
   .intro a { display:none }
@@ -82,4 +82,39 @@ form button:not(:disabled):hover { background:#083f35 }
   h2 { font-size:16px }
   h1 { font-size:20px }
   small { font-size:11px }
+}
+
+/* The head nods around the collar; the waving paw pivots at the cuff. */
+.lage-head { animation:lage-breathe 4.6s ease-in-out infinite }
+.lage-tilt { transform-origin:146px 168px; transition:transform .32s ease }
+.lage-wave { transform-origin:48px 220px; animation:lage-wave 8s ease-in-out infinite }
+.lage-eyes { transform-origin:145px 107px; animation:lage-blink 5.1s linear infinite }
+.lage-gaze { transition:transform .25s ease }
+.lage-smile,.lage-dots { display:none }
+.lage-stars { animation:lage-glow 3s ease-in-out infinite }
+#lage-avatar[data-state="typing"] .lage-gaze { transform:translate(6px,3px) }
+#lage-avatar[data-state="typing"] .lage-tilt { transform:rotate(5deg) }
+#lage-avatar[data-state="thinking"] .lage-gaze { transform:translate(4px,7px) }
+#lage-avatar[data-state="thinking"] .lage-tilt { transform:translate(2px,5px) rotate(4deg) }
+#lage-avatar[data-state="thinking"] .lage-type { animation:lage-tap .25s alternate infinite }
+#lage-avatar[data-state="thinking"] .lage-wave { animation:none }
+#lage-avatar[data-state="thinking"] .lage-stars,
+#lage-avatar[data-state="happy"] .lage-eyes { display:none }
+#lage-avatar[data-state="thinking"] .lage-dots,
+#lage-avatar[data-state="happy"] .lage-smile { display:inline }
+.lage-dots circle { animation:lage-hop .94s ease-in-out infinite }
+.lage-dots circle:nth-child(2) { animation-delay:.14s }
+.lage-dots circle:nth-child(3) { animation-delay:.28s }
+#lage-avatar[data-state="happy"] .lage-wave { animation:lage-cheer .36s ease-in-out infinite alternate }
+#lage-avatar[data-state="happy"] .lage-tilt { animation:lage-nod .65s ease-in-out 2 }
+@keyframes lage-breathe { 50% { transform:translateY(3px) } }
+@keyframes lage-blink { 0%,42%,45%,79%,82%,100% { transform:scaleY(1) } 43.5%,80.5% { transform:scaleY(.08) } }
+@keyframes lage-wave { 0%,14%,100% { transform:rotate(0) } 3%,10% { transform:rotate(13deg) } 6.5% { transform:rotate(-7deg) } }
+@keyframes lage-glow { 50% { opacity:.56 } }
+@keyframes lage-tap { to { transform:translateY(-5px) } }
+@keyframes lage-hop { 0%,50%,100% { transform:translateY(0) } 25% { transform:translateY(-9px) } }
+@keyframes lage-cheer { from { transform:rotate(-9deg) } to { transform:rotate(15deg) } }
+@keyframes lage-nod { 50% { transform:translateY(6px) rotate(-4deg) } }
+@media(prefers-reduced-motion:reduce) {
+  #lage-avatar * { animation:none !important; transition:none !important }
 }

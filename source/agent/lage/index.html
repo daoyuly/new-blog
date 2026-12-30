@@ -16,15 +16,93 @@
 </header>
 <main>
 <section class="intro">
-<svg viewBox="0 0 460 400" fill="none" aria-hidden="true">
-<g transform="rotate(-9 186 150)">
-<path fill="#10594c" d="M90 42H275Q335 42 335 102V189Q335 249 275 249H155L72 306 86 249Q30 246 30 189V102Q30 42 90 42Z"/>
-<path d="M98 117H260M98 165H197" stroke="#d7f2cd" stroke-width="18" stroke-linecap="round"/>
-</g>
-<g transform="rotate(8 305 270)">
-<path fill="#ffd474" stroke="#f8f7f1" stroke-width="10" stroke-linejoin="round" d="M238 176H363Q426 176 426 239V270Q426 323 378 331L392 369 332 332H238Q175 332 175 269V239Q175 176 238 176Z"/>
-<g fill="#183e34"><circle cx="247" cy="254" r="13"/><circle cx="301" cy="254" r="13"/><circle cx="355" cy="254" r="13"/></g>
-</g></svg>
+  <svg id="lage-avatar" data-state="idle" viewBox="0 0 344 288" fill="none" stroke="#342b27" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" role="img" aria-label="戴着圆眼镜、坐在笔记本电脑前的小水獭拉哥">
+    <defs>
+      <linearGradient id="fur" x2="0" y2="1">
+        <stop stop-color="#eeb174"/><stop offset=".6" stop-color="#d48a52"/><stop offset="1" stop-color="#a96339"/>
+      </linearGradient>
+      <linearGradient id="cream" x2="0" y2="1">
+        <stop stop-color="#fff6dc"/><stop offset="1" stop-color="#ffdbab"/>
+      </linearGradient>
+      <linearGradient id="jacket" x2=".5" y2="1">
+        <stop stop-color="#338e75"/><stop offset="1" stop-color="#10594c"/>
+      </linearGradient>
+      <linearGradient id="laptop" x2="1" y2="1">
+        <stop stop-color="#548178"/><stop offset="1" stop-color="#254b46"/>
+      </linearGradient>
+      <path id="spark" d="M0-13Q2-2 12 0Q2 2 0 13Q-2 2-12 0Q-2-2 0-13Z"/>
+      <g id="eye">
+        <ellipse rx="8" ry="11" fill="#342b27"/>
+        <circle cx="2" cy="-4" r="3.2" fill="#fff"/>
+      </g>
+    </defs>
+    <ellipse cx="173" cy="266" rx="148" ry="11" stroke="none" fill="#1b4e40" opacity=".12"/>
+    <g class="lage-stars" fill="#ffce62" stroke="#af6e26" stroke-width="2.4">
+      <use href="#spark" transform="translate(27 90) scale(.83)"/>
+      <use href="#spark" transform="translate(285 67) scale(1.16)"/>
+      <use href="#spark" transform="translate(308 48) scale(.52)"/>
+    </g>
+    <g class="lage-dots" stroke="none" fill="#13604f">
+      <circle cx="273" cy="56" r="5"/><circle cx="292" cy="56" r="5"/><circle cx="311" cy="56" r="5"/>
+    </g>
+
+    <!-- Hoodie, cuffs and the waving paw -->
+    <path fill="url(#jacket)" d="M67 188C49 154 80 139 113 142L198 142Q243 144 226 187Q241 219 236 259Q143 272 70 259L56 224Z"/>
+    <path fill="#103f37" stroke="none" d="M75 170Q145 197 215 163Q185 199 151 201Q103 197 75 170Z"/>
+    <path d="M115 189L112 224M150 196V218" stroke="#fce9bf" stroke-width="4"/>
+    <path d="M111 222V228M150 217V223" stroke="#ffc452" stroke-width="6"/>
+    <path fill="url(#jacket)" d="M89 190Q75 187 57 198L33 222C38 257 75 278 98 248Q107 234 95 217"/>
+    <path d="M96 220L88 212" stroke-width="3"/>
+    <g class="lage-wave">
+      <path fill="url(#fur)" d="M24 214C18 201 8 187 15 181Q19 176 25 182Q23 168 31 168Q38 167 40 179Q43 170 49 173Q56 175 52 191Q64 180 68 190Q71 197 57 216L45 226Z"/>
+      <g stroke="none" fill="#80452f">
+        <ellipse cx="37" cy="200" rx="10" ry="8"/>
+        <circle cx="23" cy="190" r="3.1"/><circle cx="34" cy="182" r="3.2"/><circle cx="46" cy="186" r="3"/>
+      </g>
+      <path fill="#54aa8d" d="M22 217Q38 204 58 204Q64 205 67 218Q49 220 33 233Q23 230 22 217Z"/>
+      <path d="M35 210L40 221M47 207L51 217" stroke="#277863" stroke-width="3"/>
+    </g>
+
+    <g class="lage-head">
+      <g class="lage-tilt">
+        <g fill="url(#fur)">
+          <circle cx="65" cy="58" r="23"/><circle cx="218" cy="58" r="23"/>
+          <g fill="#914e37" stroke="none"><circle cx="65" cy="59" r="13"/><circle cx="218" cy="59" r="13"/></g>
+          <path d="M50 104C52 61 85 32 122 26L115 17Q129 15 139 22Q143 12 157 11L153 23C199 24 235 57 238 101C247 113 244 143 223 158C187 186 103 186 66 158C46 144 41 123 50 104Z"/>
+        </g>
+        <path d="M78 62Q92 44 117 39" stroke="#ffd199" stroke-width="6"/>
+        <path fill="url(#cream)" stroke="none" d="M54 124Q54 111 72 111Q92 114 124 110Q149 102 173 110L214 111Q233 110 236 123C237 150 202 175 146 175C92 175 54 152 54 124Z"/>
+        <g class="lage-face">
+          <path d="M92 74Q97 70 105 71M183 71Q191 70 196 74" stroke="#7b432f" stroke-width="4"/>
+          <g fill="#ed936e" stroke="none"><ellipse cx="82" cy="131" rx="13" ry="6"/><ellipse cx="208" cy="131" rx="13" ry="6"/></g>
+          <g stroke="#183d36" stroke-width="5">
+            <path d="M51 99L74 104M215 104L237 98M135 107Q144 101 154 107"/>
+            <g fill="#fffdf3" fill-opacity=".2"><circle cx="105" cy="106" r="31"/><circle cx="185" cy="106" r="31"/></g>
+          </g>
+          <path d="M85 97Q88 89 97 86M165 97Q169 89 177 86" stroke="#fff8d9" stroke-width="4"/>
+          <g class="lage-gaze" stroke="none">
+            <g class="lage-eyes"><use href="#eye" x="109" y="107"/><use href="#eye" x="189" y="107"/></g>
+            <path class="lage-smile" d="M99 110Q108 96 118 110M179 110Q188 96 198 110" stroke="#342b27" stroke-width="5"/>
+          </g>
+          <path fill="#fffbeb" stroke="none" d="M117 137C117 112 173 112 173 137Q171 153 145 153Q117 153 117 137Z"/>
+          <path d="M137 141Q145 157 153 141" fill="#f38472" stroke-width="3.3"/>
+          <path d="M145 131V137Q137 146 130 139M145 137Q153 146 160 139" stroke-width="3.5"/>
+          <path d="M134 124Q145 119 156 124Q157 131 145 134Q133 131 134 124Z" fill="#49362d" stroke-width="2"/>
+          <path d="M139 125L144 124" stroke="#b79880" stroke-width="2.5"/>
+          <path d="M71 137L41 134M73 143L48 151M219 137L249 134M217 143L242 151" stroke-width="2.8"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Computer and typing paw -->
+    <path class="lage-type" d="M105 250Q105 237 118 235L142 235Q154 238 154 252H106Z" fill="url(#fur)"/>
+    <path fill="#9bbcaf" d="M86 250H291Q290 265 275 265H102Q86 264 86 250Z"/>
+    <path fill="url(#laptop)" d="M147 252L168 191Q170 184 180 184H309Q319 184 316 194L297 251Q295 260 283 260H154Q145 260 147 252Z"/>
+    <path d="M308 190H181Q175 190 173 197L155 250" stroke="#a2c8b9" stroke-width="3"/>
+    <g transform="translate(232 222) skewX(-15)" stroke="#ffd271" stroke-width="5">
+      <path d="M-11-8L-21 0L-11 8M11-8L21 0L11 8M4-13L-4 13"/>
+    </g>
+  </svg>
   <h1>你好，我是拉哥</h1>
   <p>我是刘道玉的线上助理。想知道道玉做过什么、怎么做判断？我可以从他的项目和文章里找个例子。</p>
   <a href="https://www.daoyuly.cn/about/">了解刘道玉 ↗</a>
