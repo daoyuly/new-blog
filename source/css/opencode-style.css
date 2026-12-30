@@ -466,10 +466,9 @@ html.opencode-style #page-nav .page-number.current:hover {
   color: var(--oc-on-primary);
 }
 
-/* 仅约束文章的阅读列，图表、代码块仍可占满主体宽度。 */
+/* 文章、目录和图表共用站点主体宽度。 */
 html.opencode-style .article-type-post .article-header,
 html.opencode-style .article-type-post .article-entry > :is(p, h1, h2, h3, h4, h5, h6, ol, ul, blockquote):not(:has(img, svg, video)) {
-  max-width: 720px;
   margin-inline: auto;
   box-sizing: border-box;
   overflow-wrap: anywhere;
@@ -481,6 +480,14 @@ html.opencode-style .article-type-post .article-header {
 
 html.opencode-style .article-type-post .article-entry {
   line-height: 1.75;
+}
+
+@media (min-width: 960px) {
+  html.opencode-style .article-type-post .article-entry > p,
+  html.opencode-style .article-type-post .article-entry > blockquote p,
+  html.opencode-style .article-type-post .article-entry > :is(ul, ol) > li {
+    text-align: justify;
+  }
 }
 
 html.opencode-style .article-type-post .article-entry :is(h1, h2, h3, h4, h5, h6) {
@@ -499,7 +506,6 @@ html.opencode-style .reading-index {
   position: sticky;
   top: 57px;
   z-index: 10;
-  max-width: 720px;
   margin: 0 auto 16px;
   border-block: 1px solid var(--oc-hairline);
   background: var(--oc-canvas);
