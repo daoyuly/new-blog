@@ -15,7 +15,7 @@
       "src": "/worth-deleting(/index\\.html|/)?",
       "status": 308,
       "headers": {
-        "Location": "https://clean-disk.daoyuly.cn/"
+        "Location": "https://clear-disk.daoyuly.cn/"
       }
     },
     {
@@ -110,14 +110,14 @@
       }
     },
     {
-      "src": "/",
+      "src": "/(index\\.html)?",
       "has": [
         {
           "type": "host",
           "value": "clean-disk.daoyuly.cn"
         }
       ],
-      "dest": "/worth-deleting/index.html",
+      "dest": "/clean-disk/index.html",
       "headers": {
         "X-Product": "clean-disk"
       }
@@ -131,19 +131,6 @@
         }
       ],
       "dest": "/worth-deleting/$1",
-      "headers": {
-        "X-Product": "clean-disk"
-      }
-    },
-    {
-      "src": "/index\\.html",
-      "has": [
-        {
-          "type": "host",
-          "value": "clean-disk.daoyuly.cn"
-        }
-      ],
-      "dest": "/worth-deleting/index.html",
       "headers": {
         "X-Product": "clean-disk"
       }

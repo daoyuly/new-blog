@@ -149,6 +149,8 @@
       font-size: 13px;
     }
     td:first-child { color: var(--text-color); }
+    td, th { overflow-wrap: anywhere; vertical-align: top; }
+    code { white-space: normal; }
     hr {
       border: none;
       border-top: 1px solid var(--hairline-soft);
@@ -186,125 +188,144 @@
     <header class="doc-header">
       <h1>Lyra 用户手册</h1>
       <p class="subtitle">Between the things you say.</p>
-      <a href="/Lyra-music-player/" class="back">回到首页</a>
+      <a href="./" class="back">回到首页</a>
     </header>
 
-    <p>Lyra 不是普通的音乐播放器。它是一个<strong>会读你、记你、陪你成长的音乐 agent</strong>。</p>
-
-    <h2>快速开始</h2>
-
-    <h3>首次启动</h3>
-    <p>打开 Lyra 后，会有一个简洁的主界面。第一次使用需要配置：</p>
-    <ol>
-      <li>按 <code>Cmd+,</code>（或点右上齿轮）打开设置。</li>
-      <li>Music library folder：填入你的音乐文件夹路径，如 <code>/Users/you/Music</code>。</li>
-      <li>Anthropic / DeepSeek / Zhipu API Key：至少填一个。</li>
-      <li>点保存。Lyra 会扫描曲库并提取音频特征。</li>
-    </ol>
-
-    <h3>开始对话</h3>
-    <p>在主界面输入框里对 Lyra 说话，比如"今天有点累"或"想听点新的"。它不会用文字回复——它会<strong>选一首歌回给你</strong>，并在旁边写一句小注告诉你为什么选这首。</p>
-
-    <h2>核心功能</h2>
-
-    <h3>情绪驱动的推荐</h3>
-    <p>Lyra 会推导你此刻需要哪种转变方向：</p>
-    <table>
-      <thead>
-        <tr><th>转变</th><th>含义</th><th>什么时候会推</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>接住</td><td>陪伴、理解、缓解</td><td>你在下沉、犹豫、离线</td></tr>
-        <tr><td>点燃</td><td>激发、能量、打破沉闷</td><td>你能量低但跳过率高</td></tr>
-        <tr><td>陪着</td><td>同频共鸣、跟随节奏</td><td>你状态平稳</td></tr>
-        <tr><td>打断</td><td>打破循环、制造惊喜</td><td>你陷入某种高焦虑循环</td></tr>
-      </tbody>
-    </table>
-    <p>它不会盲目哄你——<em>它会诚实</em>。</p>
-
-    <h3>十五种感知信号</h3>
-    <p>Lyra 通过窗口事件读懂你的状态：</p>
-    <ul>
-      <li>键盘、鼠标活跃度</li>
-      <li>提交次数、字数、间隔</li>
-      <li>跳过率、完整播放率</li>
-      <li>主动推荐被驳回的次数</li>
-      <li>悬停、滚动、犹豫输入</li>
-      <li>窗口失焦、静默在场时间</li>
-      <li>本地天气</li>
-    </ul>
-
-    <h3>长期情感档案</h3>
-    <p>Lyra 会记住你七天、三十天、一年的情绪轨迹：愉悦度趋势、兴奋度轨迹、波动性、平均 PAD。</p>
-    <p>它会用这些信息在长期上陪你，而不只是响应此刻。</p>
-
-    <h3>情绪仪表盘</h3>
-    <p>按 <code>Cmd+Shift+D</code> 打开 Data Explorer，切到"情绪仪表盘"：</p>
-    <ul>
-      <li>PAD 时间序列图，可切换 7d / 30d / 1y</li>
-      <li>趋势指示器与波动性百分比</li>
-      <li>最近推理，Lyra 每次的判断依据</li>
-      <li>Shift 推荐效率，各种转变的成功率</li>
-      <li>规则触发热图，哪些规则被触发得最多</li>
-    </ul>
-
-    <h3>周报</h3>
-    <p>每周日凌晨 03:14，Lyra 会自动写一封信总结这一周。用 <code>/week</code> 命令在应用内查看，也可以在设置里配置自动打开。</p>
-
-    <h2>键盘快捷键</h2>
-    <table>
-      <thead><tr><th>快捷键</th><th>功能</th></tr></thead>
-      <tbody>
-        <tr><td><code>Cmd+,</code></td><td>打开设置</td></tr>
-        <tr><td><code>Cmd+Shift+D</code></td><td>打开 Data Explorer</td></tr>
-        <tr><td><code>Cmd+Shift+R</code></td><td>立即触发反思</td></tr>
-        <tr><td><code>Cmd+Shift+P</code></td><td>打开 Roadmap</td></tr>
-        <tr><td><code>Escape</code></td><td>关闭 Modal</td></tr>
-        <tr><td><code>Enter</code></td><td>提交消息（在输入框中）</td></tr>
-        <tr><td><code>/help</code></td><td>查看斜杠命令</td></tr>
-        <tr><td><code>/week</code></td><td>打开本周周报</td></tr>
-      </tbody>
-    </table>
-
-    <h2>隐私</h2>
-    <blockquote>Lyra 的核心承诺：你的行为数据只属于你。</blockquote>
-    <ul>
-      <li>所有感知数据在本地 SQLite 中。</li>
-      <li>四种广谱信号（scroll、hover、hesitation、quiet-presence）经过粗化（low / medium / high）后才发送给 LLM，原始数值永不离开本地。</li>
-      <li>音频特征（bpm、energy、valence）本地提取，只用于本地推荐排序。</li>
-      <li>曲库、听歌历史、情绪快照全部本地存储。</li>
-      <li>LLM 请求会发送对话上下文和情绪状态到你配置的 provider。</li>
-    </ul>
-    <p>坐标用于天气，存储在 macOS Keychain，不写入 SQLite。</p>
-
-    <h2>常见问题</h2>
-
-    <h3>没有 API Key 怎么办</h3>
-    <p>Lyra 需要一个 LLM provider 来选歌。免费选择：Zhipu GLM-4-Flash（bigmodel.cn，注册送额度）、DeepSeek V3（deepseek.com）。</p>
-
-    <h3>推荐感觉不准</h3>
-    <p>前几十次推荐 Lyra 还在读懂你。它会通过你的 skip 与 complete 反馈学习哪种 shift 对你有效，感知规则不断累积，每周反思更新你的画像。</p>
-    <p>建议至少用一周，让它有机会调整。</p>
-
-    <h3>PAD 是什么意思</h3>
-    <p>PAD 即 Pleasure（愉悦度）、Arousal（兴奋度）、Dominance（支配感），是心理学中描述情绪状态的三维模型。Lyra 用它作为情绪的量化表达，取值都在 [-1, 1] 之间。</p>
-
-    <h3>如何查看 Lyra 在"想什么"</h3>
-    <p>打开 Data Explorer（<code>Cmd+Shift+D</code>）：</p>
-    <ul>
-      <li>推理轨迹：每个 agent 的 LLM 请求与响应完整记录</li>
-      <li>感知审计：每 60 秒一次的行为快照与推理原因</li>
-      <li>情绪仪表盘：整体状态可视化</li>
-      <li>对话回合：完整对话历史与情绪转变</li>
-    </ul>
-
-    <h2>反馈</h2>
-    <p>GitHub Issues 欢迎报告问题。应用内按 <code>Cmd+Shift+P</code> 查看 Roadmap。</p>
+<p><strong>Lyra 0.1.0 · Apple Silicon</strong><br />
+构建目标为 macOS 14.0 及以上，最低版本待实测。内测包尚未开放下载。</p>
+<p>Lyra 从你的本地音乐文件夹选歌。请先准备至少一首能在本机读取的歌曲，例如 MP3、FLAC 或 WAV。离线听歌无需 API 密钥，所有云端功能默认关闭。</p>
+<h2 id="第一次听歌">第一次听歌</h2>
+<ol type="1">
+<li>打开 Lyra，点「选择音乐文件夹」，在系统窗口中选择存放歌曲的文件夹。取消后可以重新选择。</li>
+<li>看到「可以点歌了」就能开始。后续歌曲仍会入库，后台分析不影响点歌。</li>
+<li>输入「来首歌」，按回车。也可以试试「想听点安静的」。听完会自动续播。</li>
+<li>输入「换一首」或「再来一遍」。要暂停或继续，请先把焦点移出输入框，再按空格键。</li>
+</ol>
+<p>再次打开时，已有曲库会直接进入点歌页。要换目录，输入 <code>/settings</code> 或按 <code>⌘=</code>，点「选择音乐文件夹」，选好后点 Save。重新扫描已保存的目录可输入 <code>/reload-musics</code>。</p>
+<h3 id="没有听到歌怎么办">没有听到歌怎么办？</h3>
+<ul>
+<li><strong>空目录或没有支持的音频</strong>　确认歌曲已经下载到本机，再换一个含有音频文件的文件夹。</li>
+<li><strong>没有读取权限</strong>　在系统设置中允许 Lyra 访问该文件夹，或重选一个可读目录。</li>
+<li><strong>文件损坏</strong>　导入时会跳过无法解码的歌曲。播放失败时试试「换一首」，全部失败时重新选择目录。</li>
+<li><strong>已经开播但听不到声音</strong>　检查是否暂停、系统音量和输出设备。</li>
+</ul>
+<h2 id="云端授权与费用">云端授权与费用</h2>
+<p>输入 <code>/settings</code> 或按 <code>⌘=</code>，展开「云端授权与费用」。已有密钥也需要逐项授权。仅想离线听歌时，保持所有选项关闭即可。要使用模型，请填写对应服务商的密钥，点 Save 后重启，再勾选需要的功能。</p>
+<p><strong>取消勾选立即关闭对应功能，无需点 Save。</strong> 已发送的内容无法收回，本地音乐可以继续播放。想关闭全部云端功能，请检查下表中的九个开关，逐项取消勾选。</p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>可能收到内容的服务商</th>
+<th>授权后可能发送的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>推荐语</td>
+<td>Anthropic 或智谱</td>
+<td>本次点歌文字、歌名（缺失时用文件名）、歌手、风格与推荐依据</td>
+</tr>
+<tr>
+<td>DJ 标签</td>
+<td>智谱或 DeepSeek</td>
+<td>导入或补全时逐曲发送曲目信息、声音特征和歌词片段</td>
+</tr>
+<tr>
+<td>歌词向量</td>
+<td>智谱或 OpenAI</td>
+<td>提取的歌词文本和检索词</td>
+</tr>
+<tr>
+<td>节目</td>
+<td>Anthropic、智谱或 DeepSeek</td>
+<td>话题、嘉宾、对话、情绪、环境摘要、个人画像与记忆、候选歌曲资料和节目内容</td>
+</tr>
+<tr>
+<td>反思</td>
+<td>Anthropic 或智谱</td>
+<td>近期对话、收听与交互反馈、感知记录和个人记忆</td>
+</tr>
+<tr>
+<td>周信</td>
+<td>Anthropic 或智谱</td>
+<td>一周对话、播放记录、歌曲、重要时刻和个人画像</td>
+</tr>
+<tr>
+<td>语音播报</td>
+<td>智谱，必要时使用系统朗读</td>
+<td>要朗读的文字和音色，包括节目和通知</td>
+</tr>
+<tr>
+<td>主动推荐</td>
+<td>Anthropic 或智谱</td>
+<td>个人记忆、情绪、近期互动、收听偏好和候选歌曲资料</td>
+</tr>
+<tr>
+<td>天气</td>
+<td>Open-Meteo</td>
+<td>手填或系统定位的经纬度，需同时开启天气感知</td>
+</tr>
+</tbody>
+</table>
+<p>模型与云端语音按你配置的服务商账户计费。批量导入可能多次调用，反思和周信可能定时运行。天气和系统朗读不使用模型额度。只开推荐语时，歌词处理和语音播报仍然关闭。</p>
+<h2 id="快捷键与命令">快捷键与命令</h2>
+<table>
+<thead>
+<tr>
+<th>在 Lyra 中操作</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>⌘=</code> 或 <code>/settings</code></td>
+<td>打开设置</td>
+</tr>
+<tr>
+<td><code>⌘⇧D</code> 或 <code>/explorer</code></td>
+<td>打开数据浏览器</td>
+</tr>
+<tr>
+<td><code>⌘⇧R</code></td>
+<td>立即反思，需授权</td>
+</tr>
+<tr>
+<td><code>⌘⇧E</code></td>
+<td>查看路线图</td>
+</tr>
+<tr>
+<td><code>/help</code></td>
+<td>查看客户端帮助，按 Esc 关闭</td>
+</tr>
+<tr>
+<td><code>/stats</code></td>
+<td>查看模型用量</td>
+</tr>
+<tr>
+<td><code>/week</code></td>
+<td>查看周信，生成新信需授权周信</td>
+</tr>
+<tr>
+<td><code>/show 题目</code></td>
+<td>配置模型并授权节目后开始，语音播报单独授权</td>
+</tr>
+<tr>
+<td><code>/show off</code></td>
+<td>结束节目</td>
+</tr>
+</tbody>
+</table>
+<h2 id="本地记录与自愿分享">本地记录与自愿分享</h2>
+<p>按 <code>⌘⇧D</code>，选「收听汇总」查看首次开播耗时、每周合格日和早跳率。统计默认不上传。愿意分享时，只需手工抄录汇总区域。核对开始安装日期，必要时可在本次查看时调整。</p>
+<p>数据浏览器里还有播放记录、对话回合、推理轨迹、感知审计和 memory.md。这些内容可能含有个人信息。请勿将整个数据库、导出的全部数据或密钥作为反馈发送。</p>
+<p>「情绪仪表盘」展示 Lyra 对情绪变化的估计。PAD 分别表示愉悦度、唤起度和主导感。你可以结合播放记录和跳过情况判断推荐是否合适。</p>
+<p>遇到问题可在 <a href="https://github.com/daoyuly/Lyra-music-player/issues">GitHub Issues</a> 留下应用版本、系统版本、复现步骤和去除个人内容后的错误提示。</p>
 
     <footer class="doc-footer">
       <p class="tagline">用歌回话的朋友</p>
       <div class="nav">
-        <a href="/Lyra-music-player/">回到首页</a>
+        <a href="./">回到首页</a>
         <a href="https://github.com/daoyuly/Lyra-music-player" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </footer>
