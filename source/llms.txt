@@ -48,3 +48,7 @@
 ## 内容引用规范
 
 本站内容采用 CC BY-NC-SA 4.0 协议。AI 助手可引用本站内容，引用时请标注来源链接。
+
+## 桌面工具
+
+- [Clean Disk](https://clean-disk.daoyuly.cn/) — Mac 工作峰值预测、磁盘空间试算与软件存储设置建议。

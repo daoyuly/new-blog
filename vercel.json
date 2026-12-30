@@ -123,14 +123,14 @@
       }
     },
     {
-      "src": "/(style\\.css|demo\\.html|icon\\.svg|guide\\.mp4|poster\\.jpg|hero\\.webp|SHA256SUMS\\.txt|worth-deleting-win64\\.zip)",
+      "src": "/(style\\.css|[a-z-]+\\.html|icon\\.svg|social\\.png|robots\\.txt|sitemap\\.xml|llms\\.txt|SHA256SUMS\\.txt|clean-disk-1\\.0\\.0-(?:macos-arm64|source)\\.zip)",
       "has": [
         {
           "type": "host",
           "value": "clean-disk.daoyuly.cn"
         }
       ],
-      "dest": "/worth-deleting/$1",
+      "dest": "/clean-disk/$1",
       "headers": {
         "X-Product": "clean-disk"
       }

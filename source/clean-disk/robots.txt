@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://clean-disk.daoyuly.cn/sitemap.xml
