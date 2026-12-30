@@ -12,6 +12,16 @@
   ],
   "routes": [
     {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^clean-disk\\.daoyuly\\.cn$"
+        }
+      ],
+      "dest": "/public/worth-deleting/$1"
+    },
+    {
       "src": "/atom\\.xml",
       "headers": {
         "Content-Type": "application/atom+xml; charset=utf-8",
