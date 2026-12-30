@@ -12,6 +12,11 @@
   ],
   "routes": [
     {
+      "src": "/2026/clean-disk-mac-storage-planning(/index\\.html|/)?",
+      "status": 308,
+      "headers": { "Location": "https://www.daoyuly.cn/2026/clean-disk-windows-storage/" }
+    },
+    {
       "src": "/worth-deleting(/index\\.html|/)?",
       "status": 308,
       "headers": {
@@ -123,7 +128,7 @@
       }
     },
     {
-      "src": "/(style\\.css|[a-z-]+\\.html|icon\\.svg|social\\.png|robots\\.txt|sitemap\\.xml|llms\\.txt|SHA256SUMS\\.txt|clean-disk-1\\.0\\.0-(?:macos-arm64|source)\\.zip)",
+      "src": "/(style\\.css|icon\\.svg|social\\.png|robots\\.txt|sitemap\\.xml|llms\\.txt)",
       "has": [
         {
           "type": "host",

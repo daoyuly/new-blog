@@ -1,8 +1,6 @@
-# Clean Disk 1.0.0
+# Clean Disk
 
-> Mac 上的工作峰值预测与磁盘规划工具。应用只读分析用户指定的目录，不自动移动、删除或改写工作文件。
+Windows 10 / 11 x64 系统盘空间分析和使用规划助手，当前为预览版。官网只演示虚构数据，不读取电脑。尚未开放下载。
 
-- [官网与下载](https://clean-disk.daoyuly.cn/) — 适用于 macOS 14+ 的 Apple Silicon 应用包，未获 Apple 公证；另有 Python 3.10+ 源码包。
-- [空间试算](https://clean-disk.daoyuly.cn/#try) — 根据手填的数字比较本机和外接盘。网页不扫描磁盘。
-- [使用指南](https://clean-disk.daoyuly.cn/#guide) — 用户标记任务开始和结束，三次同类有效记录用于估计峰值。
-- [剪辑工作示例](https://www.daoyuly.cn/2026/clean-disk-mac-storage-planning/) — 预计缺口和同时占用的计算方法。
+- [三个使用场景](https://clean-disk.daoyuly.cn/#example)
+- [如何推算剩余天数](https://clean-disk.daoyuly.cn/#how)

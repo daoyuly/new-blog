@@ -1,5 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="17" fill="#096651"/>
-  <circle cx="32" cy="32" r="19" fill="none" stroke="#a5f4cb" stroke-width="7" stroke-linecap="round" stroke-dasharray="93 27" transform="rotate(-35 32 32)"/>
-  <circle cx="32" cy="32" r="5.5" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img">
+  <title>Clean Disk</title>
+  <defs>
+    <linearGradient id="case" x1=".28" y1="0" x2=".65" y2="1">
+      <stop stop-color="#4ee4bd"/><stop offset=".48" stop-color="#00aa89"/><stop offset="1" stop-color="#00705f"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#064941"/><stop offset="1" stop-color="#022c2a"/>
+    </linearGradient>
+    
+  </defs>
+  <path fill="url(#case)" d="M6 184Q6 175 9 165L39 51Q46 25 73 25H183Q210 25 217 51L247 165Q250 175 250 184V196H6Z"/>
+  <path fill="none" stroke="white" stroke-opacity=".36" stroke-width="3" d="M12 161L42 52Q48 28 73 28H183Q208 28 214 52L244 161"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M61 73l10 10 22-24" stroke="#baffbd" stroke-width="13"/>
+    <circle cx="72" cy="121" r="12" stroke="white" stroke-width="8"/>
+    <path d="M117 73h71M112 121h54" stroke="white" stroke-width="15"/>
+  </g>
+  <rect x="7" y="158" width="242" height="69" rx="31" fill="#fff" opacity=".32"/>
+  <rect x="6" y="161" width="244" height="70" rx="31" fill="url(#edge)"/>
+  <path d="M36 196h99" stroke="#022c2a" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="210" cy="196" r="10" fill="#adffb3"/>
 </svg>

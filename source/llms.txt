@@ -51,4 +51,4 @@
 
 ## 桌面工具
 
-- [Clean Disk](https://clean-disk.daoyuly.cn/) — Mac 工作峰值预测、磁盘空间试算与软件存储设置建议。
+- [Clean Disk](https://clean-disk.daoyuly.cn/) — Windows 系统盘空间趋势与下载位置建议，提供交互预览。

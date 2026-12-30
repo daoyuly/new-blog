@@ -3,166 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clean Disk － Mac 磁盘空间规划与工作峰值预测</title>
-<meta name="description" content="在 Mac 上记录工作目录的空间变化，估算下次剪辑的峰值，比较本机和外接盘的写入方案。免费，本机运行，不自动移动或删除文件。">
+<title>Clean Disk · C 盘还能用多久？Windows 磁盘空间分析与规划</title>
+<meta name="description" content="Clean Disk 帮你看懂 Windows 系统盘还剩多少空间、近 7 天新建文件占了多少空间，以及何时可能只剩 15 GB。在线切换三种示例，不用填写，不扫描电脑。">
 <link rel="canonical" href="https://clean-disk.daoyuly.cn/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:site_name" content="Clean Disk">
-<meta property="og:title" content="Clean Disk · 开工之前，先算好空间。">
-<meta property="og:description" content="用 Mac 上的工作记录预估下一次的磁盘需求，提前安排素材、预览和成片。">
-<meta property="og:url" content="https://clean-disk.daoyuly.cn/">
-<meta property="og:image" content="https://clean-disk.daoyuly.cn/social.png">
-<meta property="og:image:alt" content="Clean Disk · Mac 磁盘空间规划助手">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f8faf6">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://clean-disk.daoyuly.cn/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Clean Disk">
+<meta property="og:title" content="Clean Disk · C 盘还能用多久？">
+<meta property="og:description" content="看看最近的空间用在了哪里，提前安排下一次下载。适用于 Windows 10 / 11 x64 的产品预览。">
+<meta property="og:image" content="https://clean-disk.daoyuly.cn/social.png">
+<meta property="og:image:alt" content="Clean Disk · Windows 磁盘空间规划助手">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6faf6">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Clean Disk","url":"https://clean-disk.daoyuly.cn/","image":"https://clean-disk.daoyuly.cn/social.png","operatingSystem":"macOS 14+ (Apple Silicon)","applicationCategory":"UtilitiesApplication","description":"本地观察工作目录变化，预测磁盘空间峰值，比较本机和外接盘写入方案。","softwareVersion":"1.0.0","inLanguage":"zh-CN","downloadUrl":"https://clean-disk.daoyuly.cn/clean-disk-1.0.0-macos-arm64.zip","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Clean Disk 交互示例","url":"https://clean-disk.daoyuly.cn/","inLanguage":"zh-CN","applicationCategory":"UtilitiesApplication","description":"通过三组模拟数据了解 Windows 系统盘余量预测和文件存放建议。","browserRequirements":"JavaScript","image":"https://clean-disk.daoyuly.cn/social.png","about":{"@type":"SoftwareApplication","name":"Clean Disk","operatingSystem":"Windows 10 x64, Windows 11 x64","applicationCategory":"UtilitiesApplication"}}
 </script>
 </head>
 <body id="top">
-<header><nav class="wrap" aria-label="主导航">
-<a class="brand" href="#top"><img src="icon.svg" width="35" height="35" alt="">Clean Disk</a>
-<div class="links"><a href="#try">空间试算</a><a href="#guide">使用指南</a><a href="#faq">常见问题</a></div>
-<a class="navcta" href="#download">免费下载 <span aria-hidden="true">↓</span></a>
-</nav></header>
+<header>
+<nav class="wrap" aria-label="主导航">
+<a class="logo" href="#top"><img src="icon.svg" alt="" width="35" height="35">Clean Disk</a>
+<div class="links"><a href="#example">看示例</a><a href="#how">怎么算的</a><a href="#questions">常见问题</a></div>
+<a class="version" href="#version">Windows 预览版 <span>↘</span></a>
+</nav>
+</header>
 <main>
-<div class="wash"><div class="hero wrap">
+<section class="hero">
+<div class="wrap">
 <div class="intro">
-<div class="kicker"><i></i>Mac 磁盘空间规划助手</div>
-<h1>开工之前，<br><em>先算好空间。</em></h1>
-<p>素材放得下，导出时却写不进？Clean Disk 从你每次工作的空间变化，预估下次高峰需要多少容量，帮你提前选好写入位置。</p>
-<div class="actions"><a class="btn" href="#download"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>下载 Mac 版</a><a class="textlink" href="#try">用我的数字试算 <span>↘</span></a></div>
-<small>免费 · Apple Silicon · macOS 14 及以上</small>
+<h1>C 盘还能用<em>多久？</em></h1>
+<p>用 Clean Disk 看看最近哪些文件夹多了文件，<br>估算什么时候空间会吃紧，告诉你下一次下载可以放在哪儿。</p>
 </div>
-<div class="visual">
-<div class="window">
-<div class="titlebar"><span class="lights" aria-hidden="true"></span>周五剪辑 <span class="sample">示例</span></div>
-<div class="preview">
-<div class="ringarea">
-<svg viewBox="0 0 250 250" aria-hidden="true">
-<circle cx="125" cy="125" r="120" fill="none" stroke="#c5d6cd" stroke-width="5" stroke-dasharray="1.5 6.04"/>
-<g fill="none" stroke-width="22" transform="rotate(-90 125 125)">
-<circle cx="125" cy="125" r="97" stroke="#edf2ed"/>
-<circle cx="125" cy="125" r="97" stroke="#0a7158" stroke-dasharray="400 610"/>
-<circle cx="125" cy="125" r="97" stroke="#94e2b9" stroke-dasharray="116 610" stroke-dashoffset="-406"/>
-<circle cx="125" cy="125" r="97" stroke="#d9eee3" stroke-dasharray="75 610" stroke-dashoffset="-528"/>
-</g></svg>
-<div><small>本机预计剩余</small><strong>25 <span>GB</span></strong></div>
-</div>
-<div class="key"><b>本机空闲 75 GB</b>
-<div><i></i>素材与预览 <b>50</b></div>
-<div><i></i>希望保留 <b>15</b></div>
-<div><i></i>额外余量 <b>10</b></div></div>
-</div>
-<div class="compare"><div>全部写在本机<strong>还差 20 GB</strong></div><span aria-hidden="true">→</span><div>成片直写外接盘<strong>满足保留要求</strong></div></div>
-</div>
-<div class="drive"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="6" width="30" height="28" rx="5"/><path d="M5 22h30M11 28h5"/><circle cx="28" cy="28" r="1.2" fill="#adf6be"/></svg><div>成片 · 外接盘 <strong>30 GB</strong></div></div>
-</div>
-</div></div>
-
-<section id="try" class="wrap block">
-<div class="section-label">空间试算</div>
-<h2>这次导出，放在哪块盘？</h2>
-<p>填写高峰时同时存在的新增量。网页只用下方数字计算，不会读取你的磁盘。</p>
-<div class="lab">
-<form id="calc">
-<div class="between"><h3>本次工作 <small>单位 GB</small></h3><button type="reset">恢复示例 ↺</button></div>
-<div class="fields">
-<label>本机空闲<input type="number" value="75" id="free" required></label>
-<label>外接盘空闲<input type="number" value="120" id="ext" required></label>
-<label>新增素材和预览<input type="number" value="50" id="media" required></label>
-<label>新增成片<input type="number" value="30" id="out" required></label>
-<label>每块盘希望保留<input type="number" value="15" id="keep" required></label>
-</div>
-<label class="switch"><input id="direct" type="checkbox" checked>软件支持把成片直接写到独立外接盘</label>
-</form>
-<div class="results" aria-live="polite" aria-atomic="true">
-<noscript>请启用 JavaScript 进行交互试算。</noscript>
-<div id="summary">正在试算…</div>
-<div id="options">
-<div class="option"><div class="between"><b>全部写在本机</b><strong id="a"></strong></div><p id="adesc"></p></div>
-<div class="option"><div class="between"><b>成片直写外接盘</b><strong id="b"></strong></div><p id="bdesc"></p></div>
+<div id="example">
+<div class="pick">
+<span>选个场景试试</span>
+<div role="group" aria-label="切换模拟场景">
+<button aria-pressed="true" data-case="low">快满了</button>
+<button aria-pressed="false" data-case="ok">空间够用</button>
+<button aria-pressed="false" data-case="new">第一次分析</button>
 </div>
 </div>
+<article class="panel low" id="case" aria-live="polite" aria-atomic="true">
+<div class="result">
+<div class="eyebrow"><i></i><span id="tag">需要留意</span></div>
+<h2 id="verdict">约 5 天后，C 盘可能只剩 15 GB</h2>
+<p id="why">过去 7 天，空闲空间从 39 GB 降到 25 GB，平均每天少 2 GB。按这个速度，再过 5 天就会用掉 10 GB。</p>
+<div class="advice">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9a6 6 0 0 1 6 6v7m-5-5 5 5 5-5"/></svg>
+<div><h3 id="action">下次下载大文件，先换个盘</h3>
+<p id="tip">「下载」里近 7 天新建的文件占了 12 GB。如果 D 盘空间充足，下次下载时可以选择 D 盘，现有文件先不用动。</p></div>
 </div>
-<small class="fine">若软件会先在本机生成完整成片，请取消勾选。实际峰值还会受临时文件和其他程序写入影响。</small>
+</div>
+<div class="chart">
+<div class="drive"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="20" height="7" rx="2"/><path d="M2 15 5 5h14l3 10M6 16.5h1m3 0h1"/></svg>系统盘 C: <span>示例数据</span></div>
+<div class="value"><b id="now">25</b> GB <small>当前可用</small></div>
+<div class="meter" aria-hidden="true"><div id="safe"></div><div id="extra"></div></div>
+<div class="legend"><span>希望留出 <b>15 GB</b></span><span>还能用 <b id="left">10 GB</b></span></div>
+<div class="folder">
+<svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9V6h10l3 4h13v16H3V9z" fill="#d9efe0"/><path d="M3 11h26"/></svg>
+<div><strong id="folder">下载</strong><small>近 7 天新建文件</small></div>
+<b id="amount">12 GB</b>
+</div>
+</div>
+</article>
+<noscript>如需切换示例，请启用 JavaScript。</noscript>
+<div class="caption">以上是虚构示例，网页不会扫描你的电脑。</div>
+</div>
+</div>
 </section>
-
-<div class="band"><section id="guide" class="wrap block">
-<div class="section-label">使用指南</div>
-<h2>让每次工作都能帮到下一次。</h2>
+<section class="wrap how" id="how">
+<h2>点一次「分析」，会看到什么？</h2>
 <div class="steps">
-<article><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M6 17V9h15l5 6h20v27H6V17h19"/><path d="M21 29h10m-5-5v10"/></svg><h3>01　选好工作目录</h3><p>为每周剪辑选中素材、预览和导出目录。给工作起一个固定名称，点击「开始观察」。</p></article>
-<article><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M5 8v35h42M8 34l10-11 8 6L43 9"/><circle cx="43" cy="9" r="4" fill="currentColor"/></svg><h3>02　记下工作高峰</h3><p>照常工作，应用每分钟采样。完成时手动结束，记录是否因空间不足而中断。三次同名完整记录后即可参考历史峰值。</p></article>
-<article><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="5" y="7" width="42" height="15" rx="4"/><rect x="5" y="30" width="42" height="15" rx="4"/><path d="M12 14h6m-6 23h6M33 14l2 2 5-5m-7 26 2 2 5-5"/></svg><h3>03　安排下一次写入</h3><p>出现每周重复的模式时，查看页面提示。比较两块盘的余量，照清单手动调整导出位置。原计划够用时，保持原样就好。</p></article>
+<article><span>01</span><h3>空间用在哪儿了</h3><p>每次点击分析，应用都会查看本机的桌面、下载、文档、图片和视频这五个文件夹。每个文件夹都列出总大小，以及近 7 天新建的文件占了多少空间。</p></article>
+<article><span>02</span><h3>多久会接近 15 GB</h3><p>应用按天记录分析时系统盘还剩多少空间。记录足够后，比较这段时间一共少了多少空间，算出平均每天少多少，再估算何时会到 15 GB。</p></article>
+<article><span>03</span><h3>下次可以怎么放</h3><p>如果最近下载的大文件多，先把新下载放到空间充足的其他盘。经常剪视频，也可以在导出时换个保存位置。空间够用，就照常使用。</p></article>
 </div>
-<div class="note"><strong>不知道去哪里改设置？</strong><p>主动点击软件探测后，Clean Disk 会检查常见软件的安装情况和部分配置，给出手动操作指引。它不会替你修改应用设置。</p></div>
-</section></div>
-
-<section id="download" class="wrap block">
-<div class="download"><div>
-<img src="icon.svg" width="60" height="60" alt="">
-<h2>下载 Clean Disk</h2><p>1.0.0 · 免费 · Apple Silicon · macOS 14+</p>
-<a class="btn" href="clean-disk-1.0.0-macos-arm64.zip" download>下载 Mac 版 ZIP <span>↓</span></a>
-<div class="files"><a download href="clean-disk-1.0.0-source.zip">下载源码包</a><a href="SHA256SUMS.txt">SHA-256 校验值</a></div>
-</div>
-<div><h3>打开与退出</h3>
-<p>解压并打开 Clean Disk.app。应用已内置运行环境，界面会在本机浏览器打开。要结束服务，请从 Mac 菜单栏中选择「退出并停止观察」。</p>
-<p class="warning"><strong>安装前请留意</strong><br>此版本仅做本地临时签名，尚未通过 Apple 公证。macOS 可能拦截启动，不建议绕过系统安全限制。</p>
-<p>从源码运行需 Python 3.10 或更高版本。解压后在源码目录执行 <code>python3 server.py</code>。</p></div></div>
 </section>
-<section class="wrap faq" id="faq">
-<div><div class="section-label">隐私与使用边界</div><h2>常见问题</h2></div>
+<section id="questions" class="wrap faq">
+<h2>常见问题</h2>
 <div>
-<details open><summary>它会自动清理我的文件吗？</summary><p>不会。Clean Disk 只提供试算、观察和操作指引。它不会自动移动或删除工作文件，也不会替你预占磁盘空间。</p></details>
-<details><summary>哪些数据会留在电脑上？</summary><p>目录观察统计占用变化，不读取工作文件正文。目录路径、活动名称和记录保存在本机 <code>~/Library/Application Support/Clean Disk/</code>。可在应用内清除历史。软件探测需主动点击，可能读取部分应用配置。</p></details>
-<details><summary>为什么用浏览器打开？数据会上传吗？</summary><p>应用在 Mac 上启动本地服务，由浏览器显示界面。服务仅监听 127.0.0.1，工作记录不会发送到本网站。请只在可信的本机账户环境使用。</p></details>
-<details><summary>刚安装，还没有历史记录怎么办？</summary><p>直接手填预计新增量即可。例如整理照片时，可以把新导入的原片和预览算在一起，再单独填写要导出的成品大小。已有文件已经体现在当前空闲空间里，不必重复计算。</p></details>
-<details><summary>预测能保证导出成功吗？</summary><p>不能。每分钟采样可能漏掉短暂的占用高峰，项目规模和其他程序的写入也会变化。开工前请刷新余量并检查目标盘可写。如果看不到目标盘，请确认它已挂载并且是可识别的独立外接卷。</p></details>
+<details open><summary>第一次分析，为什么没有剩余天数？</summary><p>一次只能看到现在还剩多少，无法知道每天用掉多少。照常使用电脑，过些天再点分析。最近 30 天内至少要有 3 个不同日期的记录。应用用第一天和最后一天的空闲空间之差，除以相隔天数。只有平均每天的空闲空间在减少，才会估算还能用多少个整天。</p></details>
+<details><summary>剩 15 GB 就不能用了吗？</summary><p>15 GB 是这款工具用来提醒你提前做安排的参考值。到这条线时，仍有 15 GB 可用。如果马上要下载一个更大的文件，请先核对当前空闲空间。</p></details>
+<details><summary>为什么下载了 12 GB，C 盘却少了 14 GB？</summary><p>12 GB 只统计「下载」里近 7 天新建、目前仍在的文件。14 GB 是整个系统盘空闲空间的变化，还受其他文件夹、应用更新和文件删除等影响。预测用的是整个系统盘的变化。</p></details>
+<details><summary>应用会读文件内容，或者帮我删文件吗？</summary><p>应用在本机统计文件大小和创建时间，不读文件正文，不自动移动或删除文件，也不会替你更改软件设置。保存位置由你自己选择。</p></details>
 </div>
+</section>
+<section id="version" class="wrap status">
+<div><h2>Windows 预览版</h2><p>面向 Windows 10 / 11 x64。尚未完成 Windows 真机验证，暂不提供公开下载。</p></div>
+<a href="#example">再看一次示例 ↑</a>
 </section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#top"><img src="icon.svg" width="27" height="27" alt="">Clean Disk</a><a href="#top">返回顶部 ↑</a></div></footer>
+<footer class="wrap"><a class="logo" href="#top"><img src="icon.svg" alt="" width="26" height="26">Clean Disk</a><a href="#top">返回顶部 ↑</a></footer>
 <script>
-const el = id => document.getElementById(id)
-const fields = [...document.querySelectorAll('input[type=number]')]
-for (const field of fields) {
-  field.min = '0'
-  field.max = '10000000'
-  field.step = '0.01'
-}
-const fmt = value => Number((value/100).toFixed(2)).toLocaleString('zh-CN')+' GB'
-const left = value => value < 0 ? '写不下 '+fmt(-value) : '剩余 '+fmt(value)
-function show(id, label, valid, detail) {
-  el(id).textContent = label
-  el(id).className = valid ? 'good' : 'warn'
-  el(id+'desc').textContent = detail
-}
-function calculate() {
-  const valid = fields.every(field => field.validity.valid)
-  el('options').hidden = !valid
-  if (!valid) {
-    el('summary').textContent = '请填入 0 至 1000 万之间的数字，最多两位小数。'
-    return
+const byId = id => document.getElementById(id)
+const examples = {
+  low: {
+    tag:'需要留意',verdict:'约 5 天后，C 盘可能只剩 15 GB',
+    why:'过去 7 天，空闲空间从 39 GB 降到 25 GB，平均每天少 2 GB。按这个速度，再过 5 天就会用掉 10 GB。',
+    action:'下次下载大文件，先换个盘',
+    tip:'「下载」里近 7 天新建的文件占了 12 GB。如果 D 盘空间充足，下次下载时可以选择 D 盘，现有文件先不用动。',
+    now:25,folder:'下载',amount:'12 GB'
+  },
+  ok: {
+    tag:'空间够用',verdict:'照常使用，暂时不用整理',
+    why:'过去 7 天，C 盘空闲空间从 112 GB 降到 105 GB，平均每天少 1 GB。按这个速度，约 90 天后才会剩下 15 GB。',
+    action:'这次视频可以照常导出',
+    tip:'留出 15 GB 后，还有 90 GB 可用。如果这次导出连同临时文件预计需要 20 GB，就不必另找地方。',
+    now:105,folder:'视频',amount:'6 GB'
+  },
+  new: {
+    tag:'第一次分析',verdict:'C 盘还剩 60 GB，暂时无法预估天数',
+    why:'今天是第一条记录。可以看到哪些文件夹最近多了文件，但还不知道整个 C 盘每天少多少空间。',
+    action:'先照常用，过几天再分析',
+    tip:'「图片」里近 7 天新建的文件占了 8 GB。最近 30 天内有了至少 3 天的记录，就能比较系统盘空间变化的速度。',
+    now:60,folder:'图片',amount:'8 GB'
   }
-  const [free, ext, media, out, keep] = fields.map(field => Math.round(field.valueAsNumber*100))
-  const direct = el('direct').checked
-  const local = free-media-out, home = free-media, target = ext-out
-  const gap = Math.max(0, keep-local)
-  show('a', gap ? '还差 '+fmt(gap) : '可行', !gap, '本机'+left(local)+'，计划保留 '+fmt(keep)+'。')
-  const viable = direct && home>=keep && target>=keep
-  const failures = [home<keep ? '本机差 '+fmt(keep-home) : '', target<keep ? '外接盘差 '+fmt(keep-target) : ''].filter(Boolean)
-  show('b', direct ? viable ? '可行' : '余量不足' : '未启用', viable,
-    direct ? '本机'+left(home)+'，外接盘'+left(target)+'。'+failures.join('，') : '按全部写在本机估算。')
-  el('summary').textContent = !gap ? '按原计划写在本机即可' : viable ? '建议将成片直写外接盘' : '建议调整规模或错开写入'
 }
-el('calc').addEventListener('input',calculate)
-el('calc').addEventListener('reset',()=>requestAnimationFrame(calculate))
-el('calc').addEventListener('submit',e=>e.preventDefault())
-calculate()
+function change(key){
+  const example=examples[key]
+  byId('case').className='panel '+key
+  for (const [id,value] of Object.entries(example)) byId(id).textContent=value
+  byId('left').textContent=(example.now-15)+' GB'
+  byId('safe').style.width=(1500/example.now)+'%'
+  for (const button of document.querySelectorAll('[data-case]')) button.setAttribute('aria-pressed',String(button.dataset.case===key))
+}
+for(const button of document.querySelectorAll('[data-case]')) button.addEventListener('click',()=>change(button.dataset.case))
+change('low')
 </script>
 </body>
 </html>
