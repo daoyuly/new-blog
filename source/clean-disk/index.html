@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://clean-disk.daoyuly.cn/">
+<title>Clean Disk · 周五工作计划</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#142f2c;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+header{background:white;border-bottom:1px solid #dde6e1}main,nav{width:min(1100px,92%);margin:auto}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{min-height:70px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px;font:bold 21px Arial;letter-spacing:-.6px}small,.sub{color:#5d736d;font-size:13px}
+button,input,select{font:inherit;color:inherit;accent-color:#087869}button,select{cursor:pointer}button{border:none;background:#e6f2ed;color:#0a6757;border-radius:10px;padding:10px 17px;font-weight:600}
+button:hover{filter:brightness(.94)}button:disabled{background:#eef1ee;color:#61726e;cursor:default}
+main{padding:30px 0 48px}.hero{padding:28px 32px;background:#103b36;color:white;border-radius:20px;display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:center}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,35px);line-height:1.35;margin:10px 0}h2{font-size:20px}h3{font-size:17px}
+.hero p{color:#d6e6e1;font-size:14px}.hero small{color:#a6e7d4;letter-spacing:1px}.hero strong{color:#ffcd80}.hero button{margin-top:20px;background:#a7f4d6}.hero .skip{background:none;color:#d6e6e1;font-weight:400}
+figure{margin:0;background:#ffffff0b;border:1px solid #ffffff22;border-radius:14px;padding:18px 20px}
+figure b{font-size:21px}figure .row{font-size:13px}figure .row+ .row{margin-top:9px}
+.track{height:14px;background:#ffffff22;border-radius:5px;display:flex;margin:13px 0 17px;position:relative}
+.track i{background:#69debc;border-radius:4px 0 0 4px}.track u{background:#ffbf62;border-radius:0 4px 4px 0}
+.track em{width:2px;background:white;position:absolute;height:22px;top:-4px}
+section,article,details{border:1px solid #dfe7e3;border-radius:16px;background:#fff;padding:20px 24px;margin-top:16px}
+details{padding:14px 22px}summary{cursor:pointer;font-size:14px}summary span{float:right;color:#137864}
+.history,.grid,.controls{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}.history{grid-template-columns:repeat(4,1fr);margin:16px 0}.history div{background:#f3f6f4;border-radius:10px;padding:12px}.history b{display:block}
+.controls{grid-template-columns:1fr 1fr 1.2fr;gap:28px}.controls label{display:block;font-size:14px;font-weight:600}.controls output{float:right;color:#087869}
+input[type=range]{width:100%;margin:15px 0 0;cursor:pointer}select{width:100%;border:1px solid #d3ded9;background:white;padding:7px;border-radius:8px;margin-top:5px}
+.title{margin:24px 0 -3px}article{display:flex;flex-direction:column;gap:13px}.good{background:#f2fcf7;border-color:#68b6a4}
+.badge{font-size:13px;background:#fff1dc;color:#935006;padding:3px 10px;border-radius:7px}.good .badge{background:#d4f4e8;color:#006954}
+.metric{font-size:30px;font-weight:650;line-height:1.2}.metric span{font-size:15px}.rule{border-top:1px solid #dfe7e3;padding-top:12px}article p{font-size:14px;flex:1}.primary{background:#087464;color:#fff}
+#list label{display:block;margin:10px 0}#list input{margin:0 9px 0 0}footer{text-align:center;margin-top:22px}button.link{padding:3px;background:none;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:780px){.hero,.controls,.grid{grid-template-columns:1fr;gap:15px}.history{grid-template-columns:1fr 1fr}.hero,section,article,details{padding:18px}summary span{float:none;display:block}main{padding-top:16px}.grid{gap:0}nav small{font-size:12px}}
+</style>
+<header><nav><div class="logo"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#0a695b"/><circle cx="18" cy="18" r="10" fill="none" stroke="#9cf2d0" stroke-width="4" stroke-dasharray="50 13" transform="rotate(-45 18 18)"/><circle cx="18" cy="18" r="3" fill="white"/></svg>Clean Disk</div><small>交互演示 · 虚构数据 · 未访问磁盘</small><button class="link" onclick="resetDemo()">重置演示 ↻</button></nav></header>
+<main>
+<div style="margin:0 0 24px"><h2>让电脑提前为下一次工作留好空间</h2>
+<p class="sub">用下面的剪辑计划试算空间需求。想检查 C 盘里哪些文件值得清理？<a href="https://clear-disk.daoyuly.cn/" style="color:#096653">前往「值不值得删」 →</a></p></div>
+<section hidden id="paused" class="row"><div><h2>已跳过本周剪辑提醒</h2><p class="sub">历史记录和下周的提醒不受影响。</p></div><button onclick="skipWeek(false)">恢复本周计划</button></section>
+<div id="planner">
+<div class="hero">
+<div><small>明天 · 周五　 /　视频剪辑</small>
+<h1 id="headline" aria-live="polite"></h1><p id="reason"></p>
+<button id="jump" onclick="go('options')">比较写入方案 ↓</button><button class="skip" onclick="skipWeek(true)">这周不剪</button>
+</div>
+<figure>
+<div class="row">本机预计新增峰值 <b id="peak"></b></div>
+<div class="track"><i id="base"></i><u id="over"></u><em id="mark"></em></div>
+<div class="row"><small id="budget"></small><strong id="gap"></strong></div>
+<div class="row">本机空闲 75 GB <span id="reserve"></span></div>
+</figure>
+</div>
+<details><summary>过去 4 周，有 3 个周五剪片　<span>查看预测依据</span></summary>
+<div class="history"><div>11 月 27 日<b>60 GB</b>30 + 30 GB</div><div>12 月 4 日<b>70 GB</b>40 + 30 GB</div><div>12 月 11 日<b>没有剪辑</b>未计入估算</div><div>12 月 18 日<b>80 GB</b>50 + 30 GB</div></div>
+<p class="sub">以上是 2026 年已确认的活动。高峰时，素材和预览目录的新增量与导出目录的 30 GB 同时存在。按最近三次完整记录的最低和最高峰值估算，调整规模时按比例折算。若还有其他写入，实际需求可能更大。</p></details>
+<section class="controls" id="options">
+<label>本次规模 <output id="scaleValue"></output><input type="range" id="scale" min="50" max="150" step="10" value="100" aria-label="本次规模百分比"></label>
+<label>本机保留空间 <output id="keepValue"></output><input type="range" id="keep" min="0" max="40" value="15" aria-label="本机保留空间 GB"></label>
+<label>外接盘 · Studio SSD<select id="drive"><option value="120">可写 · 空闲 120 GB</option><option value="40">可写 · 空闲 40 GB</option><option value="readonly">只读</option><option value="offline">已断开</option></select></label>
+</section>
+<div class="row title"><h2>写入方案</h2><small>按预计新增上限试算 · 外接盘保留 15 GB</small></div>
+<div class="grid" id="cards"></div>
+<section hidden id="list"><div class="row"><h2 id="listTitle"></h2><button class="link" onclick="clearPlan()">取消计划</button></div><p id="status" role="status"></p><div id="steps"></div><p class="sub">仅在当前页面保留。请手动完成以上操作，Clean Disk 不会更改文件或应用设置。</p></section>
+<footer class="sub">试算以当前空闲为起点。保留空间是你希望高峰时仍空出的容量。</footer>
+</div></main>
+<script>
+const el=id=>document.getElementById(id)
+function go(id){el(id).scrollIntoView({behavior:'smooth',block:'center'})}
+let saved=null, needsCheck=false
+function clearPlan(){saved=null;el('list').hidden=true}
+function skipWeek(on){if(on)clearPlan();el('paused').hidden=!on;el('planner').hidden=on}
+function resetDemo(){el('scale').value=100;el('keep').value=15;el('drive').value='120';document.querySelector('details').open=false;clearPlan();skipWeek(false);render();window.scrollTo(0,0)}
+function savePlan(external){
+ saved=external;needsCheck=false;el('list').hidden=false
+ el('steps').innerHTML=(external?['核对 Studio SSD 的身份、独立可用空间和写入权限。','确认剪辑软件支持直接写入，不会先在本机生成完整成片。无法确认时按原计划估算。','在剪辑软件中将本次导出位置设为 Studio SSD，导出期间保持连接。']:['开始前复核本机空闲容量和保留空间。','确认素材、预览和成片均写入本机，避免同时进行其他大额下载。']).map(t=>'<label><input type="checkbox">'+t+'</label>').join('')
+ render();go('list')
+}
+function render(){
+ const s=+el('scale').value/10,k=+el('keep').value,d=el('drive').value,capacity=75-k,
+ high=8*s,out=3*s,remain=75-high,local=75-5*s,connected=Number.isFinite(+d),ext=connected?+d-out:null,
+ lack=Math.max(0,k-remain),ok=connected&&local>=k&&ext>=15,range=6*s+'–'+high+' GB'
+ const set=(id,value)=>el(id).textContent=value
+ set('scaleValue',s*10+'%');set('keepValue',k+' GB');set('peak',range);set('reserve','希望保留 '+k+' GB')
+ set('budget','可用预算 '+capacity+' GB');set('gap',lack?'最多差 '+lack+' GB':'预算内还余 '+(remain-k)+' GB')
+ const max=Math.max(high,capacity)
+ el('base').style.width=Math.min(capacity,high)/max*100+'%'
+ el('over').style.width=lack/max*100+'%'
+ el('mark').style.left=capacity/max*100+'%'
+ el('headline').innerHTML=lack?'周五剪片，最多还差 <strong>'+lack+' GB</strong>':'周五剪片，按原计划即可'
+ const warning=remain<0?'峰值可能超过本机空闲 '+(-remain)+' GB，写入可能失败。':lack?'峰值时本机可能低于保留线。':''
+ set('reason',!lack?'预计本机至少剩 '+remain+' GB，满足保留要求，无需额外整理。':warning+(ok?'若软件支持直写，将 '+out+' GB 成片直接导出到外接盘，本机预计至少剩 '+local+' GB。':'当前两种方案都无法满足要求，请调整规模或换盘试算。'))
+ function card(external,valid,label,desc){
+ const available=external?local:remain
+ return '<article class="'+(valid?'good':'')+'"><div class="row"><h3>'+(external?'成片直写外接盘':'原计划 · 全部写在本机')+'</h3><span class="badge">'+label+'</span></div><div class="row"><div><small>本机最低余量</small><div class="metric">'+available+' <span>GB</span></div></div><div><small>外接盘最低余量</small><div class="metric">'+(connected?(external?ext:d)+' <span>GB</span>':'—')+'</div></div></div><div class="rule sub">本机新增 '+(external?3*s+'–'+5*s+' GB':range)+'　·　外接盘新增 '+(external?out:0)+' GB</div><p>'+desc+'</p><button '+(valid?'class="primary" onclick="savePlan('+external+')"':'disabled')+'>'+(valid?'生成手动清单':'暂不满足条件')+'</button></article>'
+ }
+ const issues=[]
+ if(!connected)issues.push(d==='offline'?'外接盘已断开，请重新连接。':'外接盘只读，请换用可写磁盘。')
+ else if(ext<15)issues.push('外接盘还差 '+(15-ext)+' GB。'+(ext<0?'写入可能失败。':''))
+ if(local<k)issues.push('本机仍差 '+(k-local)+' GB。')
+ el('cards').innerHTML=card(false,!lack,lack?'差 '+lack+' GB':'推荐',lack?warning+'需为本机保留 '+k+' GB。':'不用换盘，素材、预览和成片都可留在本机。')+card(true,ok,ok?'确认后可行':'需调整',ok?'素材和预览留在本机。请确认软件不会先在本机生成完整成片。':issues.join('')+'可尝试分批处理，确认每批释放的空间后再试算。')
+ if(saved!==null){
+ set('listTitle',(needsCheck?'计划需复查':'计划已保存')+' · '+(saved?'成片直写外接盘':'全部写在本机'))
+ set('status',needsCheck?'试算条件已改变，请复核后重新生成清单。':'开工前请逐项核对。')
+ el('steps').hidden=needsCheck
+ }
+}
+for(const id of ['drive','scale','keep'])el(id).oninput=()=>{needsCheck=true;render()}
+render()
+</script>
+</html>

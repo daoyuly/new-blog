@@ -19,6 +19,97 @@
       }
     },
     {
+      "src": "/(index\\.html)?",
+      "has": [
+        {
+          "type": "host",
+          "value": "clear-disk.daoyuly.cn"
+        }
+      ],
+      "dest": "/worth-deleting/index.html",
+      "headers": {
+        "X-Product": "clear-disk"
+      }
+    },
+    {
+      "src": "/(style\\.css|demo\\.html|icon\\.svg|guide\\.mp4|poster\\.jpg|hero\\.webp|SHA256SUMS\\.txt|worth-deleting-win64\\.zip)",
+      "has": [
+        {
+          "type": "host",
+          "value": "clear-disk.daoyuly.cn"
+        }
+      ],
+      "dest": "/worth-deleting/$1",
+      "headers": {
+        "X-Product": "clear-disk"
+      }
+    },
+    {
+      "src": "/(index\\.html)?",
+      "has": [
+        {
+          "type": "host",
+          "value": "lyra.daoyuly.cn"
+        }
+      ],
+      "dest": "/Lyra-music-player/index.html",
+      "headers": {
+        "X-Product": "lyra"
+      }
+    },
+    {
+      "src": "/guide\\.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "lyra.daoyuly.cn"
+        }
+      ],
+      "dest": "/Lyra-music-player/guide.html",
+      "headers": {
+        "X-Product": "lyra"
+      }
+    },
+    {
+      "src": "/(index\\.html)?",
+      "has": [
+        {
+          "type": "host",
+          "value": "fruit.daoyuly.cn"
+        }
+      ],
+      "dest": "/fruit/index.html",
+      "headers": {
+        "X-Product": "fruit"
+      }
+    },
+    {
+      "src": "/(index\\.html)?",
+      "has": [
+        {
+          "type": "host",
+          "value": "context-backbone.daoyuly.cn"
+        }
+      ],
+      "dest": "/2026/context-backbone/index.html",
+      "headers": {
+        "X-Product": "context-backbone"
+      }
+    },
+    {
+      "src": "/(index\\.html)?",
+      "has": [
+        {
+          "type": "host",
+          "value": "agent.daoyuly.cn"
+        }
+      ],
+      "dest": "/workshop/products/index.html",
+      "headers": {
+        "X-Product": "agent"
+      }
+    },
+    {
       "src": "/",
       "has": [
         {
