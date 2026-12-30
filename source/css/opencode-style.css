@@ -488,7 +488,10 @@ html.opencode-style .article-type-post .article-entry :is(h1, h2, h3, h4, h5, h6
   scroll-margin-top: 72px;
 }
 
-html.opencode-style .article-type-post .article-entry h1 { font-size: 26px; }
+html.opencode-style .article-type-post .article-entry h1 {
+  display: block;
+  font-size: 26px;
+}
 html.opencode-style .article-type-post .article-entry h2 { font-size: 22px; }
 html.opencode-style .article-type-post .article-entry h3 { font-size: 18px; font-weight: 700; }
 
@@ -718,8 +721,9 @@ html.opencode-style .article-entry hr {
   border-top: 1px solid var(--oc-hairline);
 }
 
-html.opencode-style .article-entry ul:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list):not(.related-posts-list):not(.series-list),
-html.opencode-style .article-entry ol:not(.topic-list):not(.biz-list):not(.biz-steps):not(.case-list) {
+/* 保持列表基础样式的优先级低于上方的阅读列居中规则。 */
+html.opencode-style .article-entry ul:not(:where(.topic-list, .biz-list, .biz-steps, .case-list, .related-posts-list, .series-list)),
+html.opencode-style .article-entry ol:not(:where(.topic-list, .biz-list, .biz-steps, .case-list)) {
   margin: 16px 0;
   padding-left: 0;
   list-style: none !important;

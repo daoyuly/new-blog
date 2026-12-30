@@ -17,13 +17,13 @@ categories:
 
 **分类**: devops-and-cloud（DevOps 与云服务） · **总量**: 392 条（零漂移） · **实测**: 311 owner / 392 条目逐一匹配，0 错误
 
-- **总下载 993,322**——逼近百万，是 data（12.1 万）的 8.2 倍、[communication](/2026/2026-12-26-openclaw-skill-showcase-communication/)（29.3 万）的 3.4 倍、[cli-utilities](/2026/2026-12-24-openclaw-skill-showcase-cli-utilities/)（47.2 万）的 2.1 倍；installs 24,513，**装/下比 2.47%**（上期 2.96%，回落）
+- **总下载 993,322**——逼近百万，是 data（12.1 万）的 8.2 倍、[communication](/2026/2026-12-26-openclaw-skill-showcase-communication/)（29.3 万）的 3.4 倍、[cli-utilities](/2026/2026-12-24-openclaw-skill-showcase-cli-utilities/)（47.2 万）的 2.1 倍；installs 24,513，<strong>装/下比 2.47%</strong>（上期 2.96%，回落）
 - **340 活 / 52 死，死亡率 13.3%**——从 34.1% 的系列新高断崖回落，低于 comm 16.8%、cli 16.1%、coding 15.6%，**第四轮最低**。死亡全是条目级弃养（owner 层零 404）：**32 条死于 19 家清号，20 条死于选择性拆除**
 - **Top10 集中度 19.7%**——体积定律第六档：36 条 clawdbot（76.7%）→ 41 条 data（52.3%）→ 143 条 comm（19.0%）→ **392 条 devops（19.7%）**→ 1200 条 coding（6.7%）。392 条的体量只跌到 19.7%，靠的是王独撑 9.1 个点——**别的类是十个凡人分蛋糕，这个类是一个巨人带着九个凡人**
 - **中位下载 2,136**——海平面从 data 的 4,359 回落到 2.1K 档，与 ai（2,356）/coding（2,181）/comm（2,117）平齐：上站的海平面新高是死光杂物后的富集假象，池塘一大，水位就平
 - **星标 842 颗，星标率 0.085% 系列新高**——但把 api-gateway 剔掉，剩下 447★ / 90.3 万 dl = **0.050%，与上期分毫不差**：王的 395★ 贡献了全部增量。62% 的活口零星标，50% 只发过 1 个版本
 - **冻结率 94%**（318/340 停在 2026-05-11~18 快照），**10 月后活人心跳 10 条**（2.9%）——但含金量极高：api-gateway（12-06）、checkly（12-12）、duplicati（12-13）、agent-directory（10-03）全在这 10 条里，本站 5 个精选占 3 席
-- **收容所浓度系列新高**：ClawHub 实际标签里挂 devops 系（devops/infrastructure/cloud/docker/kubernetes/monitoring/deployment）的只有 **15/340 = 4.4%**；标签分布是 integrations 64 / other 54 / operations 48 / automation 29 / agents 22 / lifestyle 20……关键词扫出 66 条（19.4%）赤裸杂音：订酒店、做婚恋匹配、玩 RPG、酿开菲尔、堆堆肥、给妈妈洗照片
+- **收容所浓度系列新高**：ClawHub 实际标签里挂 devops 系（devops/infrastructure/cloud/docker/kubernetes/monitoring/deployment）的只有 <strong>15/340 = 4.4%</strong>；标签分布是 integrations 64 / other 54 / operations 48 / automation 29 / agents 22 / lifestyle 20……关键词扫出 66 条（19.4%）赤裸杂音：订酒店、做婚恋匹配、玩 RPG、酿开菲尔、堆堆肥、给妈妈洗照片
 - **军团**：thegovind 9 条全活 31,424（Azure SDK 全家桶）；mkpareek0315 5 条 38,120（邮件/求职/摘要杂音军团，下载军团冠军）；tkuehnl 3 条 5,750（**agentic-devops + log-dive + crash-fixer，本站唯一正经 devops 军团**）；lraivisto 7 条全灭
 - **CJK 两条全是挂错片场的**：[12306](https://github.com/openclaw/skills/tree/main/skills/kirorab/12306/SKILL.md)（5,255 dl / 9★，火车票查询——交通出行技能）和 sales-rhythm-tracker（阿里铁军 B2B 销售法）。唯一的中文 devops 技能 k8s-memory-tune 已随 owner 清号阵亡
 
