@@ -1,6 +1,6 @@
 # Clean Disk
 
-Windows 10 / 11 x64 系统盘空间分析和使用规划助手，当前为预览版。官网只演示虚构数据，不读取电脑。尚未开放下载。
+Windows 10 / 11 x64 系统盘空间分析和使用规划助手，目前处于试用阶段。官网只演示虚构数据，不读取电脑。尚未开放下载。
 
 - [三个使用场景](https://clean-disk.daoyuly.cn/#example)
 - [如何推算剩余天数](https://clean-disk.daoyuly.cn/#how)

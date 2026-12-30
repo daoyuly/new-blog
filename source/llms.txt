@@ -51,4 +51,4 @@
 
 ## 桌面工具
 
-- [Clean Disk](https://clean-disk.daoyuly.cn/) — Windows 系统盘空间趋势与下载位置建议，提供交互预览。
+- [Clean Disk](https://clean-disk.daoyuly.cn/) — Windows 版目前处于试用阶段，可在线体验系统盘空间预测和下载位置建议。
