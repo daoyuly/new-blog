@@ -1,1 +1,4 @@
 <%- partial('_partial/article', {post: page, index: false}) %>
+<% if (is_post() && !page.noindex) { %>
+  <script defer src="<%= url_for('/js/reading.js') %>" data-path="<%= url_for(page.path).replace(/#/g, '%23') %>" data-title="<%= page.title %>"></script>
+<% } %>

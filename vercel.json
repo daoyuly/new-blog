@@ -2,6 +2,7 @@
   "version": 2,
   "name": "daoyuly-blog",
   "builds": [
+    { "src": "api/reading.js", "use": "@vercel/node" },
     {
       "src": "package.json",
       "use": "@vercel/static-build",
@@ -11,6 +12,7 @@
     }
   ],
   "routes": [
+    { "src": "/api/reading", "dest": "/api/reading.js" },
     {
       "src": "/2026/clean-disk-mac-storage-planning(/index\\.html|/)?",
       "status": 308,

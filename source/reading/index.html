@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>阅读分析 · 刘道玉</title>
+  <link rel="stylesheet" href="/reading/style.css">
+  <script defer src="/reading/dashboard.js"></script>
+</head>
+<body>
+<main>
+  <header><strong>刘道玉　/　博客数据</strong><button hidden id="lock">锁定看板</button></header>
+  <form id="login" class="panel" autocomplete="off">
+    <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+      <rect width="56" height="56" rx="16" fill="#124c42"/>
+      <path stroke="#e5f6ca" stroke-width="6" d="M15 17v23M28 23v17M41 31v9"/>
+    </svg>
+    <h1>阅读分析</h1>
+    <p>查看文章的阅读深度、停留分布和加载体验。</p>
+    <label for="token">管理口令</label>
+    <input type="password" id="token" autocomplete="off" required>
+    <button id="enter">进入看板 →</button>
+    <small>口令仅在当前页面内存中使用。</small>
+  </form>
+  <section hidden id="controls">
+    <h1>阅读分析</h1>
+    <p>按北京时间统计，设备按首次打开时的窗口宽度划分，768 像素及以下归为移动端。</p>
+    <div class="filters">
+      <select id="days" aria-label="统计周期">
+        <option value="1">今天</option><option value="7" selected>近 7 天</option><option value="30">近 30 天</option>
+      </select>
+      <select id="device" aria-label="设备">
+        <option value="">全部设备</option><option value="mobile">移动端</option><option value="desktop">桌面端</option>
+      </select>
+      <select id="article" aria-label="文章"></select>
+      <button id="refresh">刷新</button>
+    </div>
+  </section>
+  <p role="status" id="status"></p>
+  <div id="report" hidden>
+    <div class="panel metrics" id="overview"></div>
+    <div class="panel">
+      <h2>读到了哪里</h2>
+      <p>按正文高度分成十段。到达率按视口下沿曾到达该段末尾的浏览占比计算，快速跳转和短文也可能到达文末。</p>
+      <div id="chart"></div>
+      <small>活跃时间按每段可见高度分摊，平均值包含未到达的浏览。两列条形分别按百分比和最长停留绘制。</small>
+    </div>
+    <div class="panel">
+      <h2>页面体验</h2>
+      <div class="metrics" id="quality"></div>
+      <small>LCP 衡量主要内容出现的时间，CLS 衡量布局偏移。两者数值越低越好，均取有效样本的第 75 百分位。</small>
+    </div>
+    <div id="ranking" class="panel">
+      <h2>文章明细</h2>
+      <p>按浏览量排序，点击标题查看单篇数据。</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>文章</th><th>浏览</th><th>平均活跃</th><th>到达文末</th></tr></thead>
+          <tbody id="list"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

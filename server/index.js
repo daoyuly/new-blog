@@ -8,6 +8,7 @@ const fs = require('fs').promises;
 const { execSync } = require('child_process');
 
 const app = express();
+app.all('/api/reading', express.json({ limit: '4kb' }), require('../api/reading'));
 app.use(express.json());
 
 const ROOT = path.resolve(__dirname, '..');
