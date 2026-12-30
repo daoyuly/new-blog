@@ -16,7 +16,7 @@
       "has": [
         {
           "type": "host",
-          "value": "^clean-disk\\.daoyuly\\.cn$"
+          "value": "clean-disk.daoyuly.cn"
         }
       ],
       "dest": "/public/worth-deleting/$1"
