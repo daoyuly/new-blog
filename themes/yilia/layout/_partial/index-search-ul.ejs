@@ -1,6 +1,12 @@
 <%# 首页：按时间倒序的文章列表 %>
 <section class="home-search-list-wrap">
   <% const featured = [], recent = [];
+     function categoryTone(name) {
+       if (/随笔|生活|亲子|思考|daoyuzhai/i.test(name)) return 'orange';
+       if (/产品|工具|推荐|应用/.test(name)) return 'green';
+       if (/工程|实践|开发|编程|DevOps|Engineering/i.test(name)) return 'purple';
+       return 'blue';
+     }
      page.posts.each(function(post) { (post.sticky ? featured : recent).push(post); });
      if (featured.length) { %>
     <h2 class="home-list-label">精选</h2>
@@ -14,18 +20,29 @@
     <% if (recent.length) { %><h2 class="home-list-label">最新文章</h2><% } %>
   <% } %>
   <ul class="search-ul home-search-ul">
-    <% recent.forEach(function(post) { %>
+    <% recent.forEach(function(post) {
+         const summary = strip_html(post.description || '').trim();
+         const tags = post.tags.toArray().slice();
+         const category = post.categories.first() || tags.shift();
+    %>
     <li class="search-li">
       <a href="<%- url_for(post.path) %>" class="search-title"><%= post.title %></a>
-      <p class="search-time">
-        <span><%= date(post.date, config.date_format) %></span>
-      </p>
-      <p class="search-tag">
-        <% post.tags.forEach(function(tag){ %>
-        <span><a href="<%- url_for(tag.path) %>"><%= tag.name %></a></span>
-        <% }) %>
-      </p>
-      <div class="clearfix"></div>
+      <% if (summary && summary !== post.title.trim()) { %>
+        <p class="home-summary"><%= summary %></p>
+      <% } %>
+      <div class="home-meta">
+        <time class="search-time" datetime="<%= date_xml(post.date) %>"><%= date(post.date, config.date_format) %></time>
+        <% if (category) { %>
+          <a class="home-category" data-tone="<%= categoryTone(category.name) %>" href="<%= url_for(category.path) %>"><%= category.name %></a>
+        <% } %>
+      </div>
+      <% if (tags.length) { %>
+        <p class="search-tag">
+          <% tags.forEach(function(tag) { %>
+            <a href="<%= url_for(tag.path) %>"><%= tag.name %></a>
+          <% }) %>
+        </p>
+      <% } %>
     </li>
     <% }) %>
   </ul>
