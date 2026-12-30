@@ -12,14 +12,43 @@
   ],
   "routes": [
     {
-      "src": "/(.*)",
+      "src": "/",
       "has": [
         {
           "type": "host",
           "value": "clean-disk.daoyuly.cn"
         }
       ],
-      "dest": "/public/worth-deleting/$1"
+      "dest": "/worth-deleting/index.html",
+      "headers": {
+        "X-Product": "clean-disk"
+      }
+    },
+    {
+      "src": "/(style.css|demo.html|icon.svg|guide.mp4|poster.jpg|hero.webp|SHA256SUMS.txt|worth-deleting-win64.zip)",
+      "has": [
+        {
+          "type": "host",
+          "value": "clean-disk.daoyuly.cn"
+        }
+      ],
+      "dest": "/worth-deleting/$1",
+      "headers": {
+        "X-Product": "clean-disk"
+      }
+    },
+    {
+      "src": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "clean-disk.daoyuly.cn"
+        }
+      ],
+      "dest": "/public/worth-deleting/index.html",
+      "headers": {
+        "X-Product": "clean-disk"
+      }
     },
     {
       "src": "/atom\\.xml",
