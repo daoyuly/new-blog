@@ -18,3 +18,5 @@ output/playwright/
 .claude/
 .cursor/
 .env
+
+.reading/
