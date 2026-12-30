@@ -71,7 +71,9 @@ function redisStore(url, token) {
 function openStore(env) {
   const { UPSTASH_REDIS_REST_URL: url, UPSTASH_REDIS_REST_TOKEN: token } = env;
   if (url && token) return redisStore(url, token);
-  if (env.VERCEL || url || token) throw new Error('Missing Redis configuration');
+  const { KV_REST_API_URL: kvUrl, KV_REST_API_TOKEN: kvToken } = env;
+  if (kvUrl && kvToken) return redisStore(kvUrl, kvToken);
+  if (env.VERCEL || url || token || kvUrl || kvToken) throw new Error('Missing Redis configuration');
   return localStore(env.READING_DIR || require('node:path').join(__dirname, '..', '.reading'));
 }
 

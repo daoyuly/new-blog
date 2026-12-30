@@ -28,6 +28,8 @@ npm start
 | UPSTASH_REDIS_REST_URL | Upstash Redis 控制台中的 HTTPS REST 地址 |
 | UPSTASH_REDIS_REST_TOKEN | 同一数据库的读写令牌，仅后端使用 |
 
+通过 Vercel Marketplace 连接 Upstash 时，自动注入的 `KV_REST_API_URL` 与 `KV_REST_API_TOKEN` 可替代上表的两项 Redis 配置。若两套都完整，优先使用 `UPSTASH_REDIS_REST_*`。地址和令牌必须来自同一套配置。
+
 Vercel 不回退到临时磁盘。数据通过 [Upstash REST API](https://upstash.com/docs/redis/features/restapi) 写入，使用 EVAL 原子更新，记录最后写入 30 天后过期。发布后检查文章页面的 POST 是否返回 204，未授权 GET 是否返回 401，再登录看板核对一次实际浏览。若返回 503，检查三个环境变量及数据库连接。公开写入端点可能收到伪造数据，建议在 Vercel 防火墙按来源限制 POST 频率，保留正常读者每 15 秒一次和离页上报的余量。打开多个标签会增加请求数。
 
 ## 怎样解读数据

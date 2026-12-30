@@ -71,3 +71,20 @@ test('keep latest snapshot per open, use first China calendar day, strip identif
   api.advance(30 * 86400000);
   assert.deepEqual((await (await api.get(30)).json()).views, []);
 });
+
+test('use complete Upstash or Vercel KV pairs without mixing credentials', async t => {
+  const { openStore } = require('../server/reading-store');
+  const kv = { KV_REST_API_URL: 'https://kv.example', KV_REST_API_TOKEN: 'kv' };
+  const explicit = { UPSTASH_REDIS_REST_URL: 'https://redis.example', UPSTASH_REDIS_REST_TOKEN: 'redis' };
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    calls.push([url, options.headers.Authorization]);
+    return { ok: true, json: async () => ({ result: [] }) };
+  });
+  await openStore({ VERCEL: '1', ...kv }).list(0, 10);
+  await openStore({ ...kv, ...explicit }).list(0, 10);
+  assert.deepEqual(calls, [['https://kv.example', 'Bearer kv'], ['https://redis.example', 'Bearer redis']]);
+  assert.throws(() => openStore({
+    UPSTASH_REDIS_REST_URL: explicit.UPSTASH_REDIS_REST_URL, KV_REST_API_TOKEN: kv.KV_REST_API_TOKEN
+  }), /Missing Redis configuration/);
+});
