@@ -3,6 +3,7 @@
   "name": "daoyuly-blog",
   "builds": [
     { "src": "api/reading.js", "use": "@vercel/node" },
+    { "src": "api/personal-agent.js", "use": "@vercel/node", "config": { "maxDuration": 60 } },
     {
       "src": "package.json",
       "use": "@vercel/static-build",
@@ -111,10 +112,23 @@
           "value": "agent.daoyuly.cn"
         }
       ],
-      "dest": "/agent/index.html",
+      "dest": "/agent/lage/index.html",
       "headers": {
-        "X-Product": "agent"
+        "X-Product": "agent",
+        "Cache-Control": "private, no-store",
+        "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
       }
+    },
+    {
+      "src": "/(style\\.css|chat\\.js)",
+      "has": [{ "type": "host", "value": "agent.daoyuly.cn" }],
+      "dest": "/agent/lage/$1",
+      "headers": { "Cache-Control": "private, no-store" }
+    },
+    {
+      "src": "/v1/(quota|runs|session)",
+      "has": [{ "type": "host", "value": "agent.daoyuly.cn" }],
+      "dest": "/api/personal-agent.js?route=$1"
     },
     {
       "src": "/(index\\.html)?",

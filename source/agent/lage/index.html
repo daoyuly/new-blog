@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拉哥 · 刘道玉的线上助理</title>
+<meta name="description" content="和刘道玉的线上助理拉哥聊聊道玉的经历、项目、技术判断和公开作品。">
+<link rel="canonical" href="https://agent.daoyuly.cn/">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/chat.js"></script>
+</head>
+<body>
+<header>
+  <a href="https://www.daoyuly.cn/">← 刘道玉 AI 工作坊</a>
+  <a href="mailto:liudaoyu@outlook.com">给道玉写信 ↗</a>
+</header>
+<main>
+<section class="intro">
+<svg viewBox="0 0 460 400" fill="none" aria-hidden="true">
+<g transform="rotate(-9 186 150)">
+<path fill="#10594c" d="M90 42H275Q335 42 335 102V189Q335 249 275 249H155L72 306 86 249Q30 246 30 189V102Q30 42 90 42Z"/>
+<path d="M98 117H260M98 165H197" stroke="#d7f2cd" stroke-width="18" stroke-linecap="round"/>
+</g>
+<g transform="rotate(8 305 270)">
+<path fill="#ffd474" stroke="#f8f7f1" stroke-width="10" stroke-linejoin="round" d="M238 176H363Q426 176 426 239V270Q426 323 378 331L392 369 332 332H238Q175 332 175 269V239Q175 176 238 176Z"/>
+<g fill="#183e34"><circle cx="247" cy="254" r="13"/><circle cx="301" cy="254" r="13"/><circle cx="355" cy="254" r="13"/></g>
+</g></svg>
+  <h1>你好，我是拉哥</h1>
+  <p>我是刘道玉的线上助理。想知道道玉做过什么、怎么做判断？我可以从他的项目和文章里找个例子。</p>
+  <a href="https://www.daoyuly.cn/about/">了解刘道玉 ↗</a>
+</section>
+<section class="chat" aria-label="与拉哥对话">
+  <div class="bar">
+    <strong>问拉哥</strong>
+    <span id="quota" role="status" title="每个浏览器每天可提问 10 轮，北京时间零点恢复">每日 10 轮</span>
+    <button id="reset" type="button">清空对话</button>
+  </div>
+  <div class="scroll" tabindex="0" aria-label="对话记录">
+    <div id="welcome">
+      <h2>想先聊点什么？</h2>
+      <div class="examples">
+        <button>道玉是个什么样的人？</button>
+        <button>他在 UMU 做过什么？</button>
+        <button>他怎么做技术决策？</button>
+        <button>怎么联系他谈合作？</button>
+      </div>
+    </div>
+    <div id="log" role="log" aria-label="问答"></div>
+    <div id="status" role="status"></div>
+  </div>
+  <p id="limit" hidden>今天的 10 轮已用完，北京时间零点恢复。</p>
+  <form autocomplete="off">
+    <textarea rows="2" maxlength="500" aria-label="你的问题" aria-describedby="quota limit" placeholder="输入你想问的问题…" required></textarea>
+    <button type="submit" disabled aria-label="发送问题">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button id="stop" type="button" hidden>停止</button>
+  </form>
+  <small>问题、最近至多 3 轮对话和公开资料可能发送给 Kimi，请勿输入敏感信息。<br>本浏览器用匿名标识计次，每日 10 轮，北京时间零点恢复。停止回复也计次。<br>会话空闲 30 分钟后过期。清空对话不重置额度。拉哥不能代道玉传话。</small>
+  <noscript>请开启 JavaScript，或通过上方链接直接给道玉写信。</noscript>
+</section>
+</main>
+</body>
+</html>
