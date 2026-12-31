@@ -189,6 +189,7 @@ async function refreshQuota() {
 }
 
 function controls() {
+  newChat.disabled = openHistory.disabled = !!active || reset.disabled || unlockButton.disabled;
   unlockToggle.disabled = !!active || reset.disabled || unlockButton.disabled;
   send.hidden = !!active;
   send.disabled = !!active || reset.disabled || exhausted() || !input.value.trim();
@@ -217,11 +218,6 @@ function clearView(message) {
   controls();
 }
 
-function armExpiry() {
-  clearTimeout(expiry);
-  expiry = setTimeout(() => clearView('会话已过期，可以重新提问。'), 30 * 60 * 1000);
-}
-
 function add(parent, tag, className, text) {
   const item = document.createElement(tag);
   item.className = className;
@@ -230,16 +226,16 @@ function add(parent, tag, className, text) {
   return item;
 }
 
-function showAnswer(data) {
+function showAnswer(data, restoring = false) {
   if (typeof data.answer !== 'string' || !data.answer.trim()) throw new Error();
-  const reply = add(log, 'div', 'reply', '');
+  const reply = add(log, 'div', restoring ? 'reply restored' : 'reply', '');
   const label = data.mode === 'profile' && !data.sources?.length
     ? '画像概括'
     : modes[data.mode] || 'AI 生成 · Kimi';
   add(reply, 'div', 'mode', label);
   add(reply, 'p', 'answer', data.answer);
   const sources = add(reply, 'div', 'sources', '');
-  for (const source of data.sources || []) {
+  for (const source of Array.isArray(data.sources) ? data.sources : []) {
     try {
       const url = new URL(source.url, 'https://www.daoyuly.cn/');
       if (url.protocol !== 'https:') continue;
@@ -250,7 +246,7 @@ function showAnswer(data) {
     } catch { /* Ignore malformed links. */ }
   }
   statusLine.textContent = '';
-  pane.scrollTop += reply.getBoundingClientRect().top - pane.getBoundingClientRect().top - 16;
+  if (!restoring) pane.scrollTop += reply.getBoundingClientRect().top - pane.getBoundingClientRect().top - 16;
 }
 
 // SSE frames may split in the middle of a character or a CRLF pair.
@@ -282,6 +278,7 @@ async function ask(message) {
   sparkle(send.offsetLeft + send.offsetWidth / 2, send.offsetTop + 6, 6);
   clearTimeout(expiry);
   stopSmiling();
+  const version = clearVersion();
   const run = new AbortController();
   active = run;
   welcome.hidden = true;
@@ -294,7 +291,7 @@ async function ask(message) {
   try {
     const response = await fetch('/v1/runs', {
       method: 'POST', signal: run.signal,
-      headers: { ...clientHeaders(), 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+      headers: { ...clientHeaders(), 'X-Chat-Id': chatId, 'Content-Type': 'application/json', Accept: 'text/event-stream' },
       body: JSON.stringify({ request_id: crypto.randomUUID(), message })
     });
     if (response.headers.has('X-Quota-Remaining')) {
@@ -323,8 +320,14 @@ async function ask(message) {
         return;
       }
       if (type === 'answer' && !answered) {
+        const latest = clearVersion();
+        if (latest !== version) {
+          acceptClear(latest);
+          return;
+        }
         showAnswer(data);
         answered = true;
+        saveTurn(message, data);
       }
       if (type === 'done') break;
     }
@@ -339,7 +342,8 @@ async function ask(message) {
       if (!answered) input.value = message;
       else smile();
       controls();
-      armExpiry();
+      const last = readThread(chatId).at(-1);
+      if (!answered && last && last.at + contextAge > Date.now()) expireContext(last.at);
     }
   }
 }
@@ -420,31 +424,248 @@ for (const button of examples) {
   button.addEventListener('click', () => ask(button.textContent));
 }
 stop.addEventListener('click', () => active?.abort());
-reset.addEventListener('click', async () => {
-  clearTimeout(expiry);
-  stopSmiling();
+// Display history is local. Only the opaque thread id accompanies a new question.
+const newChat = document.getElementById('new-chat');
+const openHistory = document.getElementById('open-history');
+const historyDialog = document.getElementById('history-dialog');
+const historyList = document.getElementById('history-list');
+const clearHistory = document.getElementById('clear-history');
+const historyNote = document.getElementById('history-note');
+const prefix = 'pa.history.v1.';
+const lastChat = 'pa.lastChat';
+const clearedAt = 'pa.historyClear';
+const clearChannel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('pa-history-clear') : null;
+
+function clearVersion() {
+  try { return localStorage.getItem(clearedAt); } catch { return null; }
+}
+let observedClear = clearVersion();
+
+function acceptClear(version) {
+  if (observedClear === version) return;
+  observedClear = version;
   active?.abort();
   active = null;
-  closeUnlock();
-  reset.disabled = true;
+  memory.clear();
+  restore(crypto.randomUUID());
+  if (historyDialog.open) renderHistory();
+}
+const week = 7 * 86400000;
+const contextAge = 30 * 60000;
+const validId = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+let chatId = crypto.randomUUID();
+let cleanupTimer;
+const memory = new Map();
+
+function warning(text) {
+  historyNote.textContent = text;
+  historyNote.hidden = false;
+}
+
+function readThread(id) {
+  if (memory.has(id)) return memory.get(id);
+  try {
+    const value = localStorage.getItem(prefix + id);
+    if (!value) return [];
+    const turns = JSON.parse(value);
+    if (!Array.isArray(turns)) return [];
+    return turns.filter(t => Number.isSafeInteger(t?.at) && typeof t.message === 'string' &&
+      typeof t.data?.answer === 'string' && t.data.answer.trim());
+  } catch {
+    warning('无法读取部分本机历史。');
+    return [];
+  }
+}
+
+function writeThread(id, turns) {
+  try {
+    if (turns.length) localStorage.setItem(prefix + id, JSON.stringify(turns));
+    else localStorage.removeItem(prefix + id);
+    memory.delete(id);
+  } catch {
+    memory.set(id, turns);
+    warning(turns.length ? '浏览器无法保存记录，新消息仅在当前页面可见。' : '无法删除本机记录，请检查浏览器存储权限。');
+  }
+}
+
+function threadIds() {
+  const ids = new Set(memory.keys());
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith(prefix) && validId.test(key.slice(prefix.length))) ids.add(key.slice(prefix.length));
+    }
+  } catch {
+    warning('浏览器未开放本机存储，历史仅在当前页面可见。');
+  }
+  return ids;
+}
+
+function rememberSelection() {
+  try {
+    sessionStorage.setItem(lastChat, chatId);
+    localStorage.setItem(lastChat, chatId);
+  } catch { /* A blocked storage area must not prevent a question. */ }
+}
+
+function expireContext(at) {
+  clearTimeout(expiry);
+  const notify = () => status('这段对话已闲置 30 分钟。历史仍可查看，继续提问请补充背景。');
+  const delay = at + contextAge - Date.now();
+  if (delay <= 0) notify();
+  else expiry = setTimeout(notify, delay);
+}
+
+function restore(id, keepDraft = false) {
+  const draft = keepDraft ? input.value : '';
+  chatId = id;
+  clearView('');
+  input.value = draft;
+  const turns = readThread(id);
+  if (turns.length) {
+    welcome.hidden = true;
+    for (const turn of turns) {
+      add(log, 'p', 'question restored', turn.message);
+      showAnswer(turn.data, true);
+    }
+    pane.scrollTop = pane.scrollHeight;
+    expireContext(turns.at(-1).at);
+  }
   controls();
+}
+
+function renderHistory() {
+  const threads = [...threadIds()].map(id => ({ id, turns: readThread(id) }))
+    .filter(row => row.turns.length)
+    .sort((a, b) => b.turns.at(-1).at - a.turns.at(-1).at);
+  historyList.replaceChildren();
+  clearHistory.disabled = !threads.length;
+  if (!threads.length) add(historyList, 'p', '', '还没有对话记录');
+  for (const { id, turns } of threads) {
+    const item = add(historyList, 'button', 'history-item', '');
+    item.type = 'button';
+    item.setAttribute('aria-current', String(id === chatId));
+    add(item, 'span', '', turns[0].message);
+    const date = new Date(turns.at(-1).at);
+    const time = add(item, 'time', '', date.toLocaleString('zh-CN', {
+      month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'
+    }) + ' · ' + turns.length + ' 轮');
+    time.dateTime = date.toISOString();
+    item.onclick = () => {
+      historyDialog.close();
+      if (id !== chatId) restore(id);
+      rememberSelection();
+    };
+  }
+}
+
+function pruneHistory() {
+  clearTimeout(cleanupTimer);
+  let next = Infinity;
+  const now = Date.now();
+  for (const id of threadIds()) {
+    const turns = readThread(id);
+    const fresh = turns.filter(t => t.at > now - week && t.at <= now);
+    for (const t of fresh) next = Math.min(next, t.at + week);
+    if (!fresh.length || fresh.length !== turns.length) {
+      writeThread(id, fresh);
+      if (id === chatId && !active) restore(id, true);
+    }
+  }
+  if (next !== Infinity) cleanupTimer = setTimeout(pruneHistory, Math.max(100, next - now));
+  if (historyDialog.open) renderHistory();
+}
+
+function saveTurn(message, data) {
+  const at = Date.now();
+  const turns = readThread(chatId);
+  turns.push({ at, message, data: { answer: data.answer, mode: data.mode, sources: data.sources } });
+  writeThread(chatId, turns);
+  rememberSelection();
+  expireContext(at);
+  pruneHistory();
+}
+
+newChat.onclick = () => {
+  restore(crypto.randomUUID());
+  rememberSelection();
+  input.focus();
+};
+openHistory.onclick = () => {
+  pruneHistory();
+  renderHistory();
+  historyDialog.showModal();
+};
+
+async function deleteHistory(all) {
+  if (!confirm(all ? '删除此浏览器中所有对话记录？此操作无法撤销。' : '清空当前对话？此操作无法撤销。')) return;
+  historyDialog.close();
+  const id = chatId;
+  active?.abort();
+  active = null;
+  reset.disabled = true;
+  if (all) {
+    // Also invalidate in-flight first replies, which have no storage key yet.
+    observedClear = crypto.randomUUID();
+    try { localStorage.setItem(clearedAt, observedClear); } catch { /* Use the channel below. */ }
+    clearChannel?.postMessage(observedClear);
+  }
+  for (const key of all ? threadIds() : [id]) writeThread(key, []);
+  restore(crypto.randomUUID());
+  rememberSelection();
   status('正在清空对话…');
   try {
-    const response = await fetch('/v1/session', { method: 'DELETE' });
+    const response = await fetch('/v1/session', {
+      method: 'DELETE', headers: all ? {} : { 'X-Chat-Id': id }
+    });
     if (!response.ok) throw new Error();
-    clearView('');
+    status('');
     refreshQuota();
   } catch {
-    status('服务端未确认清空，请重试。');
-    armExpiry();
+    status('服务端未确认清空，已切换到新对话。');
   } finally {
     reset.disabled = false;
     controls();
   }
+}
+
+reset.onclick = () => deleteHistory(false);
+clearHistory.onclick = () => deleteHistory(true);
+
+clearChannel?.addEventListener('message', event => acceptClear(event.data));
+window.addEventListener('storage', event => {
+  if (event.key === clearedAt) return acceptClear(event.newValue);
+  if (event.key !== null && !event.key.startsWith(prefix)) return;
+  if (event.key === null || event.key === prefix + chatId) {
+    const removed = event.newValue === null;
+    if (removed) {
+      active?.abort();
+      active = null;
+      memory.delete(chatId);
+    }
+    if (!active) restore(removed ? crypto.randomUUID() : chatId, true);
+  }
+  pruneHistory();
 });
+
+pruneHistory();
+try {
+  const selected = sessionStorage.getItem(lastChat) || localStorage.getItem(lastChat);
+  if (selected && validId.test(selected)) {
+    restore(selected);
+    sessionStorage.setItem(lastChat, selected);
+  }
+} catch { /* Storage is optional. */ }
 
 updates?.addEventListener('message', refreshQuota);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) refreshQuota();
+  if (!document.hidden) { pruneHistory(); refreshQuota(); }
 });
-window.addEventListener('pageshow', refreshQuota);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    const latest = clearVersion();
+    if (latest) acceptClear(latest);
+    pruneHistory();
+    if (!active) restore(chatId, true);
+  }
+  refreshQuota();
+});

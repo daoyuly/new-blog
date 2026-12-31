@@ -46,6 +46,7 @@ test('relay rejects other sites, unexpected routes, content types and oversized 
   assert.equal((await run('/v1/runs', 'POST', headers, 'bad JSON')).status, 400);
   assert.equal((await run('/v1/quota', 'POST', headers, body)).status, 400);
   assert.equal((await run('/v1/runs', 'POST', headers, { passphrase: 'fixture' })).status, 400);
+  assert.equal((await run('/v1/session', 'DELETE', { origin, 'x-chat-id': 'bad' })).status, 400);
   assert.equal(https.request.mock.callCount(), 0);
 });
 
@@ -106,6 +107,11 @@ test('relay pins ECS and forwards only client identity, status, multiple cookies
     assert.equal(options.headers.Cookie, 'pa_test=grant');
     assert.equal(options.method, 'POST');
     assert.deepEqual(JSON.parse(sent), { passphrase: 'fixture' });
+  }
+  const chat = '3612dfb8-cf99-4f2d-8e03-355dce441bf5';
+  for (const [url, method] of [['/v1/runs', 'POST'], ['/v1/session', 'DELETE'], ['/v1/quota', 'GET']]) {
+    await run(url, method, { ...headers, 'x-chat-id': chat }, body);
+    assert.equal(options.headers['X-Chat-Id'], method === 'GET' ? undefined : chat);
   }
   const from = async (ip, id) => {
     await run('/v1/runs', 'POST', { ...headers, 'x-client-id': id,
