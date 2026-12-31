@@ -52,6 +52,10 @@ module.exports = async function relay(req, res) {
   const path = '/v1/' + name;
   if (incoming !== path && target !== name) return fail(res, 404);
 
+  const chat = name !== 'quota' ? req.headers['x-chat-id'] : undefined;
+  if (chat !== undefined && (typeof chat !== 'string' ||
+      !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(chat))) return fail(res, 400);
+
   let body;
   if (req.method === 'POST') {
     if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] || '')) return fail(res, 415);
@@ -82,6 +86,7 @@ module.exports = async function relay(req, res) {
     }
     const cookies = cookie.split(';').map(s => s.trim()).filter(s => /^pa_(client|session|test)=/.test(s));
     if (cookies.length) headers.Cookie = cookies.join('; ');
+    if (chat) headers['X-Chat-Id'] = chat;
     if (origin) headers.Origin = origin;
     if (req.headers['x-client-id']) headers['X-Client-Id'] = req.headers['x-client-id'];
     if (body) {

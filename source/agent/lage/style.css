@@ -24,7 +24,14 @@ h1 { font-size:clamp(28px,3.8vw,46px); line-height:1.25; letter-spacing:-.035em;
 .bar strong:before { content:""; display:inline-block; width:9px; height:9px; border-radius:50%; background:#f7bc45; margin-right:10px }
 button,textarea { font:inherit; border:0; background:none; padding:0 }
 button { cursor:pointer }
-#reset { font-size:14px; text-decoration:underline; text-underline-offset:4px }
+.chat-actions { display:flex; align-items:center; gap:2px; white-space:nowrap }
+.chat-actions button { padding:6px 9px; font-size:14px; border-radius:10px; min-height:38px }
+.chat-actions button:enabled:hover { background:#e8f3e9 }
+.chat-actions button:disabled { background:none; opacity:.6 }
+#new-chat:enabled { background:#e1f3e8; font-weight:600 }
+#new-chat:enabled:hover { background:#cdebd9 }
+#new-chat span { margin-right:2px }
+#reset { color:#53655e; margin-right:-6px }
 .scroll { overflow:auto; flex:1; padding:20px 0; overflow-wrap:anywhere }
 h2 { font-size:clamp(18px,2vw,23px); margin:10px 0 20px }
 .examples { display:grid; gap:10px }
@@ -42,8 +49,8 @@ h2 { font-size:clamp(18px,2vw,23px); margin:10px 0 20px }
   .scroll { padding-block:12px }
 }
 .examples button:not(:disabled):hover { background:#eff5eb; border-color:#839e90 }
-form { display:flex; align-items:flex-end; gap:8px; border:1px solid #bccfc3; border-radius:16px; padding:12px; margin-top:12px; background:white }
-form:focus-within { border-color:#115849; box-shadow:0 0 0 2px #11584918 }
+.chat > form, #unlock { display:flex; align-items:flex-end; gap:8px; border:1px solid #bccfc3; border-radius:16px; padding:12px; margin-top:12px; background:white }
+.chat > form:focus-within, #unlock:focus-within { border-color:#115849; box-shadow:0 0 0 2px #11584918 }
 textarea { resize:none; min-width:0; flex:1; outline:none; color:inherit; line-height:1.6 }
 form button { border-radius:50%; background:#10594c; color:white; width:40px; height:40px; line-height:1; font-size:24px }
 button:disabled { background:#dae3d9; color:#486457; cursor:default }
@@ -63,16 +70,13 @@ small { line-height:1.55; text-align:center; color:#63746c; margin-top:12px; fon
   .scroll { padding:12px 0 }
   h2 { margin:4px 0 12px }
   .examples button { padding:8px 12px; font-size:15px }
-  form { padding:8px }
+  .chat > form, #unlock { padding:8px }
 }
 
 [hidden] { display:none !important }
 button:focus-visible, a:focus-visible, .scroll:focus-visible { outline:2px solid #25665b; outline-offset:2px }
 button:not(:disabled), a { transition:background-color .14s ease, color .14s ease }
 header a:hover { text-decoration:underline }
-#reset { text-decoration:none; padding:8px; margin-right:-8px; border-radius:8px }
-#reset:hover { background:#eff5eb }
-#reset:disabled { background:none; color:#64756b }
 form button svg { display:block; margin:auto; width:22px; height:22px }
 form button:not(:disabled):hover { background:#083f35 }
 #stop { font-size:14px; border-radius:12px; width:60px }
@@ -89,7 +93,7 @@ form button:not(:disabled):hover { background:#083f35 }
   .examples { gap:6px }
   #quota { font-size:12px; padding:2px 5px }
   .bar { gap:4px }
-  .bar strong, #reset { white-space:nowrap }
+  .bar strong { white-space:nowrap }
   #quota.testing { max-width:124px; line-height:1.35; text-align:center; border-radius:10px }
   .scroll { padding-block:8px }
   .chat { padding-inline:12px }
@@ -180,4 +184,42 @@ form button:not(:disabled):hover { background:#083f35 }
 @keyframes wave {
   33% { background-size:3px 12px,3px 17px,3px 7px,3px 5px,3px 10px }
   66% { background-size:3px 5px,3px 8px,3px 12px,3px 17px,3px 7px }
+}
+
+/* Conversation picker */
+#log .restored { animation:none }
+#history-note { color:#735427; font-size:13px; padding:6px 0 }
+#history-dialog {
+  width:min(450px,92vw); max-width:none; max-height:80dvh; padding:20px;
+  color:#1c322e; border:1px solid #dae4d9; border-radius:22px;
+  background:linear-gradient(#f0faef,#fffefa 110px); box-shadow:0 18px 80px #163d3033;
+}
+#history-dialog[open] { display:flex; flex-direction:column; gap:12px }
+#history-dialog::backdrop { background:#0c2e285c }
+#history-dialog form { display:flex; align-items:center; justify-content:space-between; margin:0 }
+#history-title { margin:0; font-size:20px }
+#history-dialog form button { background:transparent; color:#115849; width:36px; height:36px }
+#history-dialog form button:hover { background:#deeee4 }
+#history-info { font-size:13px; color:#51665b; margin:0 }
+#history-list { overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; padding:4px; margin:-4px; min-height:52px }
+#history-list p { color:#62746a; text-align:center; margin:20px 0 }
+.history-item { display:flex; width:100%; align-items:center; gap:10px; padding:12px; border-radius:12px; text-align:left }
+.history-item span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; flex:1 }
+.history-item time { font-size:12px; color:#53685e; font-variant-numeric:tabular-nums }
+.history-item:hover { background:#f2f5ec }
+.history-item[aria-current="true"] { background:#e0f3e8; box-shadow:inset 3px 0 #268062 }
+#clear-history { align-self:flex-end; color:#93482e; padding:7px 10px; border-radius:8px; font-size:14px }
+#clear-history:enabled:hover { background:#fceae0 }
+#clear-history:disabled { color:#75827b; background:none }
+@media(max-width:870px) {
+  .bar { flex-wrap:wrap; gap:4px; padding-block:5px }
+  .chat-actions { margin-left:auto }
+  .chat-actions button { font-size:13px; padding:5px 7px }
+  .bar strong { display:none }
+  #quota.testing { max-width:124px; line-height:1.35; text-align:center; border-radius:10px }
+}
+@media(max-width:360px) {
+  .chat-actions button { padding-inline:5px }
+  #new-chat span { display:none }
+  #history-dialog { padding:14px }
 }
