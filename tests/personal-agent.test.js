@@ -95,6 +95,19 @@ test('relay pins ECS and forwards only client identity, status, multiple cookies
       'Content-Length': Buffer.byteLength(JSON.stringify(body)) });
     assert.deepEqual(JSON.parse(sent), body);
   }
+  const from = async (ip, id) => {
+    await run('/v1/runs', 'POST', { ...headers, 'x-client-id': id,
+      'x-forwarded-for': '203.0.113.4', 'x-agent-rate-key': 'forged',
+      'x-vercel-forwarded-for': ip }, body);
+    assert.equal(options.headers['x-forwarded-for'], undefined);
+    assert.equal(options.headers['x-vercel-forwarded-for'], undefined);
+    return options.headers['X-Agent-Rate-Key'];
+  };
+  const key = await from('192.0.2.15', 'x');
+  assert.match(key, /^[a-f0-9]{64}$/);
+  assert.equal(key, await from('192.0.2.15', 'y'));
+  assert.notEqual(key, await from('2001:db8::1', 'x'));
+  assert.equal(await from('bad, address', 'x'), undefined);
   status = 429;
   const busy = await run('/v1/quota', 'GET');
   assert.equal(busy.status, 429);

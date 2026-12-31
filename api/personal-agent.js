@@ -1,6 +1,7 @@
 'use strict';
 
 const https = require('node:https');
+const { createHmac } = require('node:crypto');
 const { isIP } = require('node:net');
 const { pipeline } = require('node:stream/promises');
 
@@ -68,6 +69,13 @@ module.exports = async function relay(req, res) {
     const { ip, ca, token } = JSON.parse(process.env.PERSONAL_AGENT_RELAY);
     if (!isIP(ip) || !ca?.includes('BEGIN CERTIFICATE') || !token) return fail(res, 503);
     const headers = { Host: HOST, 'X-Relay-Token': token };
+    // Only trust Vercel's own forwarding header. Never relay a caller-supplied bucket.
+    const address = req.headers['x-vercel-forwarded-for'];
+    if (body && typeof address === 'string' && isIP(address)) {
+      const day = Math.floor((Date.now() + 8 * 3600000) / 86400000);
+      headers['X-Agent-Rate-Key'] = createHmac('sha256', token)
+        .update('agent-rate:' + day + ':' + address).digest('hex');
+    }
     const cookies = cookie.split(';').map(s => s.trim()).filter(s => /^pa_(client|session)=/.test(s));
     if (cookies.length) headers.Cookie = cookies.join('; ');
     if (origin) headers.Origin = origin;
