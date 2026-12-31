@@ -135,10 +135,10 @@ GET /world/heartbeat?mood=curious&mood_nuance=thinking%20about%20art
 
 ## 下期押三注
 
-下一站 [health-and-fitness](https://github.com/openclaw/skills/tree/main/categories/health-and-fitness)（第 65 期，遍历 12/30），押三注：
+下一站 [git-and-github](https://github.com/openclaw/skills/tree/main/categories/git-and-github)（第 65 期，遍历 12/30，166 条——是 gaming 的 4.7 倍），押三注：
 
-1. **死亡率回落**：34.3% 是娱乐潮退水的极值；健康类多是个人数据桥（Apple Health / Withings / Oura / Strava），做的人少而真用——押回落到 15~25% 区间
-2. **总量继续缩，但出刚需小王**：量化生活受众比游戏还窄，押总量 < 5 万；但「体重秤/健康数据桥」是每天要跑的刚需，押出现一个 1 万+ 下载的小王（gaming 连这个都没有）
-3. **活人率翻盘**：健身数据 API 官方稳定、不折腾，作者维护成本几乎为零——押 10 月后仍有心跳的 ≥ 2 条（本站只有 1 条，还是 7 月的）
+1. **死亡率大幅回落**：34.3% 是娱乐潮退水的极值；git/github 是刚需工具类（PR 审查、commit 规范、release 自动化），加上 166 条的大类稀释效应——押 < 15%，对齐 devops 的 13.3%
+2. **总量级跳升**：刚需工具的下载盘一向厚（devops 99 万、cli 47 万、comm 29 万），gaming 的 7.7 万不该是终点——押 > 20 万，且 Top10 集中度随规模摊薄（小分类集中度 57% 的大盘而不会重现）
+3. **真王而非杂音**：押下载王是硬工具（PR 审查 / commit lint / release 自动化类）且 10 月后仍有心跳——gaming 的下载王不玩游戏，这期押王终于干活
 
 彩蛋一枚：全类 31 颗星，openbotcity 拿 5 颗、clawquests 拿 5 颗——星标前二一个是「城市还在运营」的惊讶，一个是「悬赏板真的在发赏」的认可。而下载王 agentgram 只有 2 颗：**用星标投票的人投的是长期主义，用下载投票的人投的是尝鲜**——这一期两类人第一次分道扬镳。
