@@ -104,11 +104,23 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: calc(16px + env(safe-area-inset-bottom));
+      bottom: calc(30px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
+    }
+    #siteMark {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(7px + env(safe-area-inset-bottom));
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: rgba(243, 212, 138, 0.72);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
     }
     #dots {
       display: flex;
@@ -245,6 +257,7 @@
           <button class="action show" id="replayBtn" type="button">再玩一次</button>
         </div>
       </div>
+      <div id="siteMark">daoyuly.cn</div>
     </div>
     <div id="shareMask">
       <div id="shareGuide">
