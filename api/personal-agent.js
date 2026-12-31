@@ -36,7 +36,7 @@ async function readBody(req) {
 }
 
 module.exports = async function relay(req, res) {
-  res.setHeader('Cache-Control', 'private, no-store');
+  res.setHeader('Cache-Control', 'private, no-store, no-transform');
   const { host, origin, cookie = '' } = req.headers;
   if (host !== HOST || req.headers['sec-fetch-site'] === 'cross-site' ||
       ((origin !== undefined || req.method !== 'GET') && origin !== ORIGIN)) {

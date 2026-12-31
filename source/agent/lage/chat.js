@@ -226,15 +226,81 @@ function add(parent, tag, className, text) {
   return item;
 }
 
-function showAnswer(data, restoring = false) {
-  if (typeof data.answer !== 'string' || !data.answer.trim()) throw new Error();
+function atBottom() {
+  return pane.scrollHeight - pane.clientHeight - pane.scrollTop <= 24;
+}
+
+// Keep one text node per answer. Batch bursts from a buffering proxy into
+// short frames without waiting for the visual queue to save the final answer.
+function startReply(restoring = false) {
+  const follow = atBottom();
   const reply = add(log, 'div', restoring ? 'reply restored' : 'reply', '');
+  const mode = add(reply, 'div', 'mode', '拉哥正在回答');
+  const body = add(reply, 'p', 'answer', '');
+  const text = document.createTextNode('');
+  body.append(text);
+  const sources = add(reply, 'div', 'sources', '');
+  reply.setAttribute('aria-busy', 'true');
+  reply.classList.add('streaming');
+  sources.hidden = true;
+  statusLine.textContent = '';
+  if (follow && !restoring) pane.scrollTop = pane.scrollHeight;
+
+  let frame;
+  let target = '';
+  let complete = false;
+  function draw() {
+    frame = undefined;
+    if (!reply.isConnected) return;
+    const follow = atBottom();
+    const rest = target.slice(text.length);
+    // A new question or a hidden tab should never wait behind an animation.
+    const immediate = restoring || reducedMotion.matches || document.hidden || reply !== log.lastChild;
+    if (immediate || rest.length <= 3) {
+      text.appendData(rest);
+    } else {
+      const chars = Array.from(rest);
+      text.appendData(chars.slice(0, Math.max(2, Math.ceil(chars.length / 8))).join(''));
+    }
+    if (text.length < target.length) {
+      frame = requestAnimationFrame(draw);
+    } else if (complete) {
+      sources.hidden = false;
+      reply.classList.remove('streaming');
+      reply.removeAttribute('aria-busy');
+    }
+    if (follow && !restoring && reply === log.lastChild) pane.scrollTop = pane.scrollHeight;
+  }
+
+  return {
+    mode, sources,
+    append(chunk) {
+      target += chunk;
+      if (!frame) draw();
+    },
+    finish(answer) {
+      complete = true;
+      // A repaired answer supersedes every provisional character and source.
+      if (!answer.startsWith(target)) text.data = answer;
+      target = answer;
+      cancelAnimationFrame(frame);
+      draw();
+    },
+    discard() {
+      cancelAnimationFrame(frame);
+      reply.remove();
+    }
+  };
+}
+
+function showAnswer(data, restoring = false, preview) {
+  if (typeof data.answer !== 'string' || !data.answer.trim()) throw new Error();
+  const reply = preview || startReply(restoring);
   const label = data.mode === 'profile' && !data.sources?.length
     ? '画像概括'
     : modes[data.mode] || 'AI 生成 · Kimi';
-  add(reply, 'div', 'mode', label);
-  add(reply, 'p', 'answer', data.answer);
-  const sources = add(reply, 'div', 'sources', '');
+  reply.mode.textContent = label;
+  const sources = reply.sources;
   for (const source of Array.isArray(data.sources) ? data.sources : []) {
     try {
       const url = new URL(source.url, 'https://www.daoyuly.cn/');
@@ -245,8 +311,7 @@ function showAnswer(data, restoring = false) {
       link.rel = 'noopener noreferrer';
     } catch { /* Ignore malformed links. */ }
   }
-  statusLine.textContent = '';
-  if (!restoring) pane.scrollTop += reply.getBoundingClientRect().top - pane.getBoundingClientRect().top - 16;
+  reply.finish(data.answer);
 }
 
 // SSE frames may split in the middle of a character or a CRLF pair.
@@ -284,7 +349,8 @@ async function ask(message) {
   welcome.hidden = true;
   input.value = '';
   controls();
-  add(log, 'p', 'question', message);
+  const question = add(log, 'p', 'question', message);
+  let preview;
   status('正在发送…');
   let answered = false;
   const epoch = quotaEpoch;
@@ -314,20 +380,35 @@ async function ask(message) {
     }
     for await (const { type, data } of events(response.body)) {
       if (active !== run) return;
-      if (type === 'progress' && !answered) status(data.message);
+      if (run.signal.aborted) throw new Error();
+      if (type === 'progress' && !preview) {
+        const follow = atBottom();
+        statusLine.textContent = data.message;
+        if (follow) pane.scrollTop = pane.scrollHeight;
+      }
+      if (type === 'reset') {
+        preview?.discard();
+        preview = undefined;
+        statusLine.textContent = '正在核对回答…';
+      }
+      if (type === 'delta' && typeof data.text === 'string' && data.text) {
+        preview ??= startReply();
+        preview.append(data.text);
+      }
       if (type === 'error') {
         status(data.message || '暂时无法回答，请稍后重试。');
         return;
       }
-      if (type === 'answer' && !answered) {
+      if (type === 'answer') {
         const latest = clearVersion();
         if (latest !== version) {
           acceptClear(latest);
           return;
         }
-        showAnswer(data);
+        showAnswer(data, false, preview);
         answered = true;
         saveTurn(message, data);
+        break;
       }
       if (type === 'done') break;
     }
@@ -337,6 +418,10 @@ async function ask(message) {
     updates?.postMessage('refresh');
     if (active === run && !answered) status(run.signal.aborted ? '已停止回答。' : '连接中断，请重新发送问题。');
   } finally {
+    if (!answered) {
+      preview?.discard();
+      question.remove();
+    }
     if (active === run) {
       active = null;
       if (!answered) input.value = message;
