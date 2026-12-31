@@ -25,6 +25,17 @@ h2 { font-size:clamp(18px,2vw,23px); margin:10px 0 20px }
 .examples { display:grid; gap:10px }
 .examples button { border:1px solid #dce4da; border-radius:12px; text-align:left; padding:10px 16px; display:flex; justify-content:space-between; align-items:center }
 .examples button:after { content:"↗"; color:#648679 }
+.examples button:last-child { background:#f1f7f2; border-color:#c8dace }
+@media(min-width:980px) {
+  .examples { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .examples button:last-child { grid-column:1/-1 }
+}
+@media(min-width:761px) and (max-width:979px) {
+  .examples { gap:7px }
+  .examples button { padding:6px 12px; font-size:15px }
+  h2 { margin:0 0 10px }
+  .scroll { padding-block:12px }
+}
 .examples button:not(:disabled):hover { background:#eff5eb; border-color:#839e90 }
 form { display:flex; align-items:flex-end; gap:8px; border:1px solid #bccfc3; border-radius:16px; padding:12px; margin-top:12px; background:white }
 form:focus-within { border-color:#115849; box-shadow:0 0 0 2px #11584918 }
