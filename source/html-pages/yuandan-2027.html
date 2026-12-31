@@ -122,6 +122,16 @@
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
       pointer-events: none;
     }
+    #siteMark a {
+      pointer-events: auto;
+      color: inherit;
+      text-decoration: none;
+    }
+    #siteMark a:hover,
+    #siteMark a:focus {
+      color: var(--gold);
+      text-decoration: underline;
+    }
     #dots {
       display: flex;
       gap: 10px;
@@ -257,7 +267,7 @@
           <button class="action show" id="replayBtn" type="button">再玩一次</button>
         </div>
       </div>
-      <div id="siteMark">daoyuly.cn</div>
+      <div id="siteMark"><a href="https://www.daoyuly.cn/" target="_top" rel="noopener">daoyuly.cn</a></div>
     </div>
     <div id="shareMask">
       <div id="shareGuide">
