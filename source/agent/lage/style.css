@@ -11,7 +11,7 @@ main { margin-block:auto; padding:48px 0 64px; display:grid; grid-template-colum
 h1 { font-size:clamp(28px,3.8vw,46px); line-height:1.25; letter-spacing:-.035em; margin:22px 0 14px }
 .intro p { font-size:17px; max-width:22em; color:#52625c; margin:0 0 22px }
 .intro a { font-size:14px }
-.chat { background:#fffefa; border:1px solid #d8ded4; border-radius:24px; box-shadow:0 16px 48px #163d3010; padding:0 28px 16px; display:flex; flex-direction:column; height:clamp(580px,75svh,720px); min-width:0 }
+.chat { background:radial-gradient(ellipse 90% 45% at 0 0,#e4f7e9,transparent),#fffefa; border:1px solid #d8ded4; border-radius:24px; box-shadow:0 16px 48px #163d3010; padding:0 28px 16px; display:flex; flex-direction:column; height:clamp(580px,75svh,720px); min-width:0 }
 .bar { border-bottom:1px solid #e7e9e1; min-height:64px; gap:8px }
 #quota { font-size:13px; font-variant-numeric:tabular-nums; margin-right:auto; color:#205d50; background:#eaf4ed; padding:2px 9px; border-radius:20px }
 #quota.empty { color:#814810; background:#fff1d1 }
@@ -49,7 +49,7 @@ form button { border-radius:50%; background:#10594c; color:white; width:40px; he
 button:disabled { background:#dae3d9; color:#486457; cursor:default }
 small { line-height:1.55; text-align:center; color:#63746c; margin-top:12px; font-size:12px }
 .question,.answer { white-space:pre-wrap; margin:0 0 14px }
-.question { width:fit-content; max-width:88%; margin-left:auto; padding:8px 15px; background:#10594c; color:white; border-radius:16px 16px 4px }
+.question { box-shadow:0 4px 12px #10594c15; width:fit-content; max-width:88%; margin-left:auto; padding:8px 15px; background:linear-gradient(110deg,#146957,#10594c); color:white; border-radius:18px 16px 4px }
 .sources { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; margin-bottom:24px }
 @media(max-width:760px) {
   header { padding:14px 0; font-size:14px }
@@ -78,9 +78,6 @@ form button:not(:disabled):hover { background:#083f35 }
 #stop { font-size:14px; border-radius:12px; width:60px }
 .scroll { min-height:0; scrollbar-width:thin; scrollbar-color:#c1d4c8 transparent }
 #status { font-size:14px; color:#485e55 }
-#status.busy:before { content:""; display:inline-block; width:8px; height:8px; background:#e0a42f; border-radius:50%; margin-right:8px; animation:pulse 1s infinite alternate }
-@keyframes pulse { to { opacity:.3 } }
-@media(prefers-reduced-motion:reduce) { #status.busy:before { animation:none } }
 .reply { margin-bottom:20px }
 .mode { font-size:13px; font-weight:600; color:#41695f; margin-bottom:5px }
 .sources { margin:0; font-size:13px }
@@ -135,4 +132,52 @@ form button:not(:disabled):hover { background:#083f35 }
 @keyframes lage-nod { 50% { transform:translateY(6px) rotate(-4deg) } }
 @media(prefers-reduced-motion:reduce) {
   #lage-avatar * { animation:none !important; transition:none !important }
+}
+
+/* Keep motion and the focus halo confined to the chat composer. */
+#chat-form {
+  position:relative;
+  border-radius:19px;
+  background:linear-gradient(white,white) padding-box,
+    linear-gradient(110deg,#147560,#63ccb6,#8ba6dd,#f1bd5c,#147560) border-box;
+  background-size:100% 100%,250% 100%;
+  transition:box-shadow .2s, border-color .2s;
+}
+#chat-form:focus-within {
+  border-color:transparent;
+  box-shadow:0 0 0 1px #207e6855,0 5px 22px #379b8026;
+}
+#chat-form textarea { caret-color:#137960; scrollbar-width:thin }
+#chat-form button[type=submit]:enabled {
+  background:linear-gradient(140deg,#188165,#08493f);
+  box-shadow:0 3px 10px #10594c32;
+}
+.mode:before { content:"✦"; color:#cd8411; font-size:16px; margin-right:6px }
+#status.busy:not(:empty):before {
+  content:"";
+  display:inline-block;
+  width:23px;
+  height:18px;
+  margin-right:8px;
+  vertical-align:middle;
+  --bar:linear-gradient(#137a63,#41ad92);
+  background:var(--bar) left center,var(--bar) 5px center,
+    linear-gradient(#f7bd4d,#db9110) 10px center,var(--bar) 15px center,var(--bar) right center;
+  background-repeat:no-repeat;
+  background-size:3px 6px,3px 12px,3px 18px,3px 10px,3px 5px;
+}
+@media(prefers-reduced-motion:no-preference) {
+  #chat-form:focus-within { animation:aurora 4s ease-in-out infinite alternate }
+  #chat-form button[type=submit],.examples button { transition:transform .22s cubic-bezier(.25,1.6,.45,1),background-color .2s }
+  #chat-form button[type=submit]:enabled:hover,.examples button:enabled:hover { transform:translateY(-2px) }
+  #chat-form button[type=submit]:enabled:active { transform:scale(.9) }
+  #status.busy:not(:empty):before { animation:wave .85s ease-in-out infinite }
+  .question { animation:arrive .36s cubic-bezier(.24,1.52,.45,1); transform-origin:right bottom }
+  .reply { animation:arrive .32s ease-out; transform-origin:left top }
+}
+@keyframes aurora { to { background-position:0 0,100% 0 } }
+@keyframes arrive { from { opacity:0; transform:translateY(8px) scale(.95) } }
+@keyframes wave {
+  33% { background-size:3px 12px,3px 17px,3px 7px,3px 5px,3px 10px }
+  66% { background-size:3px 5px,3px 8px,3px 12px,3px 17px,3px 7px }
 }
