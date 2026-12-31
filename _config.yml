@@ -115,6 +115,7 @@ ignore:
   - '**/agentic-design-patterns/**'
   - '**/gpu-learning-daily/**'
   - '**/TKDE/**'
+  - '**/oss-research/**'
 
 # Extensions
 ## Plugins: https://hexo.io/plugins/
