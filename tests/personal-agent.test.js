@@ -135,3 +135,37 @@ test('relay pins ECS and forwards only client identity, status, multiple cookies
   assert.equal((await run('/v1/session', 'DELETE', { origin })).status, 502);
   assert.equal(options.path, '/v1/session');
 });
+
+test('relay forwards the first delta while the upstream is still open', { timeout: 3000 }, async t => {
+  const prev = process.env.PERSONAL_AGENT_RELAY;
+  process.env.PERSONAL_AGENT_RELAY = JSON.stringify({
+    ip: '192.0.2.10', ca: '-----BEGIN CERTIFICATE-----', token: 'fixture'
+  });
+  t.after(() => {
+    if (prev === undefined) delete process.env.PERSONAL_AGENT_RELAY;
+    else process.env.PERSONAL_AGENT_RELAY = prev;
+  });
+  const reply = new Readable({ read() {} });
+  reply.statusCode = 200;
+  reply.headers = { 'content-type': 'text/event-stream' };
+  t.mock.method(https, 'request', () => {
+    const upstream = new EventEmitter();
+    upstream.end = () => upstream.emit('response', reply);
+    upstream.destroy = () => reply.destroy();
+    return upstream;
+  });
+  const req = Object.assign(Readable.from([]), { url: '/v1/runs', method: 'POST', body,
+    headers: { host, origin, 'content-type': 'application/json' } });
+  const chunks = [];
+  const res = new Writable({ write(chunk, _, next) { chunks.push(chunk.toString()); next(); } });
+  res.setHeader = () => {};
+  const pending = relay(req, res);
+  const first = 'event: delta\ndata: {"text":"你好，"}\n\n';
+  reply.push(first);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(chunks, [first]);
+  reply.push('event: done\ndata: {}\n\n');
+  reply.push(null);
+  await pending;
+  assert.equal(chunks.length, 2);
+});
