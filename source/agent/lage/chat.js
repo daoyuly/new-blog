@@ -52,6 +52,77 @@ function smile() {
   }, 2000);
 }
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const sparks = new Set();
+let sparkFrame;
+
+function sparkle(x, y, count) {
+  if (reducedMotion.matches || !form.animate) return;
+  for (let i = 0; i < count; i++) {
+    if (sparks.size >= 18) {
+      const oldest = sparks.values().next().value;
+      oldest.effect.target.remove();
+      oldest.cancel();
+      sparks.delete(oldest);
+    }
+    const star = document.createElement('span');
+    star.className = 'chat-spark';
+    star.setAttribute('aria-hidden', 'true');
+    const size = i % 2 ? 9 : 14;
+    Object.assign(star.style, {
+      position: 'absolute', pointerEvents: 'none', zIndex: '3',
+      left: (x - size / 2) + 'px', top: (y - size / 2) + 'px',
+      width: size + 'px', height: size + 'px',
+      background: i % 2 ? '#20b594' : '#f2ac2c',
+      clipPath: 'polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)'
+    });
+    form.append(star);
+    const dx = (i % 2 ? 1 : -1) * (5 + Math.random() * 17);
+    const dy = -20 - Math.random() * 23;
+    const animation = star.animate([
+      { transform: 'scale(.25)', opacity: .8 },
+      { transform: `translate(${dx / 2}px,${dy / 3}px) rotate(20deg)`, opacity: 1, offset: .32 },
+      { transform: `translate(${dx}px,${dy}px) rotate(85deg) scale(.15)`, opacity: 0 }
+    ], { duration: 520 + Math.random() * 220, easing: 'ease-out' });
+    sparks.add(animation);
+    animation.onfinish = animation.oncancel = () => {
+      star.remove();
+      sparks.delete(animation);
+    };
+  }
+}
+
+// Mirror the complete line so edits in the middle preserve the textarea's wrapping.
+function sparkleAtCaret() {
+  if (!input.value || input.readOnly || document.activeElement !== input) return;
+  const mirror = document.createElement('div');
+  const style = getComputedStyle(input);
+  Object.assign(mirror.style, {
+    position: 'absolute', visibility: 'hidden', pointerEvents: 'none',
+    width: input.clientWidth + 'px', padding: style.padding, font: style.font,
+    lineHeight: style.lineHeight, letterSpacing: style.letterSpacing,
+    whiteSpace: style.whiteSpace, overflowWrap: style.overflowWrap,
+    wordBreak: style.wordBreak, tabSize: style.tabSize
+  });
+  const pos = input.selectionStart;
+  mirror.textContent = input.value.slice(0, pos);
+  const tail = document.createElement('span');
+  tail.textContent = input.value.slice(pos) || '\u200b';
+  mirror.append(tail);
+  form.append(mirror);
+  const x = tail.offsetLeft - input.scrollLeft;
+  const y = tail.offsetTop - input.scrollTop;
+  mirror.remove();
+  if (y >= -5 && y < input.clientHeight) sparkle(input.offsetLeft + x, input.offsetTop + y + 4, 2);
+}
+
+// IMEs may report both compositionend and a final input in the same frame.
+function scheduleSparkle() {
+  if (reducedMotion.matches || !form.animate) return;
+  cancelAnimationFrame(sparkFrame);
+  sparkFrame = requestAnimationFrame(sparkleAtCaret);
+}
+
 // Use a site-local random identifier, without collecting browser characteristics.
 // The server's independent HttpOnly cookie also works with storage disabled.
 function clientHeaders() {
@@ -208,6 +279,7 @@ async function* events(body) {
 
 async function ask(message) {
   if (!message || active || reset.disabled || exhausted()) return;
+  sparkle(send.offsetLeft + send.offsetWidth / 2, send.offsetTop + 6, 6);
   clearTimeout(expiry);
   stopSmiling();
   const run = new AbortController();
@@ -326,9 +398,13 @@ window.addEventListener('pagehide', closeUnlock);
 
 input.addEventListener('focus', updateAvatar);
 input.addEventListener('blur', updateAvatar);
-input.addEventListener('input', () => {
+input.addEventListener('compositionend', event => {
+  if (event.data) scheduleSparkle();
+});
+input.addEventListener('input', event => {
   stopSmiling();
   controls();
+  if (!event.isComposing && event.inputType?.startsWith('insert')) scheduleSparkle();
 });
 input.addEventListener('keydown', event => {
   if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
