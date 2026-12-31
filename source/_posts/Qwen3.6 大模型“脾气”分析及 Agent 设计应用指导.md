@@ -2,7 +2,7 @@
 title: Qwen3.6 大模型“脾气”分析及 Agent 设计应用指导
 tags:
   - 大模型研究
-  - daoyuzhai
+  - 盗愚斋
 description: 大模型的“脾气”并非拟人化的修辞，而是由其**模型架构、训练数据、对齐算法（RLHF）** 共同塑造的统计行为模式
 abbrlink: 28698
 date: 2026-08-19 20:49:08

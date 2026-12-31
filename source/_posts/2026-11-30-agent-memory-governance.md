@@ -1,7 +1,7 @@
 ---
 title: 记忆可治理，Agent 才有复利
 tags:
-  - daoyuzhai
+  - 盗愚斋
   - AI
   - Agent
   - Memory

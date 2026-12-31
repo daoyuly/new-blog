@@ -1,7 +1,7 @@
 ---
 title: AI 发展的反思考：低欲望是 AI 的核弹杀手
 tags:
-  - daoyuzhai
+  - 盗愚斋
   - AI
   - 洞察
 description: >-

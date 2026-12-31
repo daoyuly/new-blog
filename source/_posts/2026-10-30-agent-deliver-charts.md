@@ -1,7 +1,7 @@
 ---
 title: 让你的 Agent 交付图表
 tags:
-  - daoyuzhai
+  - 盗愚斋
 description: 让AI交付图表，让图表成为自己思考的语言
 abbrlink: 59847
 date: 2026-10-30 09:39:00

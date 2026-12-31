@@ -20,6 +20,21 @@
       "headers": { "Location": "https://www.daoyuly.cn/2026/clean-disk-windows-storage/" }
     },
     {
+      "src": "/daoyuzhai(/index\\.html|/)?",
+      "status": 308,
+      "headers": { "Location": "https://www.daoyuly.cn/盗愚斋/" }
+    },
+    {
+      "src": "/tags/daoyuzhai(/index\\.html|/)?",
+      "status": 308,
+      "headers": { "Location": "https://www.daoyuly.cn/tags/盗愚斋/" }
+    },
+    {
+      "src": "/categories/daoyuzhai(/index\\.html|/)?",
+      "status": 308,
+      "headers": { "Location": "https://www.daoyuly.cn/categories/盗愚斋/" }
+    },
+    {
       "src": "/worth-deleting(/index\\.html|/)?",
       "status": 308,
       "headers": {

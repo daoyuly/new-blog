@@ -2,7 +2,7 @@
 title: 写下想法，看见思路
 sticky: 101
 tags:
-  - daoyuzhai
+  - 盗愚斋
 description: "这个小工具能帮助你思考，让你的判断被看见"
 date: 2026-12-24 19:53:02
 ---

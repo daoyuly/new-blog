@@ -1,7 +1,7 @@
 ---
 title: 从提示词到图：AI 应用工程的六次范式跃迁
 tags:
-  - daoyuzhai
+  - 盗愚斋
   - AI
   - Agent
   - 范式

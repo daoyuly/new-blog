@@ -1,7 +1,7 @@
 ---
 title: 芦苇之思(2026-12-08)-Personal Computer as Personal Agent
 tags:
-  - daoyuzhai
+  - 盗愚斋
 description: "Personal Computer as Personal Agent"
 abbrlink: 39217
 date: 2026-12-08 18:52:00

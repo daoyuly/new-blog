@@ -2,7 +2,7 @@
 title: 北漂的日子（19）关于chatGPT
 tags:
   - 北漂生活
-  - daoyuzhai
+  - 盗愚斋
   
 abbrlink: 35254
 date: 2023-05-27 23:21:10

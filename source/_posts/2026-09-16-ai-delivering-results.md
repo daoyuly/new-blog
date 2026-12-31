@@ -3,7 +3,7 @@ title: AI交付结果：到底什么是"结果"？
 tags:
   - AI
   - 产品思考
-  - daoyuzhai
+  - 盗愚斋
 categories:
   - 产品
 abbrlink: 7101

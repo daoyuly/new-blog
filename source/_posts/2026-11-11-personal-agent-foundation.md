@@ -1,7 +1,7 @@
 ---
 title: 先有 Personal Agent，才有业务 Agent
 tags:
-  - daoyuzhai
+  - 盗愚斋
   - AI
   - Agent
 description: >-
