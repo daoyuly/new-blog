@@ -137,6 +137,15 @@ const SERIES = [
     topicRedirect: false,
     legacyTagSlugs: ['TKDE', '技术蒸馏'],
   },
+  {
+    key: 'oss-research',
+    title: '开源项目研究',
+    source: 'source/oss-research',
+    lead: '2026 年 3 月至 12 月每日自动生成的开源 AI Agent 项目分析报告，按项目归档。系列已停更；报告多基于 README 与文件统计，细节以各项目源码为准。',
+    defaultTag: '开源项目研究',
+    order: 'date-desc',
+    topicRedirect: false,
+  },
 ];
 
 function escapeHtml(str) {

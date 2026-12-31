@@ -48,6 +48,11 @@ noHeader: true
     <p>会议演讲与工程实践的技术蒸馏。把 AICon、QCon 等分享收成可检索的笔记，从 Agent、推理、数据到行业落地。</p>
     <span>200 篇</span>
   </a>
+  <a class="hub-card" href="/oss-research/">
+    <h2>开源项目研究</h2>
+    <p>2026 年 3 月至 12 月自动生成的开源 AI Agent 项目分析报告，按 31 个项目归档。已停更。</p>
+    <span>已停更 · 254 篇</span>
+  </a>
   <a class="hub-card" href="/topics/beauty-of-learning/">
     <h2>学习之美</h2>
     <p>学习的本质是认知的重塑。从有效提问、学习公式、认知模型出发，探索如何在学习中找到美与秩序。</p>
