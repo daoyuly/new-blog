@@ -43,14 +43,14 @@ module.exports = async function relay(req, res) {
     return fail(res, 403);
   }
   // Vercel can expose either the original URL or the function destination.
-  const name = ROUTES.get(req.method);
+  const [incoming, query] = req.url.split('?');
+  const routed = incoming === '/api/personal-agent.js' || incoming === '/api/personal-agent';
+  const target = routed ? (new URLSearchParams(query).get('route') || req.query?.route) : null;
+  const unlock = req.method === 'POST' && (incoming === '/v1/quota' || target === 'quota');
+  const name = unlock ? 'quota' : ROUTES.get(req.method);
   if (!name) return fail(res, 405);
   const path = '/v1/' + name;
-  const [incoming, query] = req.url.split('?');
-  if (incoming !== path && !(
-    (incoming === '/api/personal-agent.js' || incoming === '/api/personal-agent') &&
-    (new URLSearchParams(query).get('route') || req.query?.route) === name
-  )) return fail(res, 404);
+  if (incoming !== path && target !== name) return fail(res, 404);
 
   let body;
   if (req.method === 'POST') {
@@ -59,7 +59,11 @@ module.exports = async function relay(req, res) {
     try {
       body = await readBody(req);
       if (!body || body.length > MAX_BODY) return fail(res, 413);
-      JSON.parse(body.toString('utf8'));
+      const data = JSON.parse(body.toString('utf8'));
+      if (unlock && (typeof data?.passphrase !== 'string' || Object.keys(data).length !== 1)) {
+        return fail(res, 400);
+      }
+      if (!unlock && data?.passphrase !== undefined) return fail(res, 400);
     } catch {
       return fail(res, 400);
     }
@@ -76,7 +80,7 @@ module.exports = async function relay(req, res) {
       headers['X-Agent-Rate-Key'] = createHmac('sha256', token)
         .update('agent-rate:' + day + ':' + address).digest('hex');
     }
-    const cookies = cookie.split(';').map(s => s.trim()).filter(s => /^pa_(client|session)=/.test(s));
+    const cookies = cookie.split(';').map(s => s.trim()).filter(s => /^pa_(client|session|test)=/.test(s));
     if (cookies.length) headers.Cookie = cookies.join('; ');
     if (origin) headers.Origin = origin;
     if (req.headers['x-client-id']) headers['X-Client-Id'] = req.headers['x-client-id'];
@@ -101,7 +105,7 @@ module.exports = async function relay(req, res) {
       return fail(res, 502);
     }
     res.statusCode = reply.statusCode;
-    for (const key of ['content-type', 'set-cookie', 'x-quota-remaining', 'x-quota-reset', 'retry-after']) {
+    for (const key of ['content-type', 'set-cookie', 'x-quota-remaining', 'x-quota-reset', 'x-quota-testing', 'retry-after']) {
       if (reply.headers[key] !== undefined) res.setHeader(key, reply.headers[key]);
     }
     res.flushHeaders?.();

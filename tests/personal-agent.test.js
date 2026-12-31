@@ -44,6 +44,8 @@ test('relay rejects other sites, unexpected routes, content types and oversized 
   const headers = { origin, 'content-type': 'application/json' };
   assert.equal((await run('/v1/runs', 'POST', headers, { message: '字'.repeat(3000) })).status, 413);
   assert.equal((await run('/v1/runs', 'POST', headers, 'bad JSON')).status, 400);
+  assert.equal((await run('/v1/quota', 'POST', headers, body)).status, 400);
+  assert.equal((await run('/v1/runs', 'POST', headers, { passphrase: 'fixture' })).status, 400);
   assert.equal(https.request.mock.callCount(), 0);
 });
 
@@ -67,7 +69,7 @@ test('relay pins ECS and forwards only client identity, status, multiple cookies
       response.statusCode = status;
       response.headers = {
         'content-type': 'text/event-stream', 'set-cookie': cookies,
-        'x-quota-remaining': '0', 'x-quota-reset': '123456', 'retry-after': '60',
+        'x-quota-remaining': '0', 'x-quota-reset': '123456', 'x-quota-testing': '1', 'retry-after': '60',
         'x-relay-token': 'server-only', location: 'https://example.com'
       };
       upstream.emit('response', response);
@@ -94,6 +96,16 @@ test('relay pins ECS and forwards only client identity, status, multiple cookies
       'X-Relay-Token': cfg.token, 'X-Client-Id': 'x', 'Content-Type': 'application/json',
       'Content-Length': Buffer.byteLength(JSON.stringify(body)) });
     assert.deepEqual(JSON.parse(sent), body);
+  }
+  for (const target of ['/v1/quota', '/api/personal-agent.js?route=quota']) {
+    const result = await run(target, 'POST', { ...headers, cookie: 'pa_test=grant; blog=other' },
+      { passphrase: 'fixture' });
+    assert.equal(result.status, 200);
+    assert.equal(result.headers['x-quota-testing'], '1');
+    assert.equal(options.path, '/v1/quota');
+    assert.equal(options.headers.Cookie, 'pa_test=grant');
+    assert.equal(options.method, 'POST');
+    assert.deepEqual(JSON.parse(sent), { passphrase: 'fixture' });
   }
   const from = async (ip, id) => {
     await run('/v1/runs', 'POST', { ...headers, 'x-client-id': id,

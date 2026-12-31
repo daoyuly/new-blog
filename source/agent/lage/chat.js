@@ -1,6 +1,6 @@
 'use strict';
 
-const form = document.querySelector('form');
+const form = document.getElementById('chat-form');
 const input = form.querySelector('textarea');
 const send = form.querySelector('[type=submit]');
 const stop = document.getElementById('stop');
@@ -12,12 +12,20 @@ const statusLine = document.getElementById('status');
 const modes = { model: 'AI 生成 · Kimi', profile: '公开资料', smalltalk: '闲聊', fallback: '检索结果', notice: '拉哥提示', weather: '天气预报' };
 const quota = document.getElementById('quota');
 const limit = document.getElementById('limit');
+const unlockToggle = document.getElementById('unlock-toggle');
+const unlock = document.getElementById('unlock');
+const passphrase = document.getElementById('passphrase');
+const unlockStatus = document.getElementById('unlock-status');
+const unlockButton = unlock.querySelector('button');
+const normalQuotaTitle = quota.title;
 const avatar = document.getElementById('lage-avatar');
 const examples = welcome.querySelectorAll('button');
 const greeting = welcome.querySelector('h2');
 const initialGreeting = greeting.textContent;
 const updates = typeof BroadcastChannel === 'function' ? new BroadcastChannel('pa-quota') : null;
 let remaining;
+let testing = false;
+let quotaEpoch = 0;
 let resetAt = 0;
 let refreshTimer;
 let active;
@@ -60,17 +68,36 @@ function clientHeaders() {
   }
 }
 
-function setQuota(left, reset, response) {
+function exhausted() {
+  return remaining === 0 && !testing;
+}
+
+function closeUnlock() {
+  unlock.hidden = true;
+  passphrase.value = '';
+  unlockStatus.textContent = '';
+  unlockToggle.textContent = '输入口令';
+  unlockToggle.setAttribute('aria-expanded', 'false');
+  form.hidden = false;
+}
+
+function setQuota(left, reset, response, grant, epoch) {
   if (!Number.isInteger(left) || left < 0 || left > 10 ||
       !Number.isSafeInteger(reset) || reset <= 0) return;
   // Older responses can arrive after a newer tab has used another turn.
-  if (reset < resetAt || (reset === resetAt && left > remaining)) return;
+  if (reset < resetAt || (reset === resetAt && (epoch !== quotaEpoch || left > remaining))) return;
+  // Ignore quota requests that were already in flight when a grant changed.
+  if (grant !== testing) quotaEpoch++;
+  testing = grant;
   remaining = left;
   resetAt = reset;
-  quota.textContent = `今日剩余 ${left} 轮`;
-  quota.classList.toggle('empty', left === 0);
-  limit.hidden = left !== 0;
-  greeting.textContent = left === 0 ? '下次可以问我' : initialGreeting;
+  quota.classList.toggle('testing', testing);
+  quota.textContent = testing ? '测试模式 · 北京时间零点失效' : `今日剩余 ${left} 轮`;
+  quota.title = testing ? '本浏览器已解除今日 10 轮限制，全站模型额度仍有效。' : normalQuotaTitle;
+  quota.classList.toggle('empty', exhausted());
+  limit.hidden = !exhausted();
+  if (limit.hidden) closeUnlock();
+  greeting.textContent = exhausted() ? '下次可以问我' : initialGreeting;
   controls();
   clearTimeout(refreshTimer);
   const now = Date.parse(response.headers.get('Date')) || Date.now();
@@ -78,11 +105,12 @@ function setQuota(left, reset, response) {
 }
 
 async function refreshQuota() {
+  const epoch = quotaEpoch;
   try {
     const response = await fetch('/v1/quota', { headers: clientHeaders(), cache: 'no-store' });
     if (!response.ok) throw new Error();
     const data = await response.json();
-    setQuota(data.remaining, data.reset_at, response);
+    setQuota(data.remaining, data.reset_at, response, data.testing === true, epoch);
   } catch {
     clearTimeout(refreshTimer);
     refreshTimer = setTimeout(refreshQuota, 30000);
@@ -90,12 +118,13 @@ async function refreshQuota() {
 }
 
 function controls() {
+  unlockToggle.disabled = !!active || reset.disabled || unlockButton.disabled;
   send.hidden = !!active;
-  send.disabled = !!active || reset.disabled || remaining === 0 || !input.value.trim();
-  for (const button of examples) button.disabled = reset.disabled || remaining === 0;
+  send.disabled = !!active || reset.disabled || exhausted() || !input.value.trim();
+  for (const button of examples) button.disabled = reset.disabled || exhausted();
   stop.hidden = !active;
-  input.readOnly = !!active || reset.disabled || remaining === 0;
-  input.placeholder = remaining === 0 ? '明天再来聊吧' : welcome.hidden ? '继续提问…' : '输入你想问的问题…';
+  input.readOnly = !!active || reset.disabled || exhausted();
+  input.placeholder = exhausted() ? '明天再来聊吧' : welcome.hidden ? '继续提问…' : '输入你想问的问题…';
   statusLine.classList.toggle('busy', !!active);
   updateAvatar();
 }
@@ -106,6 +135,7 @@ function status(message) {
 }
 
 function clearView(message) {
+  closeUnlock();
   clearTimeout(expiry);
   stopSmiling();
   log.replaceChildren();
@@ -177,7 +207,7 @@ async function* events(body) {
 }
 
 async function ask(message) {
-  if (!message || active || reset.disabled || remaining === 0) return;
+  if (!message || active || reset.disabled || exhausted()) return;
   clearTimeout(expiry);
   stopSmiling();
   const run = new AbortController();
@@ -188,6 +218,7 @@ async function ask(message) {
   add(log, 'p', 'question', message);
   status('正在发送…');
   let answered = false;
+  const epoch = quotaEpoch;
   try {
     const response = await fetch('/v1/runs', {
       method: 'POST', signal: run.signal,
@@ -196,13 +227,14 @@ async function ask(message) {
     });
     if (response.headers.has('X-Quota-Remaining')) {
       setQuota(Number(response.headers.get('X-Quota-Remaining')),
-        Number(response.headers.get('X-Quota-Reset')), response);
+        Number(response.headers.get('X-Quota-Reset')), response,
+        response.headers.get('X-Quota-Testing') === '1', epoch);
       updates?.postMessage('refresh');
     } else {
       refreshQuota();
     }
     if (active !== run) return;
-    if (response.status === 429 && remaining === 0) {
+    if (response.status === 429 && exhausted()) {
       status('');
       return;
     }
@@ -240,6 +272,58 @@ async function ask(message) {
   }
 }
 
+unlockToggle.addEventListener('click', () => {
+  if (!unlock.hidden) return closeUnlock();
+  form.hidden = true;
+  unlock.hidden = false;
+  unlockToggle.textContent = '取消';
+  unlockToggle.setAttribute('aria-expanded', 'true');
+  passphrase.focus();
+});
+unlock.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !unlockButton.disabled) {
+    closeUnlock();
+    unlockToggle.focus();
+  }
+});
+unlock.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (unlockButton.disabled || !exhausted() || !passphrase.value.trim()) return;
+  const epoch = quotaEpoch;
+  passphrase.disabled = unlockButton.disabled = true;
+  unlockStatus.textContent = '正在验证…';
+  controls();
+  try {
+    const request = fetch('/v1/quota', {
+      method: 'POST', cache: 'no-store', redirect: 'error',
+      headers: { ...clientHeaders(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ passphrase: passphrase.value.trim() })
+    });
+    passphrase.value = '';
+    const response = await request;
+    if (!response.ok) {
+      const errors = { 401: '口令不正确，请重试。', 403: '口令不正确，请重试。', 429: '尝试过于频繁，请稍后重试。' };
+      unlockStatus.textContent = errors[response.status] || '暂时无法验证，请稍后重试。';
+      return;
+    }
+    const data = await response.json();
+    setQuota(data.remaining, data.reset_at, response, data.testing === true, epoch);
+    if (exhausted()) throw new Error();
+    updates?.postMessage('refresh');
+    input.focus();
+  } catch {
+    unlockStatus.textContent = '暂时无法验证，请稍后重试。';
+    refreshQuota();
+  } finally {
+    passphrase.value = '';
+    passphrase.disabled = unlockButton.disabled = false;
+    if (!unlock.hidden) passphrase.focus();
+    else unlockStatus.textContent = '';
+    controls();
+  }
+});
+window.addEventListener('pagehide', closeUnlock);
+
 input.addEventListener('focus', updateAvatar);
 input.addEventListener('blur', updateAvatar);
 input.addEventListener('input', () => {
@@ -265,6 +349,7 @@ reset.addEventListener('click', async () => {
   stopSmiling();
   active?.abort();
   active = null;
+  closeUnlock();
   reset.disabled = true;
   controls();
   status('正在清空对话…');

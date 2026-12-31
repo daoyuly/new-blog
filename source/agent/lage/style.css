@@ -16,6 +16,11 @@ h1 { font-size:clamp(28px,3.8vw,46px); line-height:1.25; letter-spacing:-.035em;
 #quota { font-size:13px; font-variant-numeric:tabular-nums; margin-right:auto; color:#205d50; background:#eaf4ed; padding:2px 9px; border-radius:20px }
 #quota.empty { color:#814810; background:#fff1d1 }
 #limit { margin:8px 0 0; font-size:13px; color:#814810 }
+#unlock-toggle { padding:4px; text-decoration:underline; text-underline-offset:3px }
+#unlock { align-items:center; padding:8px; margin-top:6px }
+#passphrase { flex:1; min-width:0; border:0; padding:0 4px; color:#1c322e; font:inherit; font-size:16px; outline:none }
+#unlock button { width:64px; font-size:15px; border-radius:10px }
+#unlock-status:not(:empty) { margin-top:5px }
 .bar strong:before { content:""; display:inline-block; width:9px; height:9px; border-radius:50%; background:#f7bc45; margin-right:10px }
 button,textarea { font:inherit; border:0; background:none; padding:0 }
 button { cursor:pointer }
@@ -87,6 +92,8 @@ form button:not(:disabled):hover { background:#083f35 }
   .examples { gap:6px }
   #quota { font-size:12px; padding:2px 5px }
   .bar { gap:4px }
+  .bar strong, #reset { white-space:nowrap }
+  #quota.testing { max-width:124px; line-height:1.35; text-align:center; border-radius:10px }
   .scroll { padding-block:8px }
   .chat { padding-inline:12px }
   .examples button { padding:8px; font-size:14px }

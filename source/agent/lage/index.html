@@ -127,8 +127,16 @@
     <div id="log" role="log" aria-label="问答"></div>
     <div id="status" role="status"></div>
   </div>
-  <p id="limit" hidden>今天的 10 轮已用完，北京时间零点恢复。</p>
-  <form autocomplete="off">
+  <div id="limit" hidden>
+    <span>今天的 10 轮已用完，北京时间零点恢复。</span>
+    <button id="unlock-toggle" type="button" aria-controls="unlock" aria-expanded="false">输入口令</button>
+    <form id="unlock" method="post" action="/v1/quota" autocomplete="off" hidden>
+      <input id="passphrase" type="password" aria-label="测试口令" aria-describedby="unlock-status" placeholder="请输入测试口令" autocomplete="off" spellcheck="false" required>
+      <button type="submit">解锁</button>
+    </form>
+    <div id="unlock-status" role="status"></div>
+  </div>
+  <form id="chat-form" autocomplete="off">
     <textarea rows="2" maxlength="500" aria-label="你的问题" aria-describedby="quota limit" placeholder="输入你想问的问题…" required></textarea>
     <button type="submit" disabled aria-label="发送问题">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
