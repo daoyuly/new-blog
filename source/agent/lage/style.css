@@ -234,3 +234,20 @@ form button:not(:disabled):hover { background:#083f35 }
   .streaming .answer:after { animation:writing .85s ease-in-out infinite alternate }
 }
 @keyframes writing { to { opacity:.28; transform:scaleY(.8) } }
+
+.chat-hint,.chat-hint button,#chat-tips>div { display:flex; align-items:center }
+.chat-hint { flex:none; justify-content:center; gap:6px; margin:5px 0 -7px; white-space:nowrap }
+.chat-hint button { gap:4px; padding:8px 3px; font-weight:600 }
+.chat-hint button:hover { color:#13836c }
+#chat-tips {
+  width:min(380px,92vw); max-height:85dvh; overflow:auto; padding:16px 20px 20px;
+  color:#1c322e; background:linear-gradient(#ebf8ee,#fffefa 110px);
+  border:1px solid #d6e5da; border-radius:20px; box-shadow:0 16px 64px #143e3230;
+}
+#chat-tips::backdrop { background:#0c2e2829 }
+#chat-tips>div { justify-content:space-between; font-size:18px }
+#chat-tips button { border-radius:50%; width:34px; height:34px; font:22px/1 system-ui }
+#chat-tips button:hover { background:#deeee4 }
+#chat-tips dl { margin:0; font-size:14px; line-height:1.6 }
+#chat-tips dt { font-weight:600; color:#145949; margin-top:12px }
+#chat-tips dd { margin:3px 0 0; color:#50655b }
