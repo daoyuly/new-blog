@@ -6,7 +6,7 @@
     "build": "node tools/build-blog.js",
     "build:verified": "npm run build && npm run verify:feed",
     "verify:feed": "node tools/verify-feed.js",
-    "test:feed": "node --test tests/feed-policy.test.js tests/verify-feed.test.js",
+    "test:feed": "node --test tests/feed-policy.test.js tests/verify-feed.test.js tests/homepage-tkde.test.js",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
     "server": "hexo server",

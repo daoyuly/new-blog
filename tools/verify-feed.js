@@ -106,6 +106,12 @@ function checkHtml(html, manifest, subscribePage = false) {
   }
 }
 
+function feedEntryHtmlPath(publicDir, entryId) {
+  const pathname = decodeURIComponent(new URL(entryId).pathname).replace(/^\//, '');
+  if (pathname.endsWith('.html')) return path.join(publicDir, pathname);
+  return path.join(publicDir, pathname, 'index.html');
+}
+
 function verifyBuild(root = path.resolve(__dirname, '..')) {
   const manifestPath = path.join(root, '.rss-build/manifest.json');
   assert.ok(fs.existsSync(manifestPath), 'Feed manifest missing: run npm run build first');
@@ -138,13 +144,12 @@ function verifyBuild(root = path.resolve(__dirname, '..')) {
   checkHtml(fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8'), manifest);
   checkHtml(fs.readFileSync(path.join(publicDir, 'subscribe/index.html'), 'utf8'), manifest, true);
   if (manifest.entries.length) {
-    const postPath = decodeURIComponent(new URL(manifest.entries[0].id).pathname).replace(/^\//, '');
-    checkHtml(fs.readFileSync(path.join(publicDir, postPath, 'index.html'), 'utf8'), manifest);
+    checkHtml(fs.readFileSync(feedEntryHtmlPath(publicDir, manifest.entries[0].id), 'utf8'), manifest);
   }
   return { manifest, results };
 }
 
-module.exports = { parseFeed, checkEntries, checkHtml, verifyBuild };
+module.exports = { parseFeed, checkEntries, checkHtml, verifyBuild, feedEntryHtmlPath };
 
 if (require.main === module) {
   try {

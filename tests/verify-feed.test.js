@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { generateAtomFeed, generateRssFeed } = require('feedsmith');
-const { parseFeed, checkEntries, checkHtml } = require('../tools/verify-feed');
+const { parseFeed, checkEntries, checkHtml, feedEntryHtmlPath } = require('../tools/verify-feed');
 
 const entry = { id: 'https://example.com/2026/example/', title: '中文 & <标题>',
   published: '2026-10-10T00:00:00.000Z', updated: '2026-10-10T01:00:00.000Z',
@@ -60,6 +60,19 @@ test('autodiscovery must match both MIME types and configured URLs exactly once'
   assert.throws(() => checkHtml('<nav><a href="/subscribe/">订阅</a></nav>', { ...manifest, enabled: false }));
   assert.throws(() => checkHtml('<a id="nav-rss-link">RSS</a>', { ...manifest, enabled: false }));
   checkHtml('<p>订阅已关闭</p>', { ...manifest, enabled: false, feeds: [] });
+});
+
+test('TKDE feed entry HTML path is the series file, not a directory index', () => {
+  const path = require('node:path');
+  const publicDir = path.join('/tmp', 'public');
+  assert.equal(
+    feedEntryHtmlPath(publicDir, 'https://www.daoyuly.cn/TKDE/12345.html'),
+    path.join(publicDir, 'TKDE', '12345.html')
+  );
+  assert.equal(
+    feedEntryHtmlPath(publicDir, 'https://www.daoyuly.cn/2026/example/'),
+    path.join(publicDir, '2026', 'example', 'index.html')
+  );
 });
 
 test('build input snapshot detects deleted files and changes despite preserved mtime', () => {

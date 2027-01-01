@@ -3,7 +3,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { preparePosts, prepareForFormat, collection, emptyFeed, repairRssGuid, repairAtomUpdated } = require('../lib/feed-policy');
+const { preparePosts, prepareForFormat, collection, emptyFeed, repairRssGuid, repairAtomUpdated, mergeHomepageFeedPosts } = require('../lib/feed-policy');
 const officialGenerator = require('hexo-generator-feed/lib/generator');
 const { full_url_for, encodeURL } = require('hexo-util');
 const manifestPath = path.join(hexo.base_dir, '.rss-build/manifest.json');
@@ -29,7 +29,11 @@ hexo.extend.filter.register('before_generate', () => {
   }
   for (const feed of feeds) {
     hexo.extend.generator.register(feed.type, locals => {
-      const posts = preparePosts(locals.posts.toArray(), config, new Date(manifest.generatedAt));
+      const posts = preparePosts(
+        mergeHomepageFeedPosts(locals.posts.toArray(), hexo.base_dir, hexo.config.url),
+        config,
+        new Date(manifest.generatedAt)
+      );
       const selected = config.limit ? posts.slice(0, config.limit) : posts;
       manifest.entries = selected.map(post => ({
         id: encodeURL(full_url_for.call(hexo, post.permalink)), title: post.title,
